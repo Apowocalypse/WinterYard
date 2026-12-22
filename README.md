@@ -6,7 +6,7 @@ A snowy stable yard you can walk through in first person: pen, crossroads, court
 
 - **Godot 4.7.1**, standard version: [godotengine.org/download](https://godotengine.org/download)
 - **Windows** for `start.bat`. On other systems, use the commands below (not tested).
-- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super, where it runs at about 70 to 120 fps in 2560 x 1440 and uses about 2 GB of video memory.
+- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super, where it runs at about 60 to 120 fps in 2560 x 1440 and uses about 2 GB of video memory.
 - About 1.5 GB of free disk space
 
 ## Launch
@@ -40,6 +40,8 @@ godot --path .
 | 1 to 8 | Jump to pen, crossroads, court, gazebo, hot spring, start line, stable, view from above |
 | N | Day or dusk |
 | L | All lights on or off |
+| K | Snowfall on or off |
+| F | Fog on or off |
 | F1 | Debug menu: walking speed, flying speed, field of view |
 | F2 | Fly |
 | F12, Shift+F12 | Screenshot, screenshot with a note (saved in `screenshots`) |

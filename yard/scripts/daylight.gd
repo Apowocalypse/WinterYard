@@ -12,6 +12,13 @@ func _process(_delta: float) -> void:
 		env.fog_depth_end = lerpf(210.0, 620.0, up)
 
 
+## clear air: no fog, and the horizon takes the sky's own colour
+func set_fog(on: bool) -> void:
+	var env: Environment = $environment.environment
+	env.fog_enabled = on
+	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("haze_share", 1.0 if on else 0.0)
+
+
 func set_dusk(on: bool) -> void:
 	var env: Environment = $environment.environment
 	var sky := env.sky.sky_material as ShaderMaterial

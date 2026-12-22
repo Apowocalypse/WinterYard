@@ -157,6 +157,29 @@ func add(plant: String, at: Vector3, yaw: float, s: float, up := Vector3.UP) -> 
 	k.xf.append_array([b.x.x, b.y.x, b.z.x, at.x, b.x.y, b.y.y, b.z.y, at.y, b.x.z, b.y.z, b.z.z, at.z])
 
 
+## Trees nobody ever comes near ([name, x, y, z, yaw, scale], plan): cards that never change, in blocks the engine
+## leaves out by itself when they are out of view.
+func far(plants: Array, block := 160.0) -> void:
+	var sets := {}
+	for q: Array in plants:
+		sets.get_or_add([q[0], floori(q[1] / block), floori(q[2] / block)], []).append(q)
+	for key: Array in sets:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = (kinds[key[0]] as Kind).slots[-1].mm.mesh
+		mm.instance_count = sets[key].size()
+		for i in mm.instance_count:
+			var q: Array = sets[key][i]
+			mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, q[4]).scaled(Vector3.ONE * q[5]), Vector3(q[1], q[3], -q[2])))
+			mm.set_instance_custom_data(i, Color(0, 0, 0.90 + 0.20 * fposmod(q[1] * 7.31, 1.0), 0))
+		var mi := MultiMeshInstance3D.new()
+		mi.name = "far_%s_%d_%d" % key
+		mi.multimesh = mm
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+
+
 func commit() -> void:
 	for k in kinds.values():
 		for s in k.slots + [k.shade]:

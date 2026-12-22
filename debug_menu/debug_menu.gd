@@ -276,7 +276,10 @@ func set_fly(on: bool) -> void:
 
 func set_open(open: bool) -> void:
 	_panel.visible = open
-	_help.text = HELP + ("\nL all lights on and off" if get_tree().has_group("lights_key") else "")
+	_help.text = HELP
+	for key: Array in [["lights_key", "L all lights on and off"], ["snow_key", "K snowfall on and off"], ["fog_key", "F fog on and off"]]:
+		if get_tree().has_group(key[0]):
+			_help.text += "\n" + key[1]
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open else Input.MOUSE_MODE_CAPTURED
 
 

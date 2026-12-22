@@ -36,7 +36,8 @@ const ROOFS := [
 ## Strings of lights between the trees and the gazebo (890): from, to (plan, z above 0); each is a copy of the
 ## gazebo's own festoon piece, stretched to fit. Ends inside a trunk are found by gen_world.py (places.json).
 @export var dusk := false: set = set_dusk
-@export var snowfall := true
+@export var snowfall := true: set = set_snowfall
+@export var fog := true: set = set_fog
 
 var forest: Forest
 var _lights: Array[Dictionary] = []
@@ -59,9 +60,10 @@ func _ready() -> void:
 	_tidy()
 	for part in ["pen", "court", "gazebo"]:
 		_light(get_node(part), part)
-	if snowfall:
-		_flakes("snow_near", 5200, Vector3(24, 12, 24), Vector2(0.0040, 0.0085), 1)
-		_flakes("snow_far", 7000, Vector3(70, 26, 70), Vector2(0.010, 0.020), 2)
+	_flakes("snow_near", 5200, Vector3(24, 12, 24), Vector2(0.0040, 0.0085), 1)
+	_flakes("snow_far", 7000, Vector3(70, 26, 70), Vector2(0.010, 0.020), 2)
+	set_snowfall(snowfall)
+	set_fog(fog)
 	set_dusk(dusk)
 	for place: Node in [$pen, $court, $gazebo] + find_children("lamp_*", "Node3D", false, false):
 		for mi: MeshInstance3D in place.find_children("*", "MeshInstance3D", true, false):
@@ -113,7 +115,7 @@ func _ground() -> void:
 		mi.material_override = m
 		mi.layers = 4                            # throws no shadow in the lamps' light
 	# the parts' own snow is the same snow: their textures stay only where there is dirt, sand or a print
-	for q: Array in [[$court, "court_snow_ground*", Vector4()], [$gazebo, "gazebo_ground*", Vector4()], [$pen, "pen_ground_??", Vector4($pen.position.x, -$pen.position.z, 8.15, 0)]]:
+	for q: Array in [[$court, "court_snow_ground*", Vector4()], [$gazebo, "gazebo_ground*", Vector4()], [$pen, "pen_ground_??", Vector4($pen.position.x, -$pen.position.z, 8.15, 0)], [$pen, "pen_umbrella_terrace", Vector4()]]:
 		for mi: MeshInstance3D in (q[0] as Node).find_children(q[1], "MeshInstance3D", true, false):
 			for i in mi.mesh.get_surface_count():
 				var own := mi.mesh.surface_get_material(i) as BaseMaterial3D
@@ -128,6 +130,8 @@ func _ground() -> void:
 	spring.set_shader_parameter("clip_map", _tex("terrain/pool_clip.res"))
 	spring.set_shader_parameter("spring_at", Vector2($spring.position.x, -$spring.position.z))
 	($spring/model.find_child("terrain", true, false) as MeshInstance3D).set_surface_override_material(0, spring)
+	for drift in ["snow_drift_house", "snow_wall_end"]:      # behind the house, too
+		($spring/model.find_child(drift, true, false) as MeshInstance3D).material_override = m
 
 
 # ---------------------------------------------------------------- forest
@@ -145,6 +149,7 @@ func _plant() -> void:
 			up = Vector3(-q[6], 1.0, q[7]).normalized()
 		forest.add(q[0], at(q[1], q[2], q[3]), q[4], q[5], up)
 	forest.commit()
+	forest.far(_json("terrain/far.json"))         # wooded hills beyond the fence
 
 
 # ---------------------------------------------------------------- fence, rock in the fork, culvert
@@ -237,29 +242,6 @@ func _lamp_posts() -> void:
 		node.rotation.y = i * 0.7
 		_solid(post, Transform3D(Basis(), Vector3(0, 1.45, 0)), node)
 		_light(node, "lamp")
-	# a little snow drifted against every lamp's stone foot, the parts' own lamps too
-	var glb: Node = (load(_dir.path_join("parts/props/props.glb")) as PackedScene).instantiate()
-	var feet: Array[Vector3] = []
-	for n: Node3D in find_children("light_lamp*", "Node3D", true, false):
-		if not n is Light3D and not $spring.is_ancestor_of(n):
-			feet.append(n.global_position - Vector3(0, 2.47, 0))
-	var small := feet.size()                     # and lower ones at the start line (the court's lie in the terrain)
-	for q: Array in _places.start_posts:
-		feet.append(at(q[0], q[1], q[2] - 0.02))
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = _prop(glb, "foot_drift")
-	mm.instance_count = feet.size()
-	for i in feet.size():
-		var b := Basis(Vector3.UP, i * 2.1)
-		mm.set_instance_transform(i, Transform3D(b if i < small else b.scaled(Vector3(0.62, 0.32, 0.62)), feet[i]))
-	var drifts := MultiMeshInstance3D.new()
-	drifts.name = "foot_drifts"
-	drifts.multimesh = mm
-	drifts.material_override = ($terrain.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).material_override
-	drifts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(drifts)
-	glb.free()
 
 
 ## copies of the gazebo's spare festoon between trunks near it; the original stays hidden under the ground
@@ -333,6 +315,21 @@ func set_lights(on: bool) -> void:
 		m.emission_energy_multiplier = _glows[m] if on else 0.0
 	$spring.set_lights(on)
 	set_dusk(dusk)                               # steam and spray are lit by hand
+
+
+## the falling flakes only; the snow on the ground stays. The flakes run on the clock, so they are back at once
+func set_snowfall(on: bool) -> void:
+	snowfall = on
+	for flakes in ["snow_near", "snow_far"]:
+		if has_node(flakes):
+			get_node(flakes).visible = on
+
+
+## the haze in the air; the steam over the hot water is no fog and stays
+func set_fog(on: bool) -> void:
+	fog = on
+	if is_node_ready() or _dir != "":
+		$daylight.set_fog(on)
 
 
 func set_dusk(on: bool) -> void:
