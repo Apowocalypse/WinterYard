@@ -42,7 +42,9 @@ var forest: Forest
 var _lights: Array[Dictionary] = []
 var _dir := ""
 var _places: Dictionary
+var lights := true
 var _snow_mats: Array[ShaderMaterial] = []
+var _glows := {}                                 # every glowing glass, bulb and paper -> its strength
 
 
 func _ready() -> void:
@@ -61,6 +63,12 @@ func _ready() -> void:
 		_flakes("snow_near", 5200, Vector3(24, 12, 24), Vector2(0.0040, 0.0085), 1)
 		_flakes("snow_far", 7000, Vector3(70, 26, 70), Vector2(0.010, 0.020), 2)
 	set_dusk(dusk)
+	for place: Node in [$pen, $court, $gazebo] + find_children("lamp_*", "Node3D", false, false):
+		for mi: MeshInstance3D in place.find_children("*", "MeshInstance3D", true, false):
+			for i in mi.mesh.get_surface_count():
+				var m := mi.get_active_material(i) as BaseMaterial3D
+				if m and m.emission_enabled:
+					_glows[m] = m.emission_energy_multiplier
 
 
 func at(x: float, y: float, z := 0.0) -> Vector3:
@@ -103,23 +111,23 @@ func _ground() -> void:
 	var m := _shader("ground", p)
 	for mi: MeshInstance3D in $terrain.find_children("*", "MeshInstance3D", true, false):
 		mi.material_override = m
-		mi.layers = 4                            # so that the decals below leave the terrain alone
-	# the paths run on a little way over the ground of the gazebo and the court
-	for d: Array in [["mouth_mud", Vector2(-20.9, 131.42), 178.0, Vector2(3.4, 3.4)], ["mouth_snow", Vector2(-80.12, 148.95), 212.0, Vector2(2.7, 3.4)], ["mouth_snow", Vector2(35.3, 153.25), 0.0, Vector2(3.6, 3.4)]]:
-		var decal := Decal.new()
-		decal.name = d[0]
-		decal.texture_albedo = _tex("textures/%s_a.png" % d[0])
-		decal.texture_normal = _tex("textures/mouth_n.png")
-		decal.size = Vector3(d[3].x, 0.8, d[3].y)
-		decal.cull_mask = 1
-		decal.upper_fade = 0.01
-		decal.normal_fade = 0.6                  # not down the legs of the bench beside it
-		decal.lower_fade = 0.01
-		decal.distance_fade_enabled = true
-		decal.distance_fade_begin = 60.0
-		add_child(decal)
-		decal.position = at(d[1].x, d[1].y, -2.0 if d[1].x < -60.0 else 0.1)
-		decal.rotation.y = deg_to_rad(d[2])
+		mi.layers = 4                            # throws no shadow in the lamps' light
+	# the parts' own snow is the same snow: their textures stay only where there is dirt, sand or a print
+	for q: Array in [[$court, "court_snow_ground*", Vector4()], [$gazebo, "gazebo_ground*", Vector4()], [$pen, "pen_ground_??", Vector4($pen.position.x, -$pen.position.z, 8.15, 0)]]:
+		for mi: MeshInstance3D in (q[0] as Node).find_children(q[1], "MeshInstance3D", true, false):
+			for i in mi.mesh.get_surface_count():
+				var own := mi.mesh.surface_get_material(i) as BaseMaterial3D
+				var mine := _shader("ground_part", p)
+				mine.set_shader_parameter("own_col", own.albedo_texture)
+				mine.set_shader_parameter("own_nrm", own.normal_texture)
+				mine.set_shader_parameter("own_disc", q[2])
+				mi.set_surface_override_material(i, mine)
+	var spring := _shader("ground_spring", p)
+	spring.set_shader_parameter("own_col", _tex("parts/spring/textures/ground_col.jpg"))
+	spring.set_shader_parameter("gravel_tex", _tex("parts/spring/textures/gravel_col.jpg"))
+	spring.set_shader_parameter("clip_map", _tex("terrain/pool_clip.res"))
+	spring.set_shader_parameter("spring_at", Vector2($spring.position.x, -$spring.position.z))
+	($spring/model.find_child("terrain", true, false) as MeshInstance3D).set_surface_override_material(0, spring)
 
 
 # ---------------------------------------------------------------- forest
@@ -192,6 +200,15 @@ func _props() -> void:
 	culvert.name = "brook_culvert"
 	culvert.mesh = _prop(glb, "brook_culvert")
 	add_child(culvert)
+	for q: Array in _places.start_posts:         # at both ends of the start line
+		var post := MeshInstance3D.new()
+		post.name = "start_post"
+		post.mesh = _prop(glb, "start_post")
+		post.transform = Transform3D(Basis(Vector3.UP, 0.067), at(q[0], q[1], q[2] - 0.03))
+		add_child(post, true)
+		var box := BoxShape3D.new()
+		box.size = Vector3(0.24, 2.4, 0.24)
+		_solid(box, post.transform * Transform3D(Basis(), Vector3(0, 0.7, 0)))
 	culvert.position = $spring.position + at(5.9, -11.55, 0.0)
 	_solid(culvert.mesh.create_trimesh_shape(), culvert.transform)
 	glb.free()
@@ -226,16 +243,20 @@ func _lamp_posts() -> void:
 	for n: Node3D in find_children("light_lamp*", "Node3D", true, false):
 		if not n is Light3D and not $spring.is_ancestor_of(n):
 			feet.append(n.global_position - Vector3(0, 2.47, 0))
+	var small := feet.size()                     # and lower ones at the start line (the court's lie in the terrain)
+	for q: Array in _places.start_posts:
+		feet.append(at(q[0], q[1], q[2] - 0.02))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = _prop(glb, "foot_drift")
 	mm.instance_count = feet.size()
 	for i in feet.size():
-		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, i * 2.1), feet[i]))
+		var b := Basis(Vector3.UP, i * 2.1)
+		mm.set_instance_transform(i, Transform3D(b if i < small else b.scaled(Vector3(0.62, 0.32, 0.62)), feet[i]))
 	var drifts := MultiMeshInstance3D.new()
 	drifts.name = "foot_drifts"
 	drifts.multimesh = mm
-	drifts.material_override = _shader("rock", {"noise_t": _tex("textures/noise.png"), "snow_n": _tex("textures/snow_n.png"), "cover": -1.0})
+	drifts.material_override = ($terrain.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).material_override
 	drifts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(drifts)
 	glb.free()
@@ -303,6 +324,17 @@ func _bulb(node: Node3D, key: String) -> void:
 	_lights.append({"node": l, "values": v})
 
 
+## all lights of the yard, with the glass, bulbs and paper that glow; independent of day and dusk
+func set_lights(on: bool) -> void:
+	lights = on
+	for d in _lights:
+		(d.node as Light3D).visible = on
+	for m: BaseMaterial3D in _glows:
+		m.emission_energy_multiplier = _glows[m] if on else 0.0
+	$spring.set_lights(on)
+	set_dusk(dusk)                               # steam and spray are lit by hand
+
+
 func set_dusk(on: bool) -> void:
 	dusk = on
 	if not is_node_ready() and _dir == "":
@@ -322,12 +354,15 @@ func set_dusk(on: bool) -> void:
 	$daylight.set_dusk(on)
 	for key in ["fx_steam_puffs", "fx_splash_drops", "spout_water"]:      # unlit by themselves: dimmed by hand
 		var m: ShaderMaterial = $spring._materials.get(key)
-		if m and not m.shader.code.contains("uniform float dim"):
+		if m and not m.shader.code.contains("uniform vec3 dim"):
 			var sh := Shader.new()
-			sh.code = m.shader.code.replace("void vertex() {", "uniform float dim = 1.0;\nvoid vertex() {").replace("ALPHA =", "ALBEDO *= dim;\n\tALPHA =")
+			sh.code = m.shader.code.replace("void vertex() {", "uniform vec3 dim = vec3(1.0);\nvoid vertex() {").replace("ALPHA =", "ALBEDO *= dim;\n\tALPHA =")
 			m.shader = sh
 		if m:
-			m.set_shader_parameter("dim", 0.30 if on else 1.0)
+			m.set_shader_parameter("dim", Vector3.ONE if not on else Vector3.ONE * 0.30 if lights else Vector3(0.10, 0.14, 0.24))
+	if not lights:                               # the spring's unlit paper is pale by day, and does not shine in the dark
+		for paper: Array in $spring._glow.values():
+			(paper[0] as StandardMaterial3D).emission_energy_multiplier = 0.015 if on else 0.10
 	for m in _snow_mats:
 		m.set_shader_parameter("tint", Vector3(0.20, 0.24, 0.34) if on else Vector3(0.86, 0.89, 0.94))
 
@@ -336,14 +371,11 @@ func set_dusk(on: bool) -> void:
 
 func _spring() -> void:
 	var spring := $spring
-	var cut := PackedVector2Array()
-	for q: Array in _places.spring_cut:
-		cut.append(Vector2(q[0], q[1]))
 	var clip := _tex("terrain/pool_clip.res")
 	# its shaders get one line more: nothing beyond the cut
-	const HEAD := "uniform sampler2D clip_map : filter_linear, repeat_disable;\nuniform float clip_in = 0.0;\n"
-	const TEST := "void fragment() {\n\tif (texture(clip_map, (vec2(lp.x, -lp.z) + 18.0) / 36.0 * (256.0 / 257.0) + 0.5 / 257.0).r > -clip_in) { discard; }\n"
-	for key: String in ["ground_snow_gravel", "pool_bed", "snow", "water_cold_stream"]:
+	const HEAD := "uniform sampler2D clip_map : filter_linear, repeat_disable;\n"
+	const TEST := "void fragment() {\n\tif (texture(clip_map, (vec2(lp.x, -lp.z) + 18.0) / 36.0 * (256.0 / 257.0) + 0.5 / 257.0).r > 0.0) { discard; }\n"
+	for key: String in ["pool_bed", "snow", "water_cold_stream"]:
 		var m: ShaderMaterial = spring._materials.get(key)
 		if m == null:
 			continue
@@ -354,99 +386,12 @@ func _spring() -> void:
 		sh.code = code.replace("void fragment() {", TEST).replace("varying vec3 lp;", HEAD + "varying vec3 lp;")
 		m.shader = sh
 		m.set_shader_parameter("clip_map", clip)
-		m.set_shader_parameter("clip_in", {"snow": 1.05}.get(key, 0.0))
-	# well kept: the lantern is clean stone, the timber even
-	for key: String in ["wood_dark", "wood_warm", "wood_planks", "wood_floor_indoor", "wood_light"]:
-		var m: ShaderMaterial = spring._materials.get(key)
-		if m:
-			var sh := Shader.new()
-			sh.code = m.shader.code.replace("weather * 0.6", "weather * 0.12").replace("weather * 0.25", "weather * 0.05")
-			m.shader = sh
-	var stone: ShaderMaterial = spring._materials.get("lantern_stone_mossy")
-	if stone:
-		var sh := Shader.new()
-		sh.code = stone.shader.code.replace("mix(vec3(0.7, 0.7, 0.76), vec3(1.3, 1.17, 1.0), smoothstep(0.35, 0.68, n))", "vec3(1.0)")
-		stone.shader = sh
-		stone.set_shader_parameter("tint", Vector3(1.75, 1.8, 1.85))
-	# whole stair strings, round snow on posts and steps, folded towels instead of its plain blocks
-	var glb: Node = (load(_dir.path_join("parts/props/props.glb")) as PackedScene).instantiate()
-	var none := ShaderMaterial.new()
-	none.shader = Shader.new()
-	none.shader.code = "shader_type spatial;\nvoid fragment() { discard; }"
-	for q: Array in [["walkway", ["snow"]], ["props", ["towel_white", "towel_cloth"]]]:
-		var old := spring.get_node("model").find_child(q[0], true, false) as MeshInstance3D
-		for i in old.mesh.get_surface_count():
-			if old.mesh.surface_get_material(i).resource_name in q[1]:
-				old.set_surface_override_material(i, none)
-	for n: String in ["spring_snow", "spring_extras"]:
-		var mi := MeshInstance3D.new()
-		mi.name = n
-		mi.mesh = _prop(glb, n)
-		if n == "spring_snow":
-			mi.material_override = _shader("rock", {"noise_t": _tex("textures/noise.png"), "snow_n": _tex("textures/snow_n.png"), "cover": -1.0})
-		mi.visibility_range_end = 120.0
-		spring.add_child(mi)
-	glb.free()
 	spring._place()
-	var body := StaticBody3D.new()
-	body.name = "solid"
-	spring.add_child(body)
-	for mi: MeshInstance3D in spring.get_node("model").find_children("*", "MeshInstance3D", true, false):
-		var n := String(mi.name)
-		var to: Transform3D = spring.global_transform.affine_inverse() * mi.global_transform
-		var here := Vector2(to.origin.x, -to.origin.z)
-		var loose := n.begins_with("tree_") or n.begins_with("fir_") or n.begins_with("rock_boulder") or n.begins_with("rock_flat")
-		if n.begins_with("pebbles_"):
-			for i in mi.mesh.get_surface_count():
-				var plain := mi.mesh.surface_get_material(i) as BaseMaterial3D
-				mi.set_surface_override_material(i, _shader("pebble", {"noise_t": _tex("textures/noise.png"), "stone": _tex("parts/spring/textures/rock_grey_col.jpg"),
-						"colour": plain.albedo_color, "pool": Vector2(spring.position.x - 0.4, spring.position.z + 0.6)}))
-			continue
-		if n.begins_with("shrubs_"):             # plain sticks near by: the yard's own shrubs stand there instead
-			mi.visible = false
-			continue
-		if loose and (not Geometry2D.is_point_in_polygon(here, cut) or _to_edge(here, cut) < (1.6 if n[0] != "r" else 1.25)):
-			mi.visible = false
-			continue
-		if n in ["tree_222", "tree_223", "tree_224"]:
-			mi.position.y -= 0.22                # their feet stood a little above the snow
-			to.origin.y -= 0.22
-		if n.begins_with("tree_") or n.begins_with("fir_"):
-			var trunk := CylinderShape3D.new()
-			trunk.radius = 0.16
-			trunk.height = 4.0
-			_hang(body, trunk, Transform3D(Basis(), to.origin + Vector3(0, 1.5, 0)))
-		elif n == "terrain":
-			var faces := mi.mesh.get_faces()
-			var keep := PackedVector3Array()
-			for i in range(0, faces.size(), 3):
-				var c := to * ((faces[i] + faces[i + 1] + faces[i + 2]) / 3.0)
-				if Geometry2D.is_point_in_polygon(Vector2(c.x, -c.z), cut):
-					keep.append_array([faces[i], faces[i + 1], faces[i + 2]])
-			var shape := ConcavePolygonShape3D.new()
-			shape.set_faces(keep)
-			_hang(body, shape, to)
-		elif loose or n in ["house", "walkway", "stone_lantern", "props"] or n.begins_with("stones_") or n.begins_with("rock_"):
-			_hang(body, mi.mesh.create_trimesh_shape(), to)
 	# not every one of 250 wet pebbles needs a shadow
 	for mi: MeshInstance3D in spring.get_node("model").find_children("*", "MeshInstance3D", true, false):
 		var n := String(mi.name)
-		if n.begins_with("rock_") or n.begins_with("shrubs") or n.begins_with("pebbles") or n.begins_with("props") or n.begins_with("icicles"):
+		if n.begins_with("rock_") or n.begins_with("pebbles") or n.begins_with("props") or n.begins_with("icicles"):
 			mi.visibility_range_end = 95.0
-
-
-func _to_edge(p: Vector2, ring: PackedVector2Array) -> float:
-	var best := INF
-	for q in ring:
-		best = minf(best, p.distance_to(q))
-	return best
-
-
-func _hang(body: StaticBody3D, shape: Shape3D, xf: Transform3D) -> void:
-	var c := CollisionShape3D.new()
-	c.shape = shape
-	c.transform = xf
-	body.add_child(c)
 
 
 # ---------------------------------------------------------------- small changes in the parts

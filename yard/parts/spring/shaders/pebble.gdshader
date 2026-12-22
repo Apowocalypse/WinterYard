@@ -1,12 +1,13 @@
 // The hot spring's pebbles: grained, wet at the water's edge, more and more under the snow away from it.
 shader_type spatial;
+uniform mat4 pool_inv;
 uniform sampler2D noise_t : filter_linear_mipmap, repeat_enable;
 uniform sampler2D stone : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 colour : source_color = vec3(0.5);
-uniform vec2 pool;                      // middle of the water, world x and z
+uniform vec2 pool = vec2(-0.4, 0.6);                      // middle of the water, pool space
 varying vec3 wp;
 varying vec3 wn;
-void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; wn = mat3(MODEL_MATRIX) * NORMAL; }
+void vertex() { mat4 m = pool_inv * MODEL_MATRIX; wp = (m * vec4(VERTEX, 1.0)).xyz; wn = mat3(m) * NORMAL; }
 void fragment() {
 	vec3 n = normalize(wn);
 	vec3 f = texture(noise_t, wp.xz * 2.3 + wp.y).rgb, fine = texture(noise_t, wp.xz * 9.0 + wp.yy * 5.0).rgb, big = texture(noise_t, wp.xz * 0.35).rgb;
@@ -19,6 +20,6 @@ void fragment() {
 	ALBEDO = mix(c * mix(0.55, 1.0, smoothstep(0.2, 0.34, wp.y)), vec3(0.80, 0.83, 0.885), s);
 	ROUGHNESS = mix(mix(0.25, 0.7, smoothstep(0.2, 0.34, wp.y)), 0.62, s);
 	SPECULAR = 0.35;
-	NORMAL = normalize(mat3(VIEW_MATRIX) * normalize(mix(n, vec3(0.0, 1.0, 0.0), s * 0.45) + (fine - 0.5) * 0.35 * (1.0 - s)));
+	NORMAL = normalize(mat3(VIEW_MATRIX) * (transpose(mat3(pool_inv)) * normalize(mix(n, vec3(0.0, 1.0, 0.0), s * 0.45) + (fine - 0.5) * 0.35 * (1.0 - s))));
 	BACKLIGHT = vec3(0.11, 0.13, 0.17) * s;
 }

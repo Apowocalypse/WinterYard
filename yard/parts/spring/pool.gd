@@ -1,7 +1,8 @@
 @tool
 extends Node3D
 ## Winter onsen pool. Instance pool.tscn anywhere; it brings no sky, sun or camera.
-## Steam, water, splash, lanterns and lamp flicker all repeat every 4 s.
+## Snow, steam, pool, splash, lanterns and lamp flicker repeat every 4 s; the brook never repeats.
+## set_lights(false) puts out every lamp, screen and lantern. Collision comes with the model.
 ## Move, rotate or place it freely (no scaling).
 
 const LOOP := 4.0
@@ -10,9 +11,11 @@ const SPLASH := Vector3(-2.52, 0.0, 0.55)  # where the spout lands
 const FX_LAYER := 2
 
 @export var steam := true
+@export var lights := true: set = set_lights
 
 var _dir := ""
 var _materials := {}
+var _glow := {}                 # materials that shine: name -> [material, colour lit, colour unlit]
 var _lamp_energy: Array[float] = []
 var _time := 0.0
 
@@ -20,6 +23,7 @@ var _time := 0.0
 func _ready() -> void:
 	_dir = (get_script() as Script).resource_path.get_base_dir()
 	_materials.clear()
+	_glow.clear()
 	_lamp_energy.clear()
 	for lamp: OmniLight3D in $lamps.get_children():
 		_lamp_energy.append(lamp.light_energy)
@@ -27,6 +31,7 @@ func _ready() -> void:
 	if steam:
 		_build_steam()
 	_build_drops()
+	set_lights(lights)
 	set_notify_transform(true)
 	_place()
 	if not Engine.is_editor_hint():
@@ -45,6 +50,19 @@ func _process(delta: float) -> void:
 	for i in _lamp_energy.size():
 		($lamps.get_child(i) as OmniLight3D).light_energy = _lamp_energy[i] * (1.0
 				+ 0.07 * sin(TAU * 5.0 * u + i * 2.1) + 0.05 * sin(TAU * 11.0 * u + i * 4.3))
+
+
+## The one switch for all light of the spring: lamps and everything that glows. Unlit paper stays pale, not black.
+func set_lights(on: bool) -> void:
+	lights = on
+	if not is_node_ready() and _dir == "":
+		return
+	$lamps.visible = on
+	for entry: Array in _glow.values():
+		var material := entry[0] as StandardMaterial3D
+		material.albedo_color = entry[1] if on else entry[2]
+		material.emission = entry[3] if on else Color(0.62, 0.60, 0.55)
+		material.emission_energy_multiplier = entry[4] if on else 0.10
 
 
 func _notification(what: int) -> void:
@@ -81,8 +99,14 @@ func _rock(detail: String, params: Dictionary, atlas := false) -> ShaderMaterial
 	return _shader("rock", params)
 
 
-func _wood(wood: String, tint: Vector3, roughness: float, frost: float) -> ShaderMaterial:
-	return _shader("wood", {"albedo_tex": _tex(wood + "_col.jpg"), "normal_tex": _tex(wood + "_nrm.png"),
+## Stone that people have set or dressed: no atlas tile, but relief close up.
+func _stone(detail: String, params: Dictionary) -> ShaderMaterial:
+	params.merge({"detail_nrm": _tex(detail + "_nrm.png")})
+	return _rock(detail, params)
+
+
+func _wood(wood: String, tint: Vector3, roughness: float, frost: float, weathering := 0.12) -> ShaderMaterial:
+	return _shader("wood", {"weathering": weathering, "albedo_tex": _tex(wood + "_col.jpg"), "normal_tex": _tex(wood + "_nrm.png"),
 			"noise_tex": _tex("noise_rgb.png"), "tint": tint, "roughness": roughness, "frost": frost})
 
 
@@ -92,26 +116,32 @@ func _make(material_name: String) -> Material:
 		"rock_dark": return _rock("rock_dark", {"roughness": 0.55, "wet_z": 0.16}, true)
 		"rock_wet": return _rock("rock_dark", {"roughness": 0.3, "wet_z": 0.3}, true)
 		"rock_tan": return _rock("rock_tan", {"roughness": 0.55, "wet_z": 0.16}, true)
-		"step_stone": return _rock("rock_grey", {"roughness": 0.6, "wet_z": -9.0}, true)
-		"rock_dark_s": return _rock("rock_dark", {"tint": Vector3(0.9, 0.9, 0.95), "roughness": 0.55})
-		"rock_grey_s": return _rock("rock_grey", {"tint": Vector3(0.6, 0.58, 0.55), "roughness": 0.8, "frost": 0.9})
+		"cut_stone": return _stone("rock_grey", {"tint": Vector3(1.02, 0.95, 0.84), "roughness": 0.65, "wet_z": 0.06, "frost": 0.35, "bump": 0.9, "detail_scale": 0.8, "mottle": 0.35})
+		"found_stone": return _stone("rock_grey", {"tint": Vector3(0.62, 0.61, 0.60), "roughness": 0.65, "wet_z": 0.09, "frost": 0.35, "bump": 0.9, "detail_scale": 0.7, "mottle": 0.7})
+		"rock_dark_s": return _stone("rock_dark", {"tint": Vector3(0.9, 0.9, 0.95), "roughness": 0.55, "bump": 0.7})
+		"rock_grey_s": return _stone("rock_grey", {"tint": Vector3(0.6, 0.58, 0.55), "roughness": 0.8, "frost": 0.9, "bump": 0.7})
 		"pool_pale_stone_s": return _rock("rock_grey", {"tint": Vector3(0.7, 1.7, 1.65), "frost": 0.0, "wet_z": -9.0, "detail_scale": 1.1})
-		"lantern_stone_mossy": return _rock("rock_grey", {"tint": Vector3(1.4, 1.38, 1.32), "roughness": 0.85, "frost": 0.75, "wet_z": -9.0, "detail_scale": 1.4})
+		"lantern_stone_mossy": return _rock("rock_grey", {"tint": Vector3(1.75, 1.8, 1.85), "roughness": 0.85, "frost": 0.75, "wet_z": -9.0, "detail_scale": 1.4, "mottle": 0.0, "bump": 0.5, "detail_nrm": _tex("rock_grey_nrm.png")})
 		"pool_bed": return _rock("poolbed", {"frost": 0.0, "wet_z": -9.0, "detail_scale": 0.45, "roughness": 0.6})
 		"wood_dark": return _wood("wood_dark", Vector3.ONE, 0.6, 0.55)
 		"wood_warm": return _wood("wood_warm", Vector3(0.6, 0.62, 0.64), 0.55, 0.7)
 		"wood_light": return _wood("wood_light", Vector3(0.55, 0.57, 0.57), 0.6, 0.0)
 		"wood_planks": return _wood("planks", Vector3.ONE, 0.55, 0.45)
 		"wood_floor_indoor": return _wood("planks", Vector3.ONE, 0.45, 0.0)
-		"bark": return _wood("bark", Vector3.ONE, 0.85, 0.8)
-		"bamboo_weathered": return _wood("wood_light", Vector3(0.36, 0.46, 0.2), 0.4, 0.8)
-		"ground_snow_gravel": return _shader("ground", {"albedo_tex": _tex("ground_col.jpg"), "normal_tex": _tex("ground_nrm.png"), "snow_nrm": _tex("snow_nrm.png")})
+		"bark": return _wood("bark", Vector3.ONE, 0.85, 0.8, 0.6)
+		"bamboo_weathered": return _wood("wood_light", Vector3(0.36, 0.46, 0.2), 0.4, 0.8, 0.3)
+		"bamboo_stick": return _wood("wood_light", Vector3(1.0, 0.98, 0.80), 0.45, 0.25, 0.0)
+		"end_grain": return _wood("endgrain", Vector3(0.80, 0.78, 0.74), 0.75, 0.15, 0.0)
+		"wicker": return _wood("wicker", Vector3.ONE, 0.7, 0.0, 0.0)
+		"towel_white": return _wood("terry", Vector3(0.80, 0.79, 0.76), 0.95, 0.0, 0.0)
+		"towel_cloth": return _wood("terry", Vector3(0.36, 0.035, 0.045), 0.95, 0.0, 0.0)
+		"cushion_indigo": return _wood("terry", Vector3(0.045, 0.075, 0.17), 0.95, 0.0, 0.0)
+		"robe_cotton": return _wood("terry", Vector3(0.20, 0.27, 0.42), 0.95, 0.0, 0.0)
+		"cord_hemp": return _wood("terry", Vector3(0.42, 0.33, 0.20), 0.9, 0.0, 0.0)
 		"snow": return _shader("snow", {"normal_tex": _tex("snow_nrm.png"), "noise_tex": _tex("noise_rgb.png")})
-		"conifer_card": return _shader("card", {"albedo_tex": _tex("card_bough.png")})
 		"twig_card": return _shader("card", {"albedo_tex": _tex("card_twig.png")})
-		"shrub_card": return _shader("card", {"albedo_tex": _tex("card_shrub.png")})
 		"water_hot_spring": return _shader("water_pool", {"normal_tex": _tex("water_nrm.png"), "splash": Vector2(SPLASH.x, SPLASH.z)}, -2)
-		"water_cold_stream": return _shader("water_stream", {"normal_tex": _tex("water_nrm.png"), "noise_tex": _tex("noise_rgb.png")}, -2)
+		"water_cold_stream": return _shader("water_stream", {"normal_tex": _tex("water_nrm.png"), "brook_map": _tex("brook_map.png")}, -2)
 		"spout_water": return _shader("spout", {"noise_tex": _tex("noise_rgb.png")}, -1)
 	return null
 
@@ -120,7 +150,7 @@ func _dress(node: Node) -> void:
 	var instance := node as MeshInstance3D
 	if instance:
 		# too small for their shadows to be seen
-		if instance.name.begins_with("pebbles") or instance.name.begins_with("icicle") or instance.name.begins_with("shrubs"):
+		if instance.name.begins_with("pebbles") or instance.name.begins_with("icicle"):
 			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in instance.mesh.get_surface_count():
 			var source := instance.mesh.surface_get_material(i)
@@ -133,8 +163,17 @@ func _dress(node: Node) -> void:
 				ice.albedo_color = Color(0.82, 0.9, 0.97, 0.6)
 				instance.set_surface_override_material(i, ice)
 				continue
+			if key in ["shoji_paper", "lantern_glow"]:
+				if not _glow.has(key):
+					var shine := (source as StandardMaterial3D).duplicate() as StandardMaterial3D
+					_glow[key] = [shine, shine.albedo_color, Color(0.80, 0.76, 0.68), shine.emission, shine.emission_energy_multiplier]
+				instance.set_surface_override_material(i, _glow[key][0])
+				continue
 			if not _materials.has(key):
-				_materials[key] = _make(key)
+				if key.begins_with("pebble_"):
+					_materials[key] = _shader("pebble", {"noise_t": _tex("noise_rgb.png"), "stone": _tex("rock_grey_col.jpg"), "colour": (source as BaseMaterial3D).albedo_color})
+				else:
+					_materials[key] = _make(key)
 			if _materials[key]:
 				instance.set_surface_override_material(i, _materials[key])
 			if key.begins_with("water_") or key == "spout_water":

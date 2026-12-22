@@ -16,6 +16,7 @@ var _ids := [0, 0]            # player and camera in use; 0 = none
 var _restore := []            # the player's state from before flying
 var _shooting := false
 var _panel := PanelContainer.new()
+var _help: Label
 var _info := Label.new()
 var _note := Label.new()
 var _note_timer := Timer.new()
@@ -51,7 +52,7 @@ func _build() -> void:
 	box.custom_minimum_size.x = 400
 	box.add_theme_constant_override("separation", 8)
 	_panel.add_child(box)
-	_label(box, HELP)
+	_help = _label(box, HELP)
 	_slider(box, "walk", "Walking speed", 0.5, 10.0, 0.1, "%.1f m/s")
 	_fly_box.text = "Fly / noclip (F2)"
 	_fly_box.focus_mode = Control.FOCUS_NONE    # no control takes keys: they all stay with the game
@@ -275,6 +276,7 @@ func set_fly(on: bool) -> void:
 
 func set_open(open: bool) -> void:
 	_panel.visible = open
+	_help.text = HELP + ("\nL all lights on and off" if get_tree().has_group("lights_key") else "")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open else Input.MOUSE_MODE_CAPTURED
 
 

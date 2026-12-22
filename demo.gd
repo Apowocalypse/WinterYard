@@ -1,5 +1,5 @@
 extends Node3D
-## Walk through the yard. 1 to 8 jump to the places, N day or dusk, E uses gates, cage door, ring switch, notebook and cup, F11 full screen.
+## Walk through the yard. 1 to 8 jump to the places, N day or dusk, L all lights, E uses gates, cage door, ring switch, notebook and cup, F11 full screen.
 
 ## key -> place: plan position (x east, y north), point looked at (x, y, height)
 const PLACES := {
@@ -20,6 +20,7 @@ const AERIAL_HEIGHT := 62.0
 
 
 func _ready() -> void:
+	add_to_group("lights_key")                   # the F1 menu then names key L
 	go("start")
 
 
@@ -47,6 +48,8 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		go(PLACES.keys()[k - KEY_0])
 	elif k == KEY_N:
 		yard.dusk = not yard.dusk
+	elif k == KEY_L:
+		yard.set_lights(not yard.lights)
 	elif k == KEY_F11:
 		var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)

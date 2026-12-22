@@ -2,22 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://di82plfd1evfc"
-path.bptc="res://.godot/imported/card_bough.png-13cb5bb1025588ccea39ebbcbd7b9d16.bptc.ctex"
+uid="uid://c76tjir4f4r1a"
+path="res://.godot/imported/brook_map.png-017eeb781c692b093f3673b3b5ea2009.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://yard/parts/spring/textures/card_bough.png"
-dest_files=["res://.godot/imported/card_bough.png-13cb5bb1025588ccea39ebbcbd7b9d16.bptc.ctex"]
+source_file="res://yard/parts/spring/textures/brook_map.png"
+dest_files=["res://.godot/imported/brook_map.png-017eeb781c692b093f3673b3b5ea2009.ctex"]
 
 [params]
 
-compress/mode=2
-compress/high_quality=true
+compress/mode=0
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

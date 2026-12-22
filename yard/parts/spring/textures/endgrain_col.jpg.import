@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dj0e45s2b3jdm"
-path.s3tc="res://.godot/imported/ground_nrm.png-758b8f87559732de20e760b0f50942ed.s3tc.ctex"
+uid="uid://2seaaow18why"
+path.s3tc="res://.godot/imported/endgrain_col.jpg-4b3852cb358ea07a10c096357d1f6f90.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://yard/parts/spring/textures/ground_nrm.png"
-dest_files=["res://.godot/imported/ground_nrm.png-758b8f87559732de20e760b0f50942ed.s3tc.ctex"]
+source_file="res://yard/parts/spring/textures/endgrain_col.jpg"
+dest_files=["res://.godot/imported/endgrain_col.jpg-4b3852cb358ea07a10c096357d1f6f90.s3tc.ctex"]
 
 [params]
 
@@ -22,7 +22,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

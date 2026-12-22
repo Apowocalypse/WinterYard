@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5j18o0dha4ak"
-path.bptc="res://.godot/imported/rock_atlas_nrm.png-98dac297615bc5f482dd1cb9d37b16a6.bptc.ctex"
+uid="uid://cdk6462d3wudg"
+path.s3tc="res://.godot/imported/rock_atlas_nrm.png-98dac297615bc5f482dd1cb9d37b16a6.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://yard/parts/spring/textures/rock_atlas_nrm.png"
-dest_files=["res://.godot/imported/rock_atlas_nrm.png-98dac297615bc5f482dd1cb9d37b16a6.bptc.ctex"]
+dest_files=["res://.godot/imported/rock_atlas_nrm.png-98dac297615bc5f482dd1cb9d37b16a6.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -1,6 +1,6 @@
 @echo off
 rem Starts the yard; the first start imports the models and textures. Needs Godot 4.7.1.
-rem Keys: WASD, mouse, Shift, 1-8 places, N dusk, E use, F1 debug menu, F11 full screen
+rem Keys: WASD, mouse, Shift, 1-8 places, N dusk, L lights, E use, F1 debug menu, F11 full screen
 setlocal
 if not defined GODOT set "GODOT=C:\Program Files\Godot\Godot_v4.7.1-stable_win64.exe"
 if not exist "%GODOT%" (

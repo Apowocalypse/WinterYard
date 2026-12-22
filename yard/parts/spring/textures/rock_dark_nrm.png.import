@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7n0ftixrmgkl"
-path.bptc="res://.godot/imported/card_shrub.png-828b0140c4a92f4e8faa81251263148a.bptc.ctex"
+uid="uid://d1qa8sqdue0ay"
+path.s3tc="res://.godot/imported/rock_dark_nrm.png-8a4ca288e3fff4f2b5bf90b76509ddb1.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,18 +11,18 @@ metadata={
 
 [deps]
 
-source_file="res://yard/parts/spring/textures/card_shrub.png"
-dest_files=["res://.godot/imported/card_shrub.png-828b0140c4a92f4e8faa81251263148a.bptc.ctex"]
+source_file="res://yard/parts/spring/textures/rock_dark_nrm.png"
+dest_files=["res://.godot/imported/rock_dark_nrm.png-8a4ca288e3fff4f2b5bf90b76509ddb1.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

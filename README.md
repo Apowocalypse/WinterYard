@@ -39,6 +39,7 @@ godot --path .
 | E | Use the gate, door, switch, book or cup you look at |
 | 1 to 8 | Jump to pen, crossroads, court, gazebo, hot spring, start line, stable, view from above |
 | N | Day or dusk |
+| L | All lights on or off |
 | F1 | Debug menu: walking speed, flying speed, field of view |
 | F2 | Fly |
 | F12, Shift+F12 | Screenshot, screenshot with a note (saved in `screenshots`) |
@@ -48,5 +49,5 @@ godot --path .
 
 ## Credits
 
-- **GlossandGlamour**
-- **[Apowocalypse](https://github.com/Apowocalypse)**
+- **[GlossandGlamour](https://iconoclast.neocities.org/)**: author of the original story
+- **[Apowocalypse](https://github.com/Apowocalypse)**: this 3D version
