@@ -1,0 +1,87 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="pool.gd" id="1"]
+[ext_resource type="PackedScene" path="pool_anim.glb" id="2"]
+
+[node name="pool" type="Node3D"]
+script = ExtResource("1")
+
+[node name="model" parent="." instance=ExtResource("2")]
+
+[node name="lamps" type="Node3D" parent="."]
+
+[node name="lamp_eave_0" type="OmniLight3D" parent="lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.404702, 3.7702, -2.82762)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 0.647
+light_specular = 0.4
+omni_range = 6
+omni_attenuation = 2.0
+light_size = 0.08
+
+[node name="lamp_eave_1" type="OmniLight3D" parent="lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15097, 3.76017, -3.74557)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 0.622
+light_specular = 0.4
+omni_range = 6
+omni_attenuation = 2.0
+light_size = 0.08
+
+[node name="lamp_eave_2" type="OmniLight3D" parent="lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.76383, 3.77711, -4.52129)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 0.649
+light_specular = 0.4
+omni_range = 6
+omni_attenuation = 2.0
+light_size = 0.08
+
+[node name="lamp_room" type="OmniLight3D" parent="lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.548005, 3.8, -5.05822)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 1.140
+light_specular = 0.4
+omni_range = 4
+omni_attenuation = 2.0
+light_size = 0.08
+shadow_enabled = true
+omni_shadow_mode = 0
+
+[node name="lamp_room_001" type="OmniLight3D" parent="lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.30322, 3.8, -6.51099)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 1.224
+light_specular = 0.4
+omni_range = 4
+omni_attenuation = 2.0
+light_size = 0.08
+
+[node name="lamp_under" type="OmniLight3D" parent="lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.599345, 1.35, -5.92992)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 0.645
+light_specular = 0.4
+omni_range = 6
+omni_attenuation = 2.0
+light_size = 0.08
+
+[node name="lamp_annex" type="OmniLight3D" parent="lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2138, 3.5, -7.4327)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 0.820
+light_specular = 0.4
+omni_range = 6
+omni_attenuation = 2.0
+light_size = 0.08
+
+[node name="lamp_lantern" type="OmniLight3D" parent="lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.34, -2.15)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 0.552
+light_specular = 0.4
+omni_range = 6
+omni_attenuation = 2.0
+light_size = 0.18
+shadow_enabled = true
+omni_shadow_mode = 0

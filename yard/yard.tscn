@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="scripts/yard.gd" id="yard"]
+[ext_resource type="Script" path="scripts/daylight.gd" id="day"]
+[ext_resource type="Shader" path="shaders/sky.gdshader" id="sky"]
+[ext_resource type="Texture2D" path="textures/noise_rgb.png" id="noise"]
+[ext_resource type="PackedScene" path="terrain/terrain.glb" id="terrain"]
+[ext_resource type="PackedScene" path="parts/court/court.glb" id="court"]
+[ext_resource type="PackedScene" path="parts/gazebo/gazebo.glb" id="gazebo"]
+[ext_resource type="PackedScene" path="parts/pen/pen.glb" id="pen"]
+[ext_resource type="Script" path="parts/pen/pen_ring.gd" id="ring"]
+[ext_resource type="PackedScene" path="parts/spring/pool.tscn" id="spring"]
+[ext_resource type="PackedScene" path="placeholders/house_placeholder.tscn" id="house"]
+[ext_resource type="PackedScene" path="placeholders/stable_placeholder.tscn" id="stable"]
+[ext_resource type="PackedScene" path="placeholders/neighbours_placeholder.tscn" id="shops"]
+
+[sub_resource type="ShaderMaterial" id="skymat"]
+shader = ExtResource("sky")
+shader_parameter/noise_tex = ExtResource("noise")
+
+[sub_resource type="Sky" id="skyres"]
+sky_material = SubResource("skymat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("skyres")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.36
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 2.0
+glow_enabled = true
+glow_intensity = 0.2
+glow_bloom = 0.0
+glow_hdr_threshold = 1.4
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.67, 0.69, 0.74, 1)
+fog_density = 0.88
+fog_depth_begin = 18.0
+fog_depth_end = 210.0
+fog_depth_curve = 0.8
+fog_sky_affect = 0.35
+
+[node name="yard" type="Node3D"]
+script = ExtResource("yard")
+
+[node name="daylight" type="Node3D" parent="."]
+script = ExtResource("day")
+
+[node name="environment" type="WorldEnvironment" parent="daylight"]
+environment = SubResource("env")
+
+[node name="sun" type="DirectionalLight3D" parent="daylight"]
+transform = Transform3D(0.847847, -0.354785, 0.39406, 0, 0.743171, 0.669101, -0.530241, -0.567296, 0.630095, 0, 10, 0)
+light_color = Color(1, 0.95, 0.92, 1)
+light_energy = 0.45
+shadow_enabled = true
+shadow_blur = 2.0
+directional_shadow_max_distance = 55.0
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.25
+
+[node name="terrain" parent="." instance=ExtResource("terrain")]
+
+[node name="court" parent="." instance=ExtResource("court")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -90, -2, -154)
+
+[node name="gazebo" parent="." instance=ExtResource("gazebo")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, -27, 0, -137)
+
+[node name="pen" parent="." instance=ExtResource("pen")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 1, 0, -57)
+script = ExtResource("ring")
+
+[node name="spring" parent="." instance=ExtResource("spring")]
+transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 42, 0, -158)
+
+[node name="house_placeholder" parent="." instance=ExtResource("house")]
+
+[node name="stable_placeholder" parent="." instance=ExtResource("stable")]
+
+[node name="neighbours_placeholder" parent="." instance=ExtResource("shops")]
+
+[node name="crossroads" type="Node3D" parent="."]
+
+[node name="marker_red" type="Marker3D" parent="crossroads"]
+transform = Transform3D(0.65077, 0, -0.75927, 0, 1, 0, 0.75927, 0, 0.65077, 14.862, 1.329, -140.502)
+
+[node name="marker_blue" type="Marker3D" parent="crossroads"]
+transform = Transform3D(0.19252, 0, 0.98129, 0, 1, 0, -0.98129, 0, 0.19252, 8.266, 1.33, -138.712)
+
+[node name="marker_silver" type="Marker3D" parent="crossroads"]
+transform = Transform3D(-0.58637, 0, 0.81004, 0, 1, 0, -0.81004, 0, -0.58637, 8.925, 1.324, -135.768)
+
+[node name="marker_yellow" type="Marker3D" parent="crossroads"]
+transform = Transform3D(-0.47869, 0, -0.87798, 0, 1, 0, 0.87798, 0, -0.47869, 15.337, 1.372, -136.179)

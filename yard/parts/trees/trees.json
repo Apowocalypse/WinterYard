@@ -1,0 +1,590 @@
+{
+ "trees": [
+  {
+   "name": "tree_spruce_01",
+   "species": "Norway spruce",
+   "height": 17.25,
+   "canopy_radius": 3.08,
+   "trunk_radius": 0.3,
+   "switch": [
+    21,
+    49,
+    105
+   ],
+   "triangles": [
+    20574,
+    4689,
+    779,
+    8
+   ],
+   "suits": [
+    "deep forest",
+    "edge"
+   ]
+  },
+  {
+   "name": "tree_spruce_02",
+   "species": "Norway spruce",
+   "height": 13.75,
+   "canopy_radius": 2.59,
+   "trunk_radius": 0.23,
+   "switch": [
+    19,
+    43,
+    93
+   ],
+   "triangles": [
+    16171,
+    3957,
+    779,
+    8
+   ],
+   "suits": [
+    "deep forest",
+    "clearing"
+   ]
+  },
+  {
+   "name": "tree_fir_01",
+   "species": "silver fir",
+   "height": 15.25,
+   "canopy_radius": 2.55,
+   "trunk_radius": 0.27,
+   "switch": [
+    20,
+    46,
+    98
+   ],
+   "triangles": [
+    15566,
+    4693,
+    779,
+    8
+   ],
+   "suits": [
+    "deep forest",
+    "edge"
+   ]
+  },
+  {
+   "name": "tree_pine_01",
+   "species": "Scots pine",
+   "height": 16.7,
+   "canopy_radius": 3.18,
+   "trunk_radius": 0.27,
+   "switch": [
+    21,
+    48,
+    103
+   ],
+   "triangles": [
+    17588,
+    4699,
+    780,
+    8
+   ],
+   "suits": [
+    "deep forest",
+    "beside a path",
+    "clearing"
+   ]
+  },
+  {
+   "name": "tree_spruce_03",
+   "species": "Norway spruce, half grown",
+   "height": 7.73,
+   "canopy_radius": 1.9,
+   "trunk_radius": 0.12,
+   "switch": [
+    14,
+    32,
+    68
+   ],
+   "triangles": [
+    9629,
+    2735,
+    779,
+    8
+   ],
+   "suits": [
+    "edge",
+    "deep forest"
+   ]
+  },
+  {
+   "name": "tree_fir_02",
+   "species": "silver fir, half grown",
+   "height": 5.8,
+   "canopy_radius": 1.6,
+   "trunk_radius": 0.09,
+   "switch": [
+    12,
+    27,
+    58
+   ],
+   "triangles": [
+    7555,
+    2611,
+    779,
+    8
+   ],
+   "suits": [
+    "edge",
+    "clearing"
+   ]
+  },
+  {
+   "name": "tree_spruce_04",
+   "species": "young spruce",
+   "height": 2.75,
+   "canopy_radius": 0.87,
+   "trunk_radius": 0.05,
+   "switch": [
+    8,
+    20,
+    42
+   ],
+   "triangles": [
+    2449,
+    1220,
+    485,
+    8
+   ],
+   "suits": [
+    "edge",
+    "clearing",
+    "beside a path"
+   ]
+  },
+  {
+   "name": "tree_birch_01",
+   "species": "silver birch",
+   "height": 14.43,
+   "canopy_radius": 2.38,
+   "trunk_radius": 0.17,
+   "switch": [
+    19,
+    44,
+    95
+   ],
+   "triangles": [
+    12392,
+    2943,
+    778,
+    8
+   ],
+   "suits": [
+    "edge",
+    "beside a path",
+    "clearing"
+   ]
+  },
+  {
+   "name": "tree_birch_02",
+   "species": "silver birch",
+   "height": 12.25,
+   "canopy_radius": 1.96,
+   "trunk_radius": 0.13,
+   "switch": [
+    17,
+    41,
+    87
+   ],
+   "triangles": [
+    11893,
+    2613,
+    779,
+    8
+   ],
+   "suits": [
+    "edge",
+    "deep forest"
+   ]
+  },
+  {
+   "name": "tree_oak_01",
+   "species": "oak",
+   "height": 12.91,
+   "canopy_radius": 5.17,
+   "trunk_radius": 0.46,
+   "switch": [
+    18,
+    42,
+    90
+   ],
+   "triangles": [
+    23496,
+    4700,
+    779,
+    8
+   ],
+   "suits": [
+    "clearing",
+    "edge"
+   ]
+  },
+  {
+   "name": "tree_maple_01",
+   "species": "maple",
+   "height": 14.44,
+   "canopy_radius": 2.65,
+   "trunk_radius": 0.27,
+   "switch": [
+    19,
+    45,
+    95
+   ],
+   "triangles": [
+    14301,
+    4048,
+    779,
+    8
+   ],
+   "suits": [
+    "deep forest",
+    "beside a path"
+   ]
+  },
+  {
+   "name": "tree_sapling_01",
+   "species": "young ash",
+   "height": 5.76,
+   "canopy_radius": 0.94,
+   "trunk_radius": 0.065,
+   "switch": [
+    12,
+    27,
+    58
+   ],
+   "triangles": [
+    1663,
+    828,
+    313,
+    8
+   ],
+   "suits": [
+    "edge",
+    "deep forest",
+    "beside a path"
+   ]
+  },
+  {
+   "name": "tree_hazel_01",
+   "species": "multi-stemmed hazel",
+   "height": 7.39,
+   "canopy_radius": 2.26,
+   "trunk_radius": 0.25,
+   "switch": [
+    13,
+    31,
+    66
+   ],
+   "triangles": [
+    8536,
+    1337,
+    730,
+    8
+   ],
+   "suits": [
+    "edge",
+    "clearing"
+   ]
+  },
+  {
+   "name": "tree_snag_01",
+   "species": "broken dead tree",
+   "height": 7.61,
+   "canopy_radius": 1.51,
+   "trunk_radius": 0.3,
+   "switch": [
+    13,
+    31,
+    67
+   ],
+   "triangles": [
+    6185,
+    777,
+    149,
+    8
+   ],
+   "suits": [
+    "deep forest"
+   ]
+  },
+  {
+   "name": "tree_bole_01",
+   "species": "tall beech trunk",
+   "height": 15.23,
+   "canopy_radius": 2.49,
+   "trunk_radius": 0.36,
+   "switch": [
+    20,
+    46,
+    98
+   ],
+   "triangles": [
+    11734,
+    2858,
+    778,
+    8
+   ],
+   "suits": [
+    "beside a path",
+    "beside the cage"
+   ]
+  },
+  {
+   "name": "tree_bole_02",
+   "species": "tall pine trunk",
+   "height": 17.76,
+   "canopy_radius": 2.55,
+   "trunk_radius": 0.31,
+   "switch": [
+    21,
+    50,
+    107
+   ],
+   "triangles": [
+    16964,
+    4699,
+    780,
+    8
+   ],
+   "suits": [
+    "beside a path",
+    "beside the cage"
+   ]
+  }
+ ],
+ "undergrowth": [
+  {
+   "name": "under_shrub_01",
+   "kind": "bare shrub",
+   "height": 1.64,
+   "radius": 0.91,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    1782,
+    387
+   ],
+   "suits": [
+    "deep forest",
+    "edge",
+    "beside a path",
+    "clearing"
+   ]
+  },
+  {
+   "name": "under_shrub_02",
+   "kind": "bare shrub",
+   "height": 1.12,
+   "radius": 0.75,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    2236,
+    386
+   ],
+   "suits": [
+    "deep forest",
+    "edge",
+    "beside a path",
+    "clearing"
+   ]
+  },
+  {
+   "name": "under_bush_01",
+   "kind": "low evergreen bush",
+   "height": 0.85,
+   "radius": 1.0,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    881,
+    383
+   ],
+   "suits": [
+    "deep forest",
+    "edge",
+    "beside a path",
+    "clearing"
+   ]
+  },
+  {
+   "name": "under_bush_02",
+   "kind": "low evergreen bush",
+   "height": 0.58,
+   "radius": 0.74,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    601,
+    383
+   ],
+   "suits": [
+    "deep forest",
+    "edge",
+    "beside a path",
+    "clearing"
+   ]
+  },
+  {
+   "name": "under_grass_01",
+   "kind": "dry grass",
+   "height": 0.68,
+   "radius": 0.66,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    672,
+    377
+   ],
+   "suits": [
+    "deep forest",
+    "edge",
+    "beside a path",
+    "clearing"
+   ]
+  },
+  {
+   "name": "under_fern_01",
+   "kind": "dry bracken",
+   "height": 0.27,
+   "radius": 0.72,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    432,
+    191
+   ],
+   "suits": [
+    "deep forest",
+    "edge",
+    "beside a path",
+    "clearing"
+   ]
+  },
+  {
+   "name": "under_log_01",
+   "kind": "fallen log",
+   "height": 0.65,
+   "radius": 1.82,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    641,
+    219
+   ],
+   "suits": [
+    "deep forest"
+   ]
+  },
+  {
+   "name": "under_log_02",
+   "kind": "fallen log",
+   "height": 0.58,
+   "radius": 1.36,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    429,
+    199
+   ],
+   "suits": [
+    "deep forest"
+   ]
+  },
+  {
+   "name": "under_stump_01",
+   "kind": "sawn stump",
+   "height": 0.7,
+   "radius": 0.45,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    521,
+    233
+   ],
+   "suits": [
+    "deep forest"
+   ]
+  },
+  {
+   "name": "under_stump_02",
+   "kind": "broken stump",
+   "height": 1.15,
+   "radius": 0.33,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    521,
+    233
+   ],
+   "suits": [
+    "deep forest"
+   ]
+  },
+  {
+   "name": "under_boulder_01",
+   "kind": "snowed boulder",
+   "height": 0.86,
+   "radius": 0.91,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    1744,
+    120
+   ],
+   "suits": [
+    "deep forest",
+    "edge",
+    "beside a path",
+    "clearing"
+   ]
+  },
+  {
+   "name": "under_boulder_02",
+   "kind": "snowed boulder",
+   "height": 0.54,
+   "radius": 0.57,
+   "switch": [
+    14,
+    55
+   ],
+   "triangles": [
+    1735,
+    120
+   ],
+   "suits": [
+    "deep forest",
+    "edge",
+    "beside a path",
+    "clearing"
+   ]
+  }
+ ],
+ "notes": "Distances in metres from the camera to the trunk base; LODn is used up to switch[n]. Plants that suit only 'deep forest' are dead wood: a few, away from paths, buildings and clearings. Trees stand upright on slopes up to 15 degrees; turn logs, stumps and boulders with the ground. LOD3 is two crossed upright cards: seen steeply from above (over about 35 degrees) use LOD2 instead."
+}
