@@ -14,7 +14,7 @@ A snowy stable yard you can walk through in first person: pen, crossroads, court
 1. Clone the repository, or download it as a ZIP and unpack it.
 2. Double-click `start.bat`.
 
-The first start imports the models and textures, which takes about six minutes. After that the game starts right away.
+The first start, and the first one after an update, imports the models and textures, which takes about six minutes. After that the game starts right away.
 
 `start.bat` expects Godot at `%ProgramFiles%\Godot\Godot_v4.7.1-stable_win64.exe`. If yours is somewhere else, set its path once in a command prompt, then double-click `start.bat` again:
 
