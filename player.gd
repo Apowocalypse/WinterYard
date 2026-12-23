@@ -8,7 +8,6 @@ const EYE := 1.7
 @export var walk_speed := 1.9
 @export var run_speed := 5.5
 var hover := false                 # aerial view: glides level, does not fall
-var auto := Vector3.ZERO           # a test drives the body with this instead of the keys
 
 @onready var cam: Camera3D = $camera
 
@@ -35,8 +34,6 @@ func _key(k: Key) -> float:
 func _physics_process(delta: float) -> void:
 	var want := Vector3(_key(KEY_D) - _key(KEY_A), 0, _key(KEY_S) - _key(KEY_W))
 	want = (basis * want).normalized() * (run_speed if Input.is_physical_key_pressed(KEY_SHIFT) else walk_speed)
-	if auto != Vector3.ZERO:
-		want = auto
 	if hover:
 		position += want * 6.0 * delta
 		return

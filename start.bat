@@ -2,7 +2,7 @@
 rem Starts the game; the first start imports the models and textures. Needs Godot 4.7.1.
 rem Keys: WASD, mouse, Shift, 1-9 places, N dusk, L lights, E use, F1 debug menu, F11 full screen
 setlocal
-if not defined GODOT set "GODOT=C:\Program Files\Godot\Godot_v4.7.1-stable_win64.exe"
+if not defined GODOT set "GODOT=%ProgramFiles%\Godot\Godot_v4.7.1-stable_win64.exe"
 if not exist "%GODOT%" (
 	echo Godot 4.7.1 not found. Set GODOT to the path of its .exe and start again.
 	pause

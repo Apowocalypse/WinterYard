@@ -16,7 +16,7 @@ A snowy stable yard you can walk through in first person: pen, crossroads, court
 
 The first start imports the models and textures, which takes about six minutes. After that the game starts right away.
 
-`start.bat` expects Godot at `C:\Program Files\Godot\Godot_v4.7.1-stable_win64.exe`. If yours is somewhere else, set its path once in a command prompt, then double-click `start.bat` again:
+`start.bat` expects Godot at `%ProgramFiles%\Godot\Godot_v4.7.1-stable_win64.exe`. If yours is somewhere else, set its path once in a command prompt, then double-click `start.bat` again:
 
 ```
 setx GODOT "D:\path\to\Godot_v4.7.1-stable_win64.exe"
@@ -44,7 +44,7 @@ godot --path .
 | L | All lights on or off |
 | K | Snowfall on or off |
 | F | Fog on or off |
-| F1 | Debug menu: all keys, walking speed, flying speed, field of view |
+| F1 | Debug menu: controls, walking speed, flying speed, field of view |
 | F2 | Fly |
 | F12, Shift+F12 | Screenshot, screenshot with a note (saved in `screenshots`) |
 | F11 | Full screen or window |
