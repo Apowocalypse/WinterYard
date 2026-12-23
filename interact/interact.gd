@@ -42,6 +42,8 @@ func _ready() -> void:
 	_hint.add_theme_constant_override("outline_size", 6)
 	_hint.add_theme_color_override("font_outline_color", Color.BLACK)
 	add_child(_hint)
+	for node: Node in get_tree().root.find_children("*", "", true, false):      # in a normal start the main scene is in the tree before any _ready runs
+		_added(node)
 	get_tree().node_added.connect(_added)
 
 
@@ -123,8 +125,17 @@ func _know(door: Node3D) -> void:
 		door.set_meta("use_closed", door.transform)
 
 
-## All leaves of the same door.
+## All leaves of the same door. Looked for once: a floor has hundreds of objects, and a curtain with ten rings asks ten times in every step.
+var _leaves_of := {}
 func _leaves(door: Node3D) -> Array[Node3D]:
+	if not _leaves_of.has(door):
+		var all := _find_leaves(door)
+		for leaf in all:
+			_leaves_of[leaf] = all
+	return _leaves_of[door]
+
+
+func _find_leaves(door: Node3D) -> Array[Node3D]:
 	var all: Array[Node3D] = [door]
 	var id: Variant = _extras(door).get("door")
 	if id != null:
@@ -247,9 +258,13 @@ func _move_doors(delta: float) -> void:
 	var next := {}                       # leaf -> how far open after this step
 	for door in _moving:
 		next[door] = move_toward(float(door.get_meta("use_at")), 1.0 if door.get_meta("use_open") else 0.0, delta / TIME)
+	var blocked := {}                    # first leaf of a door -> is the player in its way?
 	for door: Node3D in next:
 		# wait until the way is free, all leaves together
-		if _leaves(door).any(func(leaf: Node3D) -> bool: return next.has(leaf) and _in_the_way(leaf, _pose(leaf, next[leaf]))):
+		var all := _leaves(door)
+		if not blocked.has(all[0]):
+			blocked[all[0]] = all.any(func(leaf: Node3D) -> bool: return next.has(leaf) and _in_the_way(leaf, _pose(leaf, next[leaf])))
+		if blocked[all[0]]:
 			continue
 		place(door, next[door])
 		if next[door] == (1.0 if door.get_meta("use_open") else 0.0):

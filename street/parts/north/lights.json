@@ -1,0 +1,186 @@
+[
+ {
+  "name": "st_north_lamps",
+  "type": "omni",
+  "at": [
+   -45.5,
+   0.6,
+   2.62
+  ],
+  "aim": [
+   -45.5,
+   0.6,
+   0
+  ],
+  "color": [
+   1,
+   0.79,
+   0.56
+  ],
+  "range": 9.0,
+  "strength": 4.4,
+  "shadow": true,
+  "specular": 0.0
+ },
+ {
+  "name": "st_north_florist",
+  "type": "omni",
+  "at": [
+   -32.5,
+   0.6,
+   2.62
+  ],
+  "aim": [
+   -32.5,
+   0.6,
+   0
+  ],
+  "color": [
+   1,
+   0.79,
+   0.56
+  ],
+  "range": 9.0,
+  "strength": 4.4,
+  "shadow": true,
+  "specular": 0.0
+ },
+ {
+  "name": "st_north_cafe",
+  "type": "omni",
+  "at": [
+   -19.5,
+   0.6,
+   2.62
+  ],
+  "aim": [
+   -19.5,
+   0.6,
+   0
+  ],
+  "color": [
+   1,
+   0.79,
+   0.56
+  ],
+  "range": 9.0,
+  "strength": 4.4,
+  "shadow": true,
+  "specular": 0.0
+ },
+ {
+  "name": "st_north_bookshop",
+  "type": "omni",
+  "at": [
+   -6.5,
+   0.6,
+   2.62
+  ],
+  "aim": [
+   -6.5,
+   0.6,
+   0
+  ],
+  "color": [
+   1,
+   0.79,
+   0.56
+  ],
+  "range": 9.0,
+  "strength": 4.4,
+  "shadow": true,
+  "specular": 0.0
+ },
+ {
+  "name": "st_north_tailor",
+  "type": "omni",
+  "at": [
+   30.5,
+   0.6,
+   2.62
+  ],
+  "aim": [
+   30.5,
+   0.6,
+   0
+  ],
+  "color": [
+   1,
+   0.79,
+   0.56
+  ],
+  "range": 9.0,
+  "strength": 4.4,
+  "shadow": true,
+  "specular": 0.0
+ },
+ {
+  "name": "st_north_gallery",
+  "type": "omni",
+  "at": [
+   43.5,
+   0.6,
+   2.62
+  ],
+  "aim": [
+   43.5,
+   0.6,
+   0
+  ],
+  "color": [
+   1,
+   0.79,
+   0.56
+  ],
+  "range": 9.0,
+  "strength": 4.4,
+  "shadow": true,
+  "specular": 0.0
+ },
+ {
+  "name": "st_north_ceramics",
+  "type": "omni",
+  "at": [
+   56.5,
+   0.6,
+   2.62
+  ],
+  "aim": [
+   56.5,
+   0.6,
+   0
+  ],
+  "color": [
+   1,
+   0.79,
+   0.56
+  ],
+  "range": 9.0,
+  "strength": 4.4,
+  "shadow": true,
+  "specular": 0.0
+ },
+ {
+  "name": "st_north_atelier",
+  "type": "omni",
+  "at": [
+   69.5,
+   0.6,
+   2.62
+  ],
+  "aim": [
+   69.5,
+   0.6,
+   0
+  ],
+  "color": [
+   1,
+   0.79,
+   0.56
+  ],
+  "range": 9.0,
+  "strength": 4.4,
+  "shadow": true,
+  "specular": 0.0
+ }
+]

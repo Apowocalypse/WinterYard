@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="player.gd" id="3"]
 [ext_resource type="PackedScene" path="house/house.tscn" id="4"]
 [ext_resource type="PackedScene" path="stable/stable.tscn" id="5"]
+[ext_resource type="Script" path="street/street.gd" id="6"]
 
 [sub_resource type="CapsuleShape3D" id="cap"]
 radius = 0.28
@@ -17,6 +18,9 @@ script = ExtResource("1")
 
 [node name="stable" parent="." instance=ExtResource("5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7, 0, -199.6)
+
+[node name="street" type="Node3D" parent="."]
+script = ExtResource("6")
 
 [node name="yard" parent="." instance=ExtResource("2")]
 

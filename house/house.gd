@@ -269,6 +269,7 @@ func _probes() -> void:
 		p.layers = PROBES
 		p.cull_mask = INDOORS | SHELL | FOR_PROBES
 		p.reflection_mask = INDOORS | SHELL
+		p.add_to_group("room_probes")
 		add_child(p, true)                      # not below its floor: a hidden probe forgets its picture
 
 
@@ -321,7 +322,7 @@ func _lamp_cards() -> void:
 func _refresh_probes() -> void:
 	for p: Node in find_children("probe_*", "ReflectionProbe", true, false):
 		(p as ReflectionProbe).position.y += 0.0005 if dusk else -0.0005     # moving it is the engine's way to ask for a new picture
-	warm = 9 * data.rooms.size() + 30
+	warm = 9 * get_tree().get_node_count_in_group("room_probes") + 30       # the engine draws one side of one probe per frame, for all buildings together
 	_overview.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 
 

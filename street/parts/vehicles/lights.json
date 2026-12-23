@@ -1,0 +1,46 @@
+[
+ {
+  "name": "st_vehicles_speeder_glow_0",
+  "type": "omni",
+  "at": [
+   16.864,
+   -5.8,
+   0.055
+  ],
+  "aim": [
+   16.864,
+   -5.8,
+   -1.015
+  ],
+  "color": [
+   0.42,
+   0.7,
+   1.0
+  ],
+  "range": 1.8,
+  "strength": 0.22,
+  "shadow": false
+ },
+ {
+  "name": "st_vehicles_speeder_glow_1",
+  "type": "omni",
+  "at": [
+   18.764,
+   -5.8,
+   0.055
+  ],
+  "aim": [
+   18.764,
+   -5.8,
+   -1.015
+  ],
+  "color": [
+   0.42,
+   0.7,
+   1.0
+  ],
+  "range": 1.8,
+  "strength": 0.22,
+  "shadow": false
+ }
+]

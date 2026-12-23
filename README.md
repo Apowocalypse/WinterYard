@@ -1,12 +1,12 @@
 # Winter Yard
 
-A snowy stable yard you can walk through in first person: pen, crossroads, court, gazebo, hot spring and race track in a winter forest, with the main house and the stable to walk into. The house has a shop on the ground floor, two flats and a workshop above it, and a training floor at the top. Made with Godot. The street and the neighbouring shops are still plain placeholders.
+A snowy stable yard you can walk through in first person: pen, crossroads, court, gazebo, hot spring and race track in a winter forest, with the main house and the stable to walk into. The house has a shop on the ground floor, two flats and a workshop above it, and a training floor at the top. In front of the shop runs a snowy city street with neighbouring shops, parked aircars and a skyline. Made with Godot.
 
 ## Requirements
 
 - **Godot 4.7.1**, standard version: [godotengine.org/download](https://godotengine.org/download)
 - **Windows** for `start.bat`. On other systems, use the commands below (not tested).
-- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super, where it averages more than 60 fps in 2560 x 1440 and the whole card uses about 5.3 GB of video memory. Cards with less than 6 GB have not been tested.
+- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super, where it averages more than 60 fps in 2560 x 1440 and the whole card uses about 5.5 GB of video memory. Cards with less than 6 GB have not been tested.
 - About 4 GB of free disk space
 
 ## Launch
@@ -39,7 +39,7 @@ godot --path .
 | E | Use the gate, door, drawer, switch, book or cup you look at |
 | 1 to 6, 8 | Jump to pen, crossroads, court, gazebo, hot spring, start line, view from above |
 | 7 | Jump to the stable; again: the next place inside it |
-| 9 | Jump to the house; again: the next place inside it |
+| 9 | Jump to the street in front of the shop; again: the next place on the street, then inside the house |
 | N | Day or dusk |
 | L | All lights on or off |
 | K | Snowfall on or off |

@@ -1,0 +1,178 @@
+[
+ {
+  "name": "st_south_lamp_1",
+  "type": "omni",
+  "at": [
+   -49.0,
+   -17.9,
+   2.5
+  ],
+  "aim": [
+   -49.0,
+   -17.9,
+   0
+  ],
+  "color": [
+   1,
+   0.72,
+   0.45
+  ],
+  "range": 7.5,
+  "strength": 1.6,
+  "shadow": false
+ },
+ {
+  "name": "st_south_lamp_2",
+  "type": "omni",
+  "at": [
+   -29.0,
+   -17.9,
+   2.4
+  ],
+  "aim": [
+   -29.0,
+   -17.9,
+   0
+  ],
+  "color": [
+   1,
+   0.62,
+   0.34
+  ],
+  "range": 7.5,
+  "strength": 1.4,
+  "shadow": false
+ },
+ {
+  "name": "st_south_lamp_3",
+  "type": "omni",
+  "at": [
+   -10.0,
+   -17.9,
+   2.5
+  ],
+  "aim": [
+   -10.0,
+   -17.9,
+   0
+  ],
+  "color": [
+   1,
+   0.72,
+   0.45
+  ],
+  "range": 9.0,
+  "strength": 1.9,
+  "shadow": false
+ },
+ {
+  "name": "st_south_lamp_4",
+  "type": "omni",
+  "at": [
+   5.5,
+   -17.9,
+   2.4
+  ],
+  "aim": [
+   5.5,
+   -17.9,
+   0
+  ],
+  "color": [
+   1,
+   0.72,
+   0.45
+  ],
+  "range": 7.5,
+  "strength": 1.5,
+  "shadow": false
+ },
+ {
+  "name": "st_south_lamp_5",
+  "type": "omni",
+  "at": [
+   20,
+   -17.9,
+   2.4
+  ],
+  "aim": [
+   20,
+   -17.9,
+   0
+  ],
+  "color": [
+   1,
+   0.72,
+   0.45
+  ],
+  "range": 7.5,
+  "strength": 1.5,
+  "shadow": false
+ },
+ {
+  "name": "st_south_lamp_6",
+  "type": "omni",
+  "at": [
+   36,
+   -17.9,
+   2.5
+  ],
+  "aim": [
+   36,
+   -17.9,
+   0
+  ],
+  "color": [
+   1,
+   0.72,
+   0.45
+  ],
+  "range": 7.5,
+  "strength": 1.8,
+  "shadow": false
+ },
+ {
+  "name": "st_south_lamp_7",
+  "type": "omni",
+  "at": [
+   55,
+   -17.9,
+   2.5
+  ],
+  "aim": [
+   55,
+   -17.9,
+   0
+  ],
+  "color": [
+   1,
+   0.72,
+   0.45
+  ],
+  "range": 7.5,
+  "strength": 1.8,
+  "shadow": false
+ },
+ {
+  "name": "st_south_lamp_8",
+  "type": "omni",
+  "at": [
+   78,
+   -17.9,
+   2.5
+  ],
+  "aim": [
+   78,
+   -17.9,
+   0
+  ],
+  "color": [
+   1,
+   0.72,
+   0.45
+  ],
+  "range": 7.5,
+  "strength": 1.6,
+  "shadow": false
+ }
+]

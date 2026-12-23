@@ -1,0 +1,208 @@
+[
+ {
+  "name": "st_ground_lamp_n_-47",
+  "type": "spot",
+  "at": [
+   -47.5,
+   -5.47,
+   6.4
+  ],
+  "aim": [
+   -47.5,
+   -5.15,
+   0.0
+  ],
+  "angle": 70,
+  "color": [
+   1.0,
+   0.74,
+   0.47
+  ],
+  "range": 15.0,
+  "strength": 10.0,
+  "shadow": false
+ },
+ {
+  "name": "st_ground_lamp_n_-11",
+  "type": "spot",
+  "at": [
+   -11.5,
+   -5.47,
+   6.4
+  ],
+  "aim": [
+   -11.5,
+   -5.15,
+   0.0
+  ],
+  "angle": 70,
+  "color": [
+   1.0,
+   0.74,
+   0.47
+  ],
+  "range": 15.0,
+  "strength": 10.0,
+  "shadow": true
+ },
+ {
+  "name": "st_ground_lamp_n_24",
+  "type": "spot",
+  "at": [
+   24.5,
+   -5.47,
+   6.4
+  ],
+  "aim": [
+   24.5,
+   -5.15,
+   0.0
+  ],
+  "angle": 70,
+  "color": [
+   1.0,
+   0.74,
+   0.47
+  ],
+  "range": 15.0,
+  "strength": 10.0,
+  "shadow": true
+ },
+ {
+  "name": "st_ground_lamp_n_60",
+  "type": "spot",
+  "at": [
+   60.5,
+   -5.47,
+   6.4
+  ],
+  "aim": [
+   60.5,
+   -5.15,
+   0.0
+  ],
+  "angle": 70,
+  "color": [
+   1.0,
+   0.74,
+   0.47
+  ],
+  "range": 15.0,
+  "strength": 10.0,
+  "shadow": false
+ },
+ {
+  "name": "st_ground_lamp_s_-31",
+  "type": "spot",
+  "at": [
+   -31.7,
+   -13.53,
+   6.4
+  ],
+  "aim": [
+   -31.7,
+   -13.85,
+   0.0
+  ],
+  "angle": 70,
+  "color": [
+   1.0,
+   0.74,
+   0.47
+  ],
+  "range": 15.0,
+  "strength": 10.0,
+  "shadow": false
+ },
+ {
+  "name": "st_ground_lamp_s_6",
+  "type": "spot",
+  "at": [
+   6.5,
+   -13.53,
+   6.4
+  ],
+  "aim": [
+   6.5,
+   -13.85,
+   0.0
+  ],
+  "angle": 70,
+  "color": [
+   1.0,
+   0.74,
+   0.47
+  ],
+  "range": 15.0,
+  "strength": 10.0,
+  "shadow": true
+ },
+ {
+  "name": "st_ground_lamp_s_42",
+  "type": "spot",
+  "at": [
+   42.5,
+   -13.53,
+   6.4
+  ],
+  "aim": [
+   42.5,
+   -13.85,
+   0.0
+  ],
+  "angle": 70,
+  "color": [
+   1.0,
+   0.74,
+   0.47
+  ],
+  "range": 15.0,
+  "strength": 10.0,
+  "shadow": true
+ },
+ {
+  "name": "st_ground_lamp_s_78",
+  "type": "spot",
+  "at": [
+   78.5,
+   -13.53,
+   6.4
+  ],
+  "aim": [
+   78.5,
+   -13.85,
+   0.0
+  ],
+  "angle": 70,
+  "color": [
+   1.0,
+   0.74,
+   0.47
+  ],
+  "range": 15.0,
+  "strength": 10.0,
+  "shadow": false
+ },
+ {
+  "name": "st_ground_stop",
+  "type": "omni",
+  "at": [
+   36.0,
+   -15.48,
+   2.35
+  ],
+  "aim": [
+   36.0,
+   -15.48,
+   0
+  ],
+  "color": [
+   1.0,
+   0.82,
+   0.62
+  ],
+  "range": 5.0,
+  "strength": 1.2,
+  "shadow": false
+ }
+]

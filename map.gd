@@ -1,6 +1,6 @@
 extends Node3D
-## The whole place: yard, main house and stable. Plan coordinates (x east, y north, z up; origin = south-west corner of the house) are Godot's (x, z, -y).
-## 1-8 places in the yard (7 the stable, again: its next place), 9 the house (again: its next place), N day or dusk, L all lights, K snowfall, F fog,
+## The whole place: yard, main house, stable and the street before the shop. Plan coordinates (x east, y north, z up; origin = south-west corner of the house) are Godot's (x, z, -y).
+## 1-8 places in the yard (7 the stable, again: its next place), 9 the street before the shop (again: across the street, bus stop, rooms of the house), N day or dusk, L all lights, K snowfall, F fog,
 ## E uses what you look at, F1 menu, F2 fly, F12 picture (with Shift: and a note), F11 full screen.
 
 ## the place: stand here (plan x, y), look at (x, y, height)
@@ -18,7 +18,9 @@ const PLACES := {
 const AERIAL_HEIGHT := 62.0
 ## 9, one after the other: stand (plan x, y, floor), look at
 const HOUSE_SPOTS := {
-	"street door": [Vector3(12.0, -7.2, 0.0), Vector3(12.0, 0.0, 3.0)],
+	"street door": [Vector3(13.4, -3.9, 0.0), Vector3(11.0, 0.0, 2.2)],
+	"across the street": [Vector3(9.6, -17.4, 0.0), Vector3(13.0, 0.0, 3.6)],
+	"bus stop": [Vector3(32.4, -17.4, 0.0), Vector3(39.0, -13.6, 1.5)],
 	"shop": [Vector3(12.0, 2.4, 0.0), Vector3(10.2, 7.6, 1.2)],
 	"back foyer": [Vector3(12.7, 14.6, 0.0), Vector3(12.3, 20.0, 1.4)],
 	"workshop": [Vector3(5.6, 14.4, 3.6), Vector3(4.4, 19.0, 4.7)],
@@ -35,21 +37,30 @@ const STABLE_SPOTS := {
 	"vet room": [Vector3(8.8, 26.0, 0.0), Vector3(12.0, 31.0, 1.2)],
 	"just inside the doors": [Vector3(6.3, 3.0, 0.0), Vector3(6.3, 0.0, 1.5)],
 }
+const YARD_DOOR := Vector3(12.4, 1.6, -20.0)
 const HOUSE_ROOF := [Vector2(12.4, 20.5), Vector2(0.8, 0.5), 2.7]     # the canopy over the yard door keeps the flakes off, too
 const STABLE_RIDGE := 6.2
+## no flakes: canopy over the yard door, shops north and south with their canopies, bus shelter, the houses across both ends (centre, half sizes, height)
+const ROOFS := [HOUSE_ROOF, [Vector2(12, 9.4), Vector2(160, 10.6), 4.3], [Vector2(12, -25.45), Vector2(160, 7.55), 11.5], [Vector2(36, -15.5), Vector2(2.1, 0.8), 2.6],
+	[Vector2(-155, -6.5), Vector2(7, 26.5), 14.0], [Vector2(179, -6.5), Vector2(7, 26.5), 14.0]]
+## the yard's two lamp posts before the stable (their numbers in the yard) stand symmetrical to its doors (x = 29), clear of the open leaves
+const DOOR_POSTS := {3: Vector2(24.7, 197.2), 4: Vector2(33.3, 197.2)}
 ## the yard's lamp posts on the walls of the two buildings: paler and weaker than on the snow, or bricks turn orange and graphite brown
 const SHELL := 1 << 18                   # the layer of both buildings' outer walls
+const PANES := 1 << 17                   # and of their windows
 const WALL_LAMP := [Color(1.0, 0.90, 0.78), 0.4]
 
 @onready var player: CharacterBody3D = $player
 @onready var yard: Node3D = $yard
 @onready var house: Node3D = $house
 @onready var stable: Node3D = $stable
+@onready var street: Node3D = $street
 var tour := {KEY_7: 0, KEY_9: 0}         # the next place of the house and the stable
 var _asked: Array[Array] = []            # [stand-in that the building switches, the real node, is it needed?]
 var _wall_lamps := {}                    # a lamp's second light, for the walls only -> the yard's own one
 var _yard_door: Node3D
 var _stable_doors: Array[Node]
+var _ways: Array[Node]                    # out of the back foyer towards the shop
 var _mirror_drawn := false
 
 
@@ -57,12 +68,13 @@ func _ready() -> void:
 	for key in ["lights_key", "snow_key", "fog_key"]:       # the F1 menu then names L, K and F
 		add_to_group(key)
 	_yard_door = house.find_child("sh_door_yard", true, false)
+	_ways = [house.find_child("f1_fitting_passage_curtain", true, false), house.find_child("sh_door_lobby_foyer", true, false)]
 	_stable_doors = stable.find_children("sh_slide_main_*", "Node3D", true, false)
 	_roofs()
+	_door_posts()
 	_pale_walls()
 	_shade(house, AABB(Vector3(0.35, 0.05, -19.65), Vector3(23.3, 10.2, 19.3)))
 	_shade(stable, AABB(Vector3(0.35, 0.05, -31.65), Vector3(11.9, 3.7, 31.3)))
-	yard.get_node("neighbours_placeholder/street").position.y += 0.027      # up to the foot of the shop front
 	_take_over(house.floors, [Callable(), _shop_seen, Callable(), Callable()])
 	_take_over(stable.parts, [Callable(), _stable_seen, _stable_seen, _stable_seen])
 	process_priority = 10                                    # after the buildings
@@ -70,19 +82,33 @@ func _ready() -> void:
 	go("start")
 
 
-## no flakes in the stable's roof and under the canopy (the yard knows only the plan's boxes)
+## no flakes in the stable's roof, under the canopy and in the street's houses (the yard knows only the plan's boxes)
 func _roofs() -> void:
 	for m: ShaderMaterial in yard._snow_mats:
 		var at: PackedVector4Array = m.get_shader_parameter("roof_at")
 		var size: PackedVector4Array = m.get_shader_parameter("roof_size")
 		var i := size.find(Vector4(0, 0, 0, 0))
-		at[i] = Vector4(HOUSE_ROOF[0].x, -HOUSE_ROOF[0].y, 1, 0)
-		size[i] = Vector4(HOUSE_ROOF[1].x, HOUSE_ROOF[1].y, HOUSE_ROOF[2], 1)
+		for r: Array in ROOFS:
+			at[i] = Vector4(r[0].x, -r[0].y, 1, 0)
+			size[i] = Vector4(r[1].x, r[1].y, r[2], 1)
+			i += 1
 		for k in size.size():
 			if absf(at[k].x - 29.0) < 0.1 and absf(at[k].y + 215.6) < 0.1:
 				size[k].z = STABLE_RIDGE
 		m.set_shader_parameter("roof_at", at)
 		m.set_shader_parameter("roof_size", size)
+
+
+func _door_posts() -> void:
+	for i: int in DOOR_POSTS:
+		var post := yard.get_node("lamp_%02d" % i) as Node3D
+		var at: Vector2 = DOOR_POSTS[i]
+		if Vector2(post.position.x - at.x, -post.position.z - at.y).length() > 4.0:
+			push_warning("lamp_%02d no longer stands before the stable: left where it is" % i)
+			continue
+		var sunk := post.position.y - ground(post.position.x + 0.6, -post.position.z)       # beside the post, not on it
+		post.position = Vector3(at.x, ground(at.x, at.y) + clampf(sunk, -0.06, 0.0), -at.y)
+		post.rotation.y = 0.0
 
 
 func _pale_walls() -> void:
@@ -95,7 +121,7 @@ func _pale_walls() -> void:
 			wall.light_color = WALL_LAMP[0]
 			l.add_child(wall)                           # goes out with it
 			wall.light_cull_mask = SHELL
-			l.light_cull_mask &= ~SHELL
+			l.light_cull_mask &= ~(SHELL | PANES)          # on glass a lamp is only a glaring spot
 			_wall_lamps[wall] = l
 
 
@@ -131,9 +157,29 @@ func _in_stable(p: Vector3) -> bool:
 	return p.x > 22.7 and p.x < 35.3 and p.z < -199.6 and p.z > -231.6 and p.y < STABLE_RIDGE
 
 
-## the ground floor, from the yard: its windows there are frosted, so only through the open door
+## the ground floor, from the yard: its windows there are frosted, but the yard door has a clear pane; from PANE_REACH on it is a few dots wide
+const PANE_REACH := 40.0
 func _shop_seen(eye: Vector3) -> bool:
-	return _in_house(eye) or eye.z > -20.0 or eye.y > 6.0 or _open(_yard_door) or house.warm > 0
+	return _in_house(eye) or eye.z > -20.0 or eye.y > 6.0 or eye.distance_to(YARD_DOOR) < PANE_REACH or _open(_yard_door) or house.warm > 0
+
+
+## and out through the same pane: from the back foyer, and from the rooms beside it when their doors stand open
+func _pane_near(eye: Vector3) -> bool:
+	return eye.z < -10.4
+
+
+## does one see from the back foyer into the shop, and so through its windows onto the street?
+func _through() -> bool:
+	return _ways.any(_open)
+
+
+## the street: all of it from itself, from every room of the house and from high up; from the yard only what looks over the shops; from the shut stable nothing
+func _street_seen(eye: Vector3) -> int:
+	if house.warm > 0 or eye.z > -20.0 or eye.y > 14.0 or (eye.y > 4.0 and eye.z > -60.0):
+		return street.ALL
+	if _in_stable(eye) and not _stable_doors.any(_open):
+		return street.NOTHING
+	return street.ALL if eye.distance_to(YARD_DOOR) < 90.0 and _through() else street.OVER_THE_ROOFS
 
 
 ## the stable's windows lie above eye level and show the roof from outside
@@ -168,8 +214,9 @@ func _process(_delta: float) -> void:
 		var on: bool = a[0].visible and a[2].call(eye)
 		if a[1].visible != on:
 			a[1].visible = on
-	# nobody sees the yard's things from the ground floor and from the shut stable
-	var blind: bool = (_in_house(eye) and eye.y < 3.4 and not _open(_yard_door)) or (_in_stable(eye) and not _stable_doors.any(_open))
+	street.show_for(_street_seen(eye), eye)
+	# nobody sees the yard's things from the street, from the ground floor and from the shut stable
+	var blind: bool = (eye.z > -20.0 and eye.y < 3.4 and not _open(_yard_door) and not _pane_near(eye)) or (_in_stable(eye) and not _stable_doors.any(_open))
 	for part in ["pen", "court", "gazebo", "spring"]:
 		var n := yard.get_node(part) as Node3D
 		if n.visible == blind:
@@ -204,6 +251,7 @@ func set_dusk(on: bool) -> void:
 	yard.dusk = on
 	house.dusk = on
 	stable.dusk = on
+	street.dusk = on
 	for wall: OmniLight3D in _wall_lamps:
 		var l: OmniLight3D = _wall_lamps[wall]
 		wall.light_energy = l.light_energy * WALL_LAMP[1]
