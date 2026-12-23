@@ -27,6 +27,8 @@ var _box_name := Label.new()
 var _box_view := TextureRect.new()
 var _text := TextEdit.new()
 var _text_path := ""
+var _framing_box := CheckBox.new()
+var _framing := ""            # the line for the picture the note belongs to
 var _before := []             # pause and mouse mode from before the box
 var _ctrl_left_over := false  # Ctrl of Ctrl+Enter still held: not a "fly down"
 
@@ -102,10 +104,16 @@ func _build_box() -> void:
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	_text.placeholder_text = "Your note about this picture"
+	_text.tab_input_mode = false    # Tab leaves the text for the check box and the buttons
 	box.add_child(_text)
 	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_END
 	box.add_child(row)
+	_framing_box.text = "Position data"
+	_framing_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_framing_box.toggled.connect(func(on: bool) -> void:
+		_cfg.set_value("menu", "position_data", on)
+		_cfg.save(CFG))
+	row.add_child(_framing_box)
 	for entry: Array in [["Cancel (Esc)", false], ["Save (Ctrl+Enter)", true]]:
 		var b := Button.new()
 		b.text = entry[0]
@@ -121,6 +129,7 @@ func _open_note(png: String, image: Image) -> void:
 	_box_name.text = "Note for " + png.get_file()
 	_box_view.texture = ImageTexture.create_from_image(image)
 	_text.text = ""
+	_framing_box.set_pressed_no_signal(_cfg.get_value("menu", "position_data", true))
 	_box.content_scale_factor = scale.y
 	_box.popup_centered(Vector2i(Vector2(640, 520) * scale.y))
 	_box.grab_focus()
@@ -134,14 +143,32 @@ func close_note(save: bool) -> void:
 	get_tree().paused = _before[0]
 	Input.mouse_mode = _before[1]
 	_box_view.texture = null
-	if not save or _text.text.strip_edges().is_empty():
+	var text := _text.text
+	if _framing_box.button_pressed and _framing:
+		text = text.strip_edges(false)
+		text += ("\n" if text else "") + _framing
+	if not save or text.strip_edges().is_empty():
 		return
 	var file := FileAccess.open(_text_path, FileAccess.WRITE)
 	if file:
-		file.store_string(_text.text)    # UTF-8
+		file.store_string(text)    # UTF-8
 		_show_note("Saved screenshots/%s" % _text_path.get_file())
 	else:
 		_show_note("Note not saved: %s" % error_string(FileAccess.get_open_error()))
+
+
+## "@map x y z yaw pitch fov [roll]", see README.md. As drawn: with the camera's offsets, and always the vertical fov.
+func _framing_line(c: Camera3D) -> String:
+	if c == null:
+		return ""
+	var scene := get_tree().current_scene
+	var map: String = scene.get_meta("map", scene.scene_file_path.get_file().get_basename()) if scene else ""
+	var t := c.get_camera_transform()
+	var turn := t.basis.get_euler() * (180.0 / PI)
+	var v := [t.origin.x, t.origin.y, t.origin.z, turn.y, turn.x, rad_to_deg(2.0 * atan(1.0 / c.get_camera_projection().y.y))]
+	if absf(turn.z) >= 0.005:
+		v.append(turn.z)
+	return "@%s " % map + " ".join(v.map(func(x: float) -> String: return String.num(snappedf(x, 0.01) + 0.0, 2).trim_suffix(".0")))
 
 
 func _on_box_input(event: InputEvent) -> void:
@@ -339,6 +366,7 @@ func screenshot(with_note := false) -> void:
 	view.canvas_cull_mask = 0
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
+	_framing = _framing_line(view.get_camera_3d())    # before anything moves again
 	var image := view.get_texture().get_image()
 	view.canvas_cull_mask = mask
 	var game := ProjectSettings.globalize_path("res://") if OS.has_feature("editor") else OS.get_executable_path().get_base_dir()

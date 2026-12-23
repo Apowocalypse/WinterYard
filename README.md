@@ -49,6 +49,8 @@ godot --path .
 | Esc | Free the mouse; click to look around again |
 | Alt+F4 | Quit |
 
+With "Position data" ticked in the note box, the note ends with a line like `@demo 44 1.68 15 17.35 -1.71 70`: scene, camera position x y z, yaw, pitch, vertical field of view, and roll if the camera is tilted.
+
 ## Credits
 
 - **[GlossandGlamour](https://iconoclast.neocities.org/)**: author of the original story
