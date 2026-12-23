@@ -1,0 +1,1663 @@
+{
+"pages": {
+"f1_all_floor_floor_oak": "f1_0",
+"f1_all_floor_resin_floor": "f1_0",
+"f1_all_floor_tile_floor": "f1_0",
+"f1_back_foyer_art_abstract": "f1_0",
+"f1_back_foyer_art_plant": "f1_0",
+"f1_back_foyer_art_reef_wide": "f1_0",
+"f1_back_foyer_art_stars": "f1_0",
+"f1_back_foyer_boot_bench": "f1_0",
+"f1_back_foyer_ceiling": "f1_0",
+"f1_back_foyer_door_mat": "f1_0",
+"f1_back_foyer_heavy_hooks": "f1_0",
+"f1_back_foyer_hooks": "f1_0",
+"f1_back_foyer_jacket": "f1_0",
+"f1_back_foyer_lamp_01": "f1_0",
+"f1_back_foyer_lamp_02": "f1_0",
+"f1_back_foyer_lead": "f1_0",
+"f1_back_foyer_sign_servers": "f1_0",
+"f1_back_foyer_sign_wc": "f1_0",
+"f1_back_foyer_umbrella_stand": "f1_0",
+"f1_back_foyer_walls": "f1_0",
+"f1_fitting_1_bench": "f1_0",
+"f1_fitting_1_ceiling": "f1_0",
+"f1_fitting_1_curtain_rod": "f1_0",
+"f1_fitting_1_hooks": "f1_0",
+"f1_fitting_1_lamp_01": "f1_0",
+"f1_fitting_1_mirror": "f1_0",
+"f1_fitting_1_rug": "f1_0",
+"f1_fitting_1_walls": "f1_0",
+"f1_fitting_2_bench": "f1_0",
+"f1_fitting_2_ceiling": "f1_0",
+"f1_fitting_2_curtain_rod": "f1_0",
+"f1_fitting_2_hooks": "f1_0",
+"f1_fitting_2_lamp_01": "f1_0",
+"f1_fitting_2_mirror": "f1_0",
+"f1_fitting_2_rug": "f1_0",
+"f1_fitting_2_walls": "f1_0",
+"f1_fitting_passage_art_abstract": "f1_0",
+"f1_fitting_passage_art_plant": "f1_0",
+"f1_fitting_passage_art_reef": "f1_0",
+"f1_fitting_passage_ceiling": "f1_0",
+"f1_fitting_passage_curtain_rod": "f1_0",
+"f1_fitting_passage_lamp_01": "f1_0",
+"f1_fitting_passage_lamp_02": "f1_0",
+"f1_fitting_passage_sign_fit": "f1_0",
+"f1_fitting_passage_sign_meas": "f1_0",
+"f1_fitting_passage_sign_staff": "f1_0",
+"f1_fitting_passage_walls": "f1_0",
+"f1_measuring_room_ceiling": "f1_0",
+"f1_measuring_room_lamp_01": "f1_0",
+"f1_measuring_room_mirror_east": "f1_0",
+"f1_measuring_room_mirror_north": "f1_0",
+"f1_measuring_room_mirror_south": "f1_0",
+"f1_measuring_room_platform": "f1_0",
+"f1_measuring_room_ring_light": "f1_0",
+"f1_measuring_room_stool": "f1_0",
+"f1_measuring_room_trolley": "f1_0",
+"f1_measuring_room_walls": "f1_0",
+"f1_sales_floor_art_abstract_env": "f1_0",
+"f1_sales_floor_art_plant_env": "f1_0",
+"f1_sales_floor_art_reef": "f1_0",
+"f1_sales_floor_art_reef_wide": "f1_0",
+"f1_sales_floor_art_ship": "f1_0",
+"f1_sales_floor_art_stars": "f1_0",
+"f1_sales_floor_art_stars_env": "f1_0",
+"f1_sales_floor_boards": "f1_1",
+"f1_sales_floor_boots_table": "f1_1",
+"f1_sales_floor_case_east": "f1_1",
+"f1_sales_floor_case_west": "f1_1",
+"f1_sales_floor_ceiling": "f1_1",
+"f1_sales_floor_chart_counter": "f1_1",
+"f1_sales_floor_computer_table": "f1_1",
+"f1_sales_floor_counter": "f1_1",
+"f1_sales_floor_door_mat": "f1_1",
+"f1_sales_floor_duct_01": "f1_1",
+"f1_sales_floor_duct_02": "f1_1",
+"f1_sales_floor_fabric_counter": "f1_1",
+"f1_sales_floor_flap_stand": "f1_1",
+"f1_sales_floor_gear_wall": "f1_1",
+"f1_sales_floor_harness_table": "f1_1",
+"f1_sales_floor_joists": "f1_1",
+"f1_sales_floor_knife_case": "f1_1",
+"f1_sales_floor_order_desk": "f1_1",
+"f1_sales_floor_order_stool": "f1_1",
+"f1_sales_floor_pendant_dive": "f1_1",
+"f1_sales_floor_pendant_quarian": "f1_1",
+"f1_sales_floor_plant_01": "f1_1",
+"f1_sales_floor_plant_02": "f1_1",
+"f1_sales_floor_rebreather_island": "f1_1",
+"f1_sales_floor_reins_ring": "f1_1",
+"f1_sales_floor_seal_shelves": "f1_1",
+"f1_sales_floor_sign_booth": "f1_1",
+"f1_sales_floor_sign_env": "f1_1",
+"f1_sales_floor_sign_fitting": "f1_1",
+"f1_sales_floor_sign_regs": "f1_1",
+"f1_sales_floor_sign_seals": "f1_1",
+"f1_sales_floor_sign_tanks": "f1_1",
+"f1_sales_floor_sign_wetsuits": "f1_1",
+"f1_sales_floor_staff_gate_posts": "f1_1",
+"f1_sales_floor_stair_sign": "f1_1",
+"f1_sales_floor_tank_rack": "f1_1",
+"f1_sales_floor_till": "f1_1",
+"f1_sales_floor_track_back_e": "f1_1",
+"f1_sales_floor_track_back_w": "f1_1",
+"f1_sales_floor_track_mid_e": "f1_1",
+"f1_sales_floor_track_mid_w": "f1_1",
+"f1_sales_floor_walls": "f1_1",
+"f1_sales_floor_wetsuit_rail": "f1_1",
+"f1_sales_floor_window_dive_plinth": "f1_1",
+"f1_sales_floor_window_dive_props": "f1_1",
+"f1_sales_floor_window_e_bar": "f1_1",
+"f1_sales_floor_window_env_plinth": "f1_1",
+"f1_sales_floor_window_scooter": "f1_1",
+"f1_sales_floor_window_scooter_plinth": "f1_1",
+"f1_sales_floor_window_scooter_props": "f1_1",
+"f1_sales_floor_window_shine_cans": "f1_1",
+"f1_sales_floor_window_shine_stand": "f1_1",
+"f1_sales_floor_window_w_bar": "f1_1",
+"f1_sealed_booth_air_unit": "f1_1",
+"f1_sealed_booth_bench": "f1_1",
+"f1_sealed_booth_ceiling": "f1_1",
+"f1_sealed_booth_filter_ceiling": "f1_1",
+"f1_sealed_booth_lamp_01": "f1_1",
+"f1_sealed_booth_lamp_02": "f1_1",
+"f1_sealed_booth_suit_locker": "f1_1",
+"f1_sealed_booth_uv_east": "f1_1",
+"f1_sealed_booth_uv_west": "f1_1",
+"f1_sealed_booth_walls": "f1_1",
+"f1_servers_bench": "f1_1",
+"f1_servers_cabinet": "f1_1",
+"f1_servers_cable_tray": "f1_1",
+"f1_servers_ceiling": "f1_1",
+"f1_servers_cooler": "f1_1",
+"f1_servers_distribution_board": "f1_1",
+"f1_servers_lamp_01": "f1_1",
+"f1_servers_pegboard": "f1_1",
+"f1_servers_racks": "f1_2",
+"f1_servers_walls": "f1_2",
+"f1_stair_1_ceiling": "f1_2",
+"f1_stair_1_lamp_01": "f1_2",
+"f1_stair_1_step_light": "f1_2",
+"f1_stair_1_wall_e": "f1_2",
+"f1_stair_1_wall_w": "f1_2",
+"f1_stair_lobby_art_reef": "f1_2",
+"f1_stair_lobby_art_stars": "f1_2",
+"f1_stair_lobby_ceiling": "f1_2",
+"f1_stair_lobby_console": "f1_2",
+"f1_stair_lobby_lamp_01": "f1_2",
+"f1_stair_lobby_walls": "f1_2",
+"f1_stockroom_ceiling": "f1_2",
+"f1_stockroom_chart": "f1_2",
+"f1_stockroom_lamp_01": "f1_2",
+"f1_stockroom_lamp_02": "f1_2",
+"f1_stockroom_packing_table": "f1_2",
+"f1_stockroom_sack_truck": "f1_2",
+"f1_stockroom_shelving_south": "f1_2",
+"f1_stockroom_shelving_west": "f1_2",
+"f1_stockroom_walls": "f1_2",
+"f1_suit_store_art_ship": "f1_2",
+"f1_suit_store_ceiling": "f1_2",
+"f1_suit_store_drawers": "f1_2",
+"f1_suit_store_hook_rail": "f1_2",
+"f1_suit_store_lamp_01": "f1_2",
+"f1_suit_store_lamp_02": "f1_2",
+"f1_suit_store_parcel_shelves": "f1_2",
+"f1_suit_store_rail_east": "f1_2",
+"f1_suit_store_rail_west": "f1_2",
+"f1_suit_store_sign_suits": "f1_2",
+"f1_suit_store_walls": "f1_2",
+"f1_tank_fill_ceiling": "f1_2",
+"f1_tank_fill_compressor": "f1_2",
+"f1_tank_fill_extinguisher": "f1_2",
+"f1_tank_fill_fill_panel": "f1_2",
+"f1_tank_fill_floor_mat": "f1_2",
+"f1_tank_fill_hp_line": "f1_2",
+"f1_tank_fill_lamp_01": "f1_2",
+"f1_tank_fill_lamp_02": "f1_2",
+"f1_tank_fill_sign_pressure": "f1_2",
+"f1_tank_fill_tank_rack": "f1_2",
+"f1_tank_fill_walls": "f1_2",
+"f1_wc_art_plant": "f1_2",
+"f1_wc_basin": "f1_2",
+"f1_wc_bin": "f1_2",
+"f1_wc_ceiling": "f1_2",
+"f1_wc_lamp_01": "f1_2",
+"f1_wc_mirror": "f1_2",
+"f1_wc_paper_holder": "f1_2",
+"f1_wc_toilet": "f1_2",
+"f1_wc_towel": "f1_2",
+"f1_wc_walls": "f1_2",
+"f2_all_thresholds_01": "f2_0",
+"f2_cinni_airlock_air_jets_01": "f2_0",
+"f2_cinni_airlock_filter_cabinet_01": "f2_0",
+"f2_cinni_airlock_floor_01": "f2_0",
+"f2_cinni_airlock_overhead_01": "f2_0",
+"f2_cinni_airlock_walls_01": "f2_0",
+"f2_cinni_bath_basin_01": "f2_0",
+"f2_cinni_bath_bench_01": "f2_0",
+"f2_cinni_bath_decor_01": "f2_0",
+"f2_cinni_bath_floor_01": "f2_0",
+"f2_cinni_bath_overhead_01": "f2_0",
+"f2_cinni_bath_shelf_02": "f2_0",
+"f2_cinni_bath_shower_01": "f2_0",
+"f2_cinni_bath_things_01": "f2_0",
+"f2_cinni_bath_toilet_01": "f2_0",
+"f2_cinni_bath_walls_01": "f2_0",
+"f2_cinni_living_chair_01": "f2_0",
+"f2_cinni_living_chair_02": "f2_0",
+"f2_cinni_living_chair_03": "f2_0",
+"f2_cinni_living_chair_04": "f2_0",
+"f2_cinni_living_chair_05": "f2_0",
+"f2_cinni_living_chair_06": "f2_0",
+"f2_cinni_living_coffee_table_01": "f2_0",
+"f2_cinni_living_decor_01": "f2_0",
+"f2_cinni_living_decor_02": "f2_0",
+"f2_cinni_living_decor_04": "f2_0",
+"f2_cinni_living_dining_table_01": "f2_0",
+"f2_cinni_living_floor_01": "f2_0",
+"f2_cinni_living_kitchen_wall_01": "f2_0",
+"f2_cinni_living_media_unit_01": "f2_0",
+"f2_cinni_living_overhead_01": "f2_0",
+"f2_cinni_living_picture_03_001": "f2_0",
+"f2_cinni_living_plant_01": "f2_0",
+"f2_cinni_living_rug_01": "f2_0",
+"f2_cinni_living_shelving_01": "f2_0",
+"f2_cinni_living_side_table_01": "f2_0",
+"f2_cinni_living_sink_run_01": "f2_0",
+"f2_cinni_living_sofa_01": "f2_0",
+"f2_cinni_living_things_01": "f2_0",
+"f2_cinni_living_walls_01": "f2_0",
+"f2_cinni_living_wire_table_01": "f2_0",
+"f2_cinni_room_bed_01": "f2_0",
+"f2_cinni_room_camera_01": "f2_0",
+"f2_cinni_room_chair_01": "f2_0",
+"f2_cinni_room_decor_01": "f2_0",
+"f2_cinni_room_decor_02": "f2_0",
+"f2_cinni_room_desk_01": "f2_0",
+"f2_cinni_room_floor_01": "f2_0",
+"f2_cinni_room_overhead_01": "f2_0",
+"f2_cinni_room_picture_03": "f2_0",
+"f2_cinni_room_ring_light_01": "f2_0",
+"f2_cinni_room_rug_01": "f2_0",
+"f2_cinni_room_things_01": "f2_0",
+"f2_cinni_room_walls_01": "f2_0",
+"f2_cinni_room_wardrobe_01": "f2_0",
+"f2_cyn_bath_basins_01": "f2_0",
+"f2_cyn_bath_decor_01": "f2_0",
+"f2_cyn_bath_decor_03": "f2_0",
+"f2_cyn_bath_floor_01": "f2_0",
+"f2_cyn_bath_mat_01": "f2_0",
+"f2_cyn_bath_overhead_01": "f2_0",
+"f2_cyn_bath_shower_01": "f2_0",
+"f2_cyn_bath_shower_shelf_04": "f2_0",
+"f2_cyn_bath_stool_01": "f2_0",
+"f2_cyn_bath_things_01": "f2_0",
+"f2_cyn_bath_toilet_01": "f2_0",
+"f2_cyn_bath_towel_rail_02": "f2_0",
+"f2_cyn_bath_tub_01": "f2_0",
+"f2_cyn_bath_walls_01": "f2_0",
+"f2_cyn_bedroom_bed_01": "f2_1",
+"f2_cyn_bedroom_curtains_02": "f2_1",
+"f2_cyn_bedroom_decor_01": "f2_1",
+"f2_cyn_bedroom_dresser_01": "f2_1",
+"f2_cyn_bedroom_floor_01": "f2_1",
+"f2_cyn_bedroom_nightstand_01": "f2_1",
+"f2_cyn_bedroom_overhead_01": "f2_1",
+"f2_cyn_bedroom_plant_01": "f2_1",
+"f2_cyn_bedroom_rug_01": "f2_1",
+"f2_cyn_bedroom_things_01": "f2_1",
+"f2_cyn_bedroom_vanity_01": "f2_1",
+"f2_cyn_bedroom_vanity_stool_01": "f2_1",
+"f2_cyn_bedroom_walls_01": "f2_1",
+"f2_cyn_living_bookcase_01": "f2_1",
+"f2_cyn_living_boot_bench_01": "f2_1",
+"f2_cyn_living_chess_01": "f2_1",
+"f2_cyn_living_coat_rail_03": "f2_1",
+"f2_cyn_living_coffee_table_01": "f2_1",
+"f2_cyn_living_couch_01": "f2_1",
+"f2_cyn_living_decor_01": "f2_1",
+"f2_cyn_living_decor_02": "f2_1",
+"f2_cyn_living_decor_04": "f2_1",
+"f2_cyn_living_dining_chair_01": "f2_1",
+"f2_cyn_living_dining_chair_02": "f2_1",
+"f2_cyn_living_dining_chair_03": "f2_1",
+"f2_cyn_living_dining_chair_04": "f2_1",
+"f2_cyn_living_dining_chair_05": "f2_1",
+"f2_cyn_living_dining_chair_06": "f2_1",
+"f2_cyn_living_dining_table_01": "f2_1",
+"f2_cyn_living_floor_01": "f2_1",
+"f2_cyn_living_floor_lamp_01": "f2_1",
+"f2_cyn_living_fridge_01": "f2_1",
+"f2_cyn_living_island_01": "f2_1",
+"f2_cyn_living_kitchen_run_01": "f2_1",
+"f2_cyn_living_media_bench_01": "f2_1",
+"f2_cyn_living_overhead_01": "f2_1",
+"f2_cyn_living_plant_01": "f2_1",
+"f2_cyn_living_rug_01": "f2_1",
+"f2_cyn_living_sideboard_01": "f2_1",
+"f2_cyn_living_stool_01": "f2_1",
+"f2_cyn_living_stool_02": "f2_1",
+"f2_cyn_living_stool_03": "f2_1",
+"f2_cyn_living_stool_04": "f2_1",
+"f2_cyn_living_things_01": "f2_1",
+"f2_cyn_living_tree_01": "f2_1",
+"f2_cyn_living_walls_01": "f2_1",
+"f2_cyn_nook_daybed_01": "f2_1",
+"f2_cyn_nook_decor_02": "f2_1",
+"f2_cyn_nook_fairy_lights_01": "f2_1",
+"f2_cyn_nook_floor_01": "f2_1",
+"f2_cyn_nook_floor_cushions_01": "f2_1",
+"f2_cyn_nook_floor_lamp_01": "f2_1",
+"f2_cyn_nook_lantern_01": "f2_1",
+"f2_cyn_nook_lantern_small_01": "f2_1",
+"f2_cyn_nook_low_table_01": "f2_1",
+"f2_cyn_nook_overhead_01": "f2_1",
+"f2_cyn_nook_pampas_01": "f2_1",
+"f2_cyn_nook_plant_01": "f2_1",
+"f2_cyn_nook_sheepskin_01": "f2_1",
+"f2_cyn_nook_things_01": "f2_1",
+"f2_cyn_nook_walls_01": "f2_1",
+"f2_cyn_wardrobe_bench_01": "f2_1",
+"f2_cyn_wardrobe_boot_rack_01": "f2_1",
+"f2_cyn_wardrobe_floor_01": "f2_1",
+"f2_cyn_wardrobe_open_wardrobe_01": "f2_1",
+"f2_cyn_wardrobe_overhead_01": "f2_2",
+"f2_cyn_wardrobe_things_01": "f2_2",
+"f2_cyn_wardrobe_walls_01": "f2_2",
+"f2_hall_clean_air_jets_03": "f2_2",
+"f2_hall_clean_changing_bench_01": "f2_2",
+"f2_hall_clean_changing_machine_01": "f2_2",
+"f2_hall_clean_floor_01": "f2_2",
+"f2_hall_clean_overhead_01": "f2_2",
+"f2_hall_clean_panel_02": "f2_2",
+"f2_hall_clean_suit_rail_01": "f2_2",
+"f2_hall_clean_walls_01": "f2_2",
+"f2_hall_console_01": "f2_2",
+"f2_hall_decor_01": "f2_2",
+"f2_hall_decor_02": "f2_2",
+"f2_hall_floor_01": "f2_2",
+"f2_hall_overhead_01": "f2_2",
+"f2_hall_picture_03": "f2_2",
+"f2_hall_runner_01": "f2_2",
+"f2_hall_store_floor_01": "f2_2",
+"f2_hall_store_overhead_01": "f2_2",
+"f2_hall_store_shelves_01": "f2_2",
+"f2_hall_store_walls_01": "f2_2",
+"f2_hall_things_01": "f2_2",
+"f2_hall_walls_01": "f2_2",
+"f2_med_airlock_decor_01": "f2_2",
+"f2_med_airlock_decor_02": "f2_2",
+"f2_med_airlock_floor_01": "f2_2",
+"f2_med_airlock_overhead_01": "f2_2",
+"f2_med_airlock_walls_01": "f2_2",
+"f2_medical_cabinets_01": "f2_2",
+"f2_medical_chair_01": "f2_2",
+"f2_medical_decor_02": "f2_2",
+"f2_medical_floor_01": "f2_2",
+"f2_medical_gurney_01": "f2_2",
+"f2_medical_medigel_cabinet_01": "f2_2",
+"f2_medical_overhead_01": "f2_2",
+"f2_medical_scrub_basin_01": "f2_2",
+"f2_medical_stool_01": "f2_2",
+"f2_medical_things_01": "f2_2",
+"f2_medical_walls_01": "f2_2",
+"f2_stair_1_ceiling_01": "f2_2",
+"f2_stair_1_decor_02": "f2_2",
+"f2_stair_1_sconce_01": "f2_2",
+"f2_stair_1_walls_01": "f2_2",
+"f2_stair_2_ceiling_01": "f2_2",
+"f2_stair_2_sconce_01": "f2_2",
+"f2_stair_2_sconce_02": "f2_2",
+"f2_stair_2_walls_01": "f2_2",
+"f2_stair_2_well_lining_01": "f2_2",
+"f2_workshop_command_console_01": "f2_2",
+"f2_workshop_floor_01": "f2_2",
+"f2_workshop_holoboard_01": "f2_2",
+"f2_workshop_island_console_01": "f2_2",
+"f2_workshop_mirror_01": "f2_2",
+"f2_workshop_overhead_01": "f2_2",
+"f2_workshop_shelving_01": "f2_2",
+"f2_workshop_stool_01": "f2_2",
+"f2_workshop_suiting_machine_01": "f2_2",
+"f2_workshop_tack_rack_01": "f2_2",
+"f2_workshop_things_01": "f2_2",
+"f2_workshop_tool_board_01": "f2_2",
+"f2_workshop_walls_01": "f2_2",
+"f2_workshop_workbench_01": "f2_2",
+"f3_stair_2_ceiling_01": "f3_0",
+"f3_stair_2_lamp_01": "f3_0",
+"f3_stair_2_star_chart_01": "f3_0",
+"f3_stair_2_walls_01": "f3_0",
+"f3_training_armbinder_01": "f3_0",
+"f3_training_armbinder_02": "f3_0",
+"f3_training_armbinder_03": "f3_0",
+"f3_training_armbinder_04": "f3_0",
+"f3_training_armbinder_05": "f3_0",
+"f3_training_books_01": "f3_0",
+"f3_training_bridle_stand_01": "f3_0",
+"f3_training_cabinet_01": "f3_0",
+"f3_training_cage_01": "f3_0",
+"f3_training_cage_control_01": "f3_0",
+"f3_training_ceiling_01": "f3_0",
+"f3_training_chain_01": "f3_0",
+"f3_training_chain_02": "f3_0",
+"f3_training_chain_03": "f3_0",
+"f3_training_chain_04": "f3_0",
+"f3_training_chain_05": "f3_0",
+"f3_training_chain_06": "f3_0",
+"f3_training_chain_07": "f3_0",
+"f3_training_chain_08": "f3_0",
+"f3_training_chain_09": "f3_0",
+"f3_training_chain_10": "f3_0",
+"f3_training_chair_strapped_01": "f3_0",
+"f3_training_chair_strapped_02": "f3_0",
+"f3_training_column_lamp_01": "f3_0",
+"f3_training_column_lamp_02": "f3_0",
+"f3_training_column_lamp_03": "f3_0",
+"f3_training_column_lamp_04": "f3_0",
+"f3_training_column_lamp_05": "f3_0",
+"f3_training_column_lamp_06": "f3_0",
+"f3_training_column_lamp_07": "f3_0",
+"f3_training_column_lamp_08": "f3_0",
+"f3_training_column_lamp_09": "f3_0",
+"f3_training_column_lamp_10": "f3_0",
+"f3_training_corner_covers_01": "f3_0",
+"f3_training_cove_bead_01": "f3_0",
+"f3_training_cove_led_01": "f3_0",
+"f3_training_cove_line_01": "f3_0",
+"f3_training_cove_lip_01": "f3_0",
+"f3_training_cove_shelf_01": "f3_0",
+"f3_training_cup_01": "f3_0",
+"f3_training_curtain_01": "f3_0",
+"f3_training_curtain_02": "f3_0",
+"f3_training_curtain_03": "f3_0",
+"f3_training_curtain_04": "f3_0",
+"f3_training_curtain_05": "f3_0",
+"f3_training_curtain_06": "f3_0",
+"f3_training_curtain_track_01": "f3_0",
+"f3_training_desk_01": "f3_0",
+"f3_training_desk_chair_01": "f3_0",
+"f3_training_desk_lamp_01": "f3_0",
+"f3_training_downlight_01": "f3_0",
+"f3_training_downlight_02": "f3_0",
+"f3_training_downlight_03": "f3_0",
+"f3_training_downlight_04": "f3_0",
+"f3_training_downlight_05": "f3_0",
+"f3_training_downlight_06": "f3_0",
+"f3_training_downlight_07": "f3_0",
+"f3_training_downlight_08": "f3_0",
+"f3_training_downlight_09": "f3_0",
+"f3_training_downlight_10": "f3_0",
+"f3_training_downlight_11": "f3_0",
+"f3_training_downlight_12": "f3_0",
+"f3_training_downlight_13": "f3_0",
+"f3_training_downlight_14": "f3_0",
+"f3_training_downlight_15": "f3_0",
+"f3_training_downlight_16": "f3_0",
+"f3_training_downlight_17": "f3_0",
+"f3_training_downlight_18": "f3_0",
+"f3_training_downlight_19": "f3_0",
+"f3_training_downlight_20": "f3_0",
+"f3_training_downlight_21": "f3_0",
+"f3_training_downlight_22": "f3_0",
+"f3_training_downlight_23": "f3_0",
+"f3_training_downlight_24": "f3_0",
+"f3_training_downlight_25": "f3_0",
+"f3_training_downlight_26": "f3_0",
+"f3_training_downlight_27": "f3_0",
+"f3_training_downlight_28": "f3_0",
+"f3_training_downlight_29": "f3_0",
+"f3_training_downlight_30": "f3_0",
+"f3_training_downlight_31": "f3_0",
+"f3_training_downlight_32": "f3_0",
+"f3_training_downlight_33": "f3_0",
+"f3_training_downlight_34": "f3_0",
+"f3_training_downlight_35": "f3_0",
+"f3_training_downlight_36": "f3_0",
+"f3_training_downlight_37": "f3_0",
+"f3_training_downlight_38": "f3_0",
+"f3_training_downlight_39": "f3_0",
+"f3_training_downlight_40": "f3_0",
+"f3_training_duct_01": "f3_0",
+"f3_training_duct_02": "f3_0",
+"f3_training_floor_01": "f3_0",
+"f3_training_floor_inlay_01": "f3_0",
+"f3_training_frame_01": "f3_1",
+"f3_training_frame_02": "f3_1",
+"f3_training_frame_03": "f3_1",
+"f3_training_hanging_04": "f3_1",
+"f3_training_hanging_05": "f3_1",
+"f3_training_ledger_01": "f3_1",
+"f3_training_luminaire_01": "f3_1",
+"f3_training_luminaire_02": "f3_1",
+"f3_training_luminaire_03": "f3_1",
+"f3_training_luminaire_ring_01": "f3_1",
+"f3_training_mirror_01": "f3_1",
+"f3_training_painting_01": "f3_1",
+"f3_training_pillory_01": "f3_1",
+"f3_training_pony_boots_01": "f3_1",
+"f3_training_pony_boots_02": "f3_1",
+"f3_training_pony_boots_03": "f3_1",
+"f3_training_pony_boots_04": "f3_1",
+"f3_training_pony_boots_05": "f3_1",
+"f3_training_rack_harness_01": "f3_1",
+"f3_training_rack_harness_02": "f3_1",
+"f3_training_rack_leads_01": "f3_1",
+"f3_training_rack_suits_01": "f3_1",
+"f3_training_rail_01": "f3_1",
+"f3_training_rail_02": "f3_1",
+"f3_training_rail_03": "f3_1",
+"f3_training_rail_circle_01": "f3_1",
+"f3_training_rug_01": "f3_1",
+"f3_training_slate_01": "f3_1",
+"f3_training_slate_angles_01": "f3_1",
+"f3_training_soffit_01": "f3_1",
+"f3_training_station_blue_01": "f3_1",
+"f3_training_station_red_01": "f3_1",
+"f3_training_station_silver_01": "f3_1",
+"f3_training_station_violet_01": "f3_1",
+"f3_training_station_yellow_01": "f3_1",
+"f3_training_stocks_01": "f3_1",
+"f3_training_stocks_tray_01": "f3_1",
+"f3_training_suiting_machine_01": "f3_1",
+"f3_training_suspension_frame_01": "f3_1",
+"f3_training_tablet_01": "f3_1",
+"f3_training_treadmill_blue_01": "f3_1",
+"f3_training_treadmill_red_01": "f3_1",
+"f3_training_treadmill_silver_01": "f3_1",
+"f3_training_treadmill_violet_01": "f3_1",
+"f3_training_treadmill_yellow_01": "f3_1",
+"f3_training_trophy_01": "f3_1",
+"f3_training_x_frame_01": "f3_1",
+"f2_your_room_alcove_shelves_01": "yr_0",
+"f2_your_room_bed_01": "yr_0",
+"f2_your_room_chair_01": "yr_0",
+"f2_your_room_closet_01": "yr_0",
+"f2_your_room_decor_01": "yr_0",
+"f2_your_room_desk_01": "yr_0",
+"f2_your_room_floor_01": "yr_0",
+"f2_your_room_light_control_03": "yr_0",
+"f2_your_room_minifridge_01": "yr_0",
+"f2_your_room_overhead_01": "yr_0",
+"f2_your_room_picture_02": "yr_0",
+"f2_your_room_plant_01": "yr_0",
+"f2_your_room_rug_01": "yr_0",
+"f2_your_room_shelves_01": "yr_0",
+"f2_your_room_things_01": "yr_0",
+"f2_your_room_wall_panels_01": "yr_0",
+"f2_your_room_walls_01": "yr_0",
+"sh_door_cinni_bath": "sh_0",
+"sh_door_cinni_room": "sh_0",
+"sh_door_cyn": "sh_0",
+"sh_door_cyn_bath": "sh_0",
+"sh_door_cyn_bedroom": "sh_0",
+"sh_door_lobby_foyer": "sh_0",
+"sh_door_servers": "sh_0",
+"sh_door_stair_2": "sh_0",
+"sh_door_stockroom": "sh_0",
+"sh_door_street_a": "sh_0",
+"sh_door_street_a_glass": "sh_0",
+"sh_door_street_b": "sh_0",
+"sh_door_street_b_glass": "sh_0",
+"sh_door_suit_store": "sh_0",
+"sh_door_tank_fill": "sh_0",
+"sh_door_wc": "sh_0",
+"sh_door_yard": "sh_0",
+"sh_door_yard_glass": "sh_0",
+"sh_door_your_room": "sh_0",
+"sh_ext_coping": "sh_0",
+"sh_ext_entrance_fittings": "sh_0",
+"sh_ext_fascia_light": "sh_0",
+"sh_ext_glass_f1_n_frosted": "sh_0",
+"sh_ext_glass_f1_s_clear": "sh_0",
+"sh_ext_glass_f2_e_clear": "sh_0",
+"sh_ext_glass_f2_n_clear": "sh_0",
+"sh_ext_glass_f2_s_clear": "sh_0",
+"sh_ext_glass_f2_s_frosted": "sh_0",
+"sh_ext_glass_f2_w_frosted": "sh_0",
+"sh_ext_glass_f3_e_oneway_in": "sh_0",
+"sh_ext_glass_f3_e_oneway_out": "sh_0",
+"sh_ext_glass_f3_n_oneway_in": "sh_0",
+"sh_ext_glass_f3_n_oneway_out": "sh_0",
+"sh_ext_glass_f3_s_oneway_in": "sh_0",
+"sh_ext_glass_f3_s_oneway_out": "sh_0",
+"sh_ext_glass_f3_w_oneway_in": "sh_0",
+"sh_ext_glass_f3_w_oneway_out": "sh_0",
+"sh_ext_lantern_glass_01": "sh_0",
+"sh_ext_lantern_glass_02": "sh_0",
+"sh_ext_lantern_glass_03": "sh_0",
+"sh_ext_lintels_sills": "sh_0",
+"sh_ext_outer_walls": "sh_0",
+"sh_ext_roof": "sh_0",
+"sh_ext_roof_hatch": "sh_0",
+"sh_ext_roof_plant": "sh_0",
+"sh_ext_shopfront": "sh_0",
+"sh_ext_sign_letters": "sh_0",
+"sh_ext_window_etching": "sh_0",
+"sh_ext_window_frost": "sh_0",
+"sh_ext_windows_f1_n": "sh_0",
+"sh_ext_windows_f1_s": "sh_0",
+"sh_ext_windows_f2_e": "sh_0",
+"sh_ext_windows_f2_n": "sh_0",
+"sh_ext_windows_f2_s": "sh_0",
+"sh_ext_windows_f2_w": "sh_0",
+"sh_ext_windows_f3": "sh_0",
+"sh_ext_yard_front": "sh_0",
+"sh_f1_partitions": "sh_0",
+"sh_f1_slab": "sh_0",
+"sh_f2_partitions": "sh_0",
+"sh_f2_slab": "sh_0",
+"sh_f3_partitions": "sh_0",
+"sh_f3_slab": "sh_0",
+"sh_frame_bed_bath": "sh_0",
+"sh_frame_bed_wardrobe": "sh_0",
+"sh_frame_cinni_airlock_hall": "sh_0",
+"sh_frame_cinni_airlock_in": "sh_0",
+"sh_frame_cinni_bath": "sh_0",
+"sh_frame_cinni_room": "sh_0",
+"sh_frame_cyn": "sh_0",
+"sh_frame_cyn_bath": "sh_1",
+"sh_frame_cyn_bedroom": "sh_1",
+"sh_frame_fitting_1": "sh_1",
+"sh_frame_fitting_2": "sh_1",
+"sh_frame_fitting_passage": "sh_1",
+"sh_frame_hall_clean": "sh_1",
+"sh_frame_hall_store": "sh_1",
+"sh_frame_hidden_panel": "sh_1",
+"sh_frame_lobby_foyer": "sh_1",
+"sh_frame_measuring_room": "sh_1",
+"sh_frame_med_airlock_in": "sh_1",
+"sh_frame_med_airlock_out": "sh_1",
+"sh_frame_nook": "sh_1",
+"sh_frame_passage_foyer": "sh_1",
+"sh_frame_sealed_booth": "sh_1",
+"sh_frame_servers": "sh_1",
+"sh_frame_stair_2": "sh_1",
+"sh_frame_stair_foot": "sh_1",
+"sh_frame_stockroom": "sh_1",
+"sh_frame_street": "sh_1",
+"sh_frame_suit_store": "sh_1",
+"sh_frame_tank_fill": "sh_1",
+"sh_frame_training": "sh_1",
+"sh_frame_wc": "sh_1",
+"sh_frame_workshop": "sh_1",
+"sh_frame_yard": "sh_1",
+"sh_frame_your_room": "sh_1",
+"sh_roof_slab": "sh_1",
+"sh_slide_bed_bath": "sh_1",
+"sh_slide_bed_wardrobe": "sh_1",
+"sh_slide_cinni_airlock_hall": "sh_1",
+"sh_slide_cinni_airlock_hall_glass": "sh_1",
+"sh_slide_cinni_airlock_in": "sh_1",
+"sh_slide_cinni_airlock_in_glass": "sh_1",
+"sh_slide_hall_clean": "sh_1",
+"sh_slide_hall_clean_glass": "sh_1",
+"sh_slide_hall_store": "sh_1",
+"sh_slide_hidden_panel": "sh_1",
+"sh_slide_med_airlock_in_a": "sh_1",
+"sh_slide_med_airlock_in_a_glass": "sh_1",
+"sh_slide_med_airlock_in_b": "sh_1",
+"sh_slide_med_airlock_in_b_glass": "sh_1",
+"sh_slide_med_airlock_in_c": "sh_1",
+"sh_slide_med_airlock_in_c_glass": "sh_1",
+"sh_slide_med_airlock_in_d": "sh_1",
+"sh_slide_med_airlock_in_d_glass": "sh_1",
+"sh_slide_med_airlock_out": "sh_1",
+"sh_slide_med_airlock_out_glass": "sh_1",
+"sh_slide_sealed_booth": "sh_1",
+"sh_slide_training_a": "sh_1",
+"sh_slide_training_b": "sh_1",
+"sh_slide_training_c": "sh_1",
+"sh_slide_training_d": "sh_1",
+"sh_slide_workshop": "sh_1",
+"sh_snow_ledges": "sh_1",
+"sh_snow_parapet": "sh_1",
+"sh_snow_roof": "sh_1",
+"sh_snow_sills": "sh_1",
+"sh_stair_1": "sh_1",
+"sh_stair_2": "sh_1",
+"sh_well_stair_1_apron": "sh_1",
+"sh_well_stair_2_apron": "sh_1",
+"su_f1_sales_floor_boot_01": "su_0",
+"su_f1_sales_floor_boot_02": "su_0",
+"su_f1_sales_floor_boot_03": "su_0",
+"su_f1_sales_floor_boot_04": "su_0",
+"su_f1_sales_floor_boot_05": "su_0",
+"su_f1_sales_floor_boot_06": "su_0",
+"su_f1_sales_floor_boot_07": "su_0",
+"su_f1_sales_floor_boot_08": "su_0",
+"su_f1_sales_floor_boot_09": "su_0",
+"su_f1_sales_floor_boot_10": "su_0",
+"su_f1_sales_floor_boot_11": "su_0",
+"su_f1_sales_floor_boot_12": "su_0",
+"su_f1_sales_floor_boot_13": "su_0",
+"su_f1_sales_floor_boot_14": "su_0",
+"su_f1_sales_floor_boot_15": "su_0",
+"su_f1_sales_floor_boot_16": "su_0",
+"su_f1_sales_floor_envsuit_01": "su_0",
+"su_f1_sales_floor_envsuit_02": "su_0",
+"su_f1_sales_floor_envsuit_03": "su_0",
+"su_f1_sales_floor_envsuit_04": "su_0",
+"su_f1_sales_floor_glove_01": "su_0",
+"su_f1_sales_floor_glove_02": "su_0",
+"su_f1_sales_floor_glove_03": "su_0",
+"su_f1_sales_floor_glove_04": "su_0",
+"su_f1_sales_floor_glove_05": "su_0",
+"su_f1_sales_floor_glove_06": "su_0",
+"su_f1_sales_floor_glove_07": "su_0",
+"su_f1_sales_floor_glove_08": "su_0",
+"su_f1_sales_floor_wetsuit_01": "su_0",
+"su_f1_sales_floor_wetsuit_02": "su_0",
+"su_f1_sales_floor_wetsuit_03": "su_0",
+"su_f1_sales_floor_wetsuit_04": "su_0",
+"su_f1_sales_floor_wetsuit_05": "su_0",
+"su_f1_sales_floor_wetsuit_06": "su_0",
+"su_f1_sales_floor_wetsuit_07": "su_0",
+"su_f1_sales_floor_wetsuit_08": "su_0",
+"su_f1_sales_floor_wetsuit_09": "su_0",
+"su_f1_sales_floor_wetsuit_10": "su_0",
+"su_f1_sales_floor_wetsuit_11": "su_0",
+"su_f1_sales_floor_wetsuit_12": "su_0",
+"su_f1_sales_floor_wetsuit_13": "su_0",
+"su_f1_sales_floor_wetsuit_14": "su_0",
+"su_f1_sales_floor_wetsuit_15": "su_0",
+"su_f1_sales_floor_wetsuit_16": "su_0",
+"su_f1_sales_floor_wetsuit_17": "su_0",
+"su_f1_sales_floor_wetsuit_18": "su_0",
+"su_f1_sales_floor_window_envsuit_01": "su_0",
+"su_f1_sales_floor_window_envsuit_02": "su_0",
+"su_f1_sales_floor_window_wetsuit_01": "su_0",
+"su_f1_sales_floor_window_wetsuit_02": "su_0",
+"su_f1_sales_floor_window_wetsuit_03": "su_0",
+"su_f1_suit_store_cover_01": "su_0",
+"su_f1_suit_store_cover_02": "su_0",
+"su_f1_suit_store_cover_03": "su_0",
+"su_f1_suit_store_cover_04": "su_0",
+"su_f1_suit_store_cover_05": "su_0",
+"su_f1_suit_store_cover_06": "su_0",
+"su_f1_suit_store_envsuit_01": "su_0",
+"su_f1_suit_store_wetsuit_01": "su_0",
+"su_f1_suit_store_wetsuit_02": "su_0",
+"su_f1_suit_store_wetsuit_03": "su_0",
+"su_f1_suit_store_wetsuit_04": "su_0",
+"su_f1_suit_store_wetsuit_05": "su_0",
+"su_f1_suit_store_wetsuit_06": "su_0",
+"su_f2_hall_clean_envsuit_01": "su_0",
+"su_f2_hall_clean_envsuit_02": "su_0",
+"su_f2_hall_clean_envsuit_03": "su_0",
+"su_f2_hall_clean_helmet_01": "su_0",
+"su_f2_hall_clean_helmet_02": "su_0",
+"su_f2_hall_clean_helmet_03": "su_0",
+"su_f2_workshop_arm_01": "su_0",
+"su_f2_workshop_arm_02": "su_0",
+"su_f2_workshop_arm_03": "su_0",
+"su_f2_workshop_arm_04": "su_0",
+"su_f2_workshop_arm_05": "su_0",
+"su_f2_workshop_envsuit_01": "su_0",
+"su_f2_workshop_envsuit_02": "su_0",
+"su_f2_workshop_envsuit_03": "su_0",
+"su_f2_workshop_envsuit_04": "su_0",
+"su_f2_workshop_envsuit_05": "su_0",
+"su_f2_workshop_helmet_01": "su_0",
+"f1_fitting_1_curtain": "mv_0",
+"f1_fitting_1_curtain_ring_01": "mv_0",
+"f1_fitting_1_curtain_ring_02": "mv_0",
+"f1_fitting_1_curtain_ring_03": "mv_0",
+"f1_fitting_1_curtain_ring_04": "mv_0",
+"f1_fitting_1_curtain_ring_05": "mv_0",
+"f1_fitting_1_curtain_ring_06": "mv_0",
+"f1_fitting_1_curtain_ring_07": "mv_0",
+"f1_fitting_2_curtain": "mv_0",
+"f1_fitting_2_curtain_ring_01": "mv_0",
+"f1_fitting_2_curtain_ring_02": "mv_0",
+"f1_fitting_2_curtain_ring_03": "mv_0",
+"f1_fitting_2_curtain_ring_04": "mv_0",
+"f1_fitting_2_curtain_ring_05": "mv_0",
+"f1_fitting_2_curtain_ring_06": "mv_0",
+"f1_fitting_2_curtain_ring_07": "mv_0",
+"f1_fitting_passage_curtain": "mv_0",
+"f1_fitting_passage_curtain_ring_01": "mv_0",
+"f1_fitting_passage_curtain_ring_02": "mv_0",
+"f1_fitting_passage_curtain_ring_03": "mv_0",
+"f1_fitting_passage_curtain_ring_04": "mv_0",
+"f1_fitting_passage_curtain_ring_05": "mv_0",
+"f1_fitting_passage_curtain_ring_06": "mv_0",
+"f1_fitting_passage_curtain_ring_07": "mv_0",
+"f1_fitting_passage_curtain_ring_08": "mv_0",
+"f1_fitting_passage_curtain_ring_09": "mv_0",
+"f1_fitting_passage_curtain_ring_10": "mv_0",
+"f1_fitting_passage_curtain_ring_11": "mv_0",
+"f1_sales_floor_lift_top": "mv_0",
+"f1_sales_floor_staff_gate": "mv_0",
+"f2_cinni_bath_shower_door_01": "mv_0",
+"f2_hall_clean_changing_machine_door_01": "mv_0",
+"f2_hall_clean_changing_machine_door_02": "mv_0",
+"f2_workshop_suiting_machine_door_01": "mv_0",
+"f2_workshop_suiting_machine_door_02": "mv_0",
+"f3_training_cage_display_rings_01": "mv_0",
+"f3_training_cage_door_01": "mv_0",
+"f3_training_cage_ring_01": "mv_0",
+"f3_training_cage_ring_02": "mv_0",
+"f3_training_cage_display_frames_01": "c1_0",
+"f3_training_cage_frame_01": "c1_0",
+"f3_training_cage_frame_02": "c1_0",
+"f3_training_cage_display_empty_01": "c2_0"
+},
+"mirrors": [
+{
+"node": "f1_fitting_1_mirror",
+"n": [
+0.0,
+0.0,
+-1.0
+],
+"at": [
+18.45,
+1.15,
+-10.5011
+],
+"w": 0.876,
+"h": 1.908
+},
+{
+"node": "f1_fitting_2_mirror",
+"n": [
+0.0,
+0.0,
+1.0
+],
+"at": [
+18.45,
+1.15,
+-13.7239
+],
+"w": 0.876,
+"h": 1.908
+},
+{
+"node": "f1_measuring_room_mirror_east",
+"n": [
+-1.0,
+0.0,
+0.0
+],
+"at": [
+23.6739,
+1.31,
+-15.35
+],
+"w": 2.076,
+"h": 2.268
+},
+{
+"node": "f1_measuring_room_mirror_north",
+"n": [
+0.0,
+0.0,
+1.0
+],
+"at": [
+20.2,
+1.31,
+-16.7239
+],
+"w": 5.576,
+"h": 2.268
+},
+{
+"node": "f1_measuring_room_mirror_south",
+"n": [
+0.0,
+0.0,
+-1.0
+],
+"at": [
+20.2,
+1.31,
+-13.9261
+],
+"w": 5.576,
+"h": 2.268
+},
+{
+"node": "f1_wc_mirror",
+"n": [
+1.0,
+0.0,
+0.0
+],
+"at": [
+5.3761,
+1.535,
+-15.23
+],
+"w": 0.526,
+"h": 0.798
+},
+{
+"node": "f2_cinni_bath_decor_01",
+"n": [
+-1.0,
+0.0,
+-0.0
+],
+"at": [
+16.5592,
+5.15,
+-1.7
+],
+"w": 0.68,
+"h": 0.84
+},
+{
+"node": "f2_cyn_bath_decor_01",
+"n": [
+0.0,
+0.0,
+1.0
+],
+"at": [
+8.2999,
+5.22,
+-5.172
+],
+"w": 1.89,
+"h": 0.89
+},
+{
+"node": "f2_cyn_bedroom_vanity_01",
+"n": [
+-0.0,
+0.12187,
+-0.99255
+],
+"at": [
+5.49,
+4.7205,
+-0.464
+],
+"w": 0.504,
+"h": 0.644
+},
+{
+"node": "f2_cyn_living_decor_01",
+"n": [
+-0.0,
+0.0,
+-1.0
+],
+"at": [
+8.2999,
+5.35,
+-5.394
+],
+"w": 0.965,
+"h": 1.283
+},
+{
+"node": "f2_workshop_mirror_01",
+"n": [
+0.0,
+0.0,
+-1.0
+],
+"at": [
+7.0,
+4.67,
+-13.5215
+],
+"w": 0.68,
+"h": 1.72
+},
+{
+"node": "f2_your_room_decor_01",
+"n": [
+1.0,
+0.0,
+-0.0
+],
+"at": [
+15.2348,
+4.62,
+-16.9
+],
+"w": 0.74,
+"h": 1.84
+},
+{
+"node": "f3_training_mirror_01",
+"n": [
+-0.0,
+0.0,
+-1.0
+],
+"at": [
+14.45,
+8.18,
+-17.482
+],
+"w": 1.12,
+"h": 2.2
+}
+],
+"rooms": [
+{
+"id": "sales_floor",
+"floor": 1,
+"box": [
+0.3,
+0.3,
+0,
+13.7,
+10.325,
+3.3
+],
+"probe": [
+6.2,
+2.0
+]
+},
+{
+"id": "sales_floor",
+"floor": 1,
+"box": [
+15.2,
+0.3,
+0,
+23.7,
+10.325,
+3.3
+],
+"probe": [
+19.45,
+5.3125
+]
+},
+{
+"id": "sales_floor",
+"floor": 1,
+"box": [
+13.7,
+0.3,
+0,
+15.2,
+5.55,
+3.3
+],
+"probe": [
+14.45,
+2.925
+]
+},
+{
+"id": "stair_1",
+"floor": 1,
+"box": [
+13.85,
+5.7,
+0,
+15.05,
+10.325,
+6.6
+],
+"probe": [
+14.45,
+9.8
+]
+},
+{
+"id": "stair_lobby",
+"floor": 1,
+"box": [
+10.4,
+10.475,
+0,
+15.05,
+12.0,
+3.3
+],
+"probe": [
+12.5,
+11.2
+]
+},
+{
+"id": "back_foyer",
+"floor": 1,
+"box": [
+10.4,
+12.15,
+0,
+15.05,
+19.7,
+3.3
+],
+"probe": [
+12.4,
+16
+]
+},
+{
+"id": "stockroom",
+"floor": 1,
+"box": [
+0.3,
+10.475,
+0,
+10.25,
+14.725,
+3.3
+],
+"probe": [
+5,
+12
+]
+},
+{
+"id": "tank_fill",
+"floor": 1,
+"box": [
+0.3,
+14.875,
+0,
+5.2,
+19.7,
+3.3
+],
+"probe": [
+3,
+17.5
+]
+},
+{
+"id": "wc",
+"floor": 1,
+"box": [
+5.35,
+14.875,
+0,
+10.25,
+16.625,
+3.3
+],
+"probe": [
+8.5,
+15.8
+]
+},
+{
+"id": "servers",
+"floor": 1,
+"box": [
+5.35,
+16.775,
+0,
+10.25,
+19.7,
+3.3
+],
+"probe": [
+8,
+18
+]
+},
+{
+"id": "fitting_passage",
+"floor": 1,
+"box": [
+15.2,
+10.475,
+0,
+16.7,
+16.75,
+3.3
+],
+"probe": [
+16,
+13
+]
+},
+{
+"id": "fitting_1",
+"floor": 1,
+"box": [
+16.85,
+10.475,
+0,
+19.9,
+12.025,
+3.3
+],
+"probe": [
+18,
+11.3
+]
+},
+{
+"id": "fitting_2",
+"floor": 1,
+"box": [
+16.85,
+12.175,
+0,
+19.9,
+13.75,
+3.3
+],
+"probe": [
+18,
+13
+]
+},
+{
+"id": "sealed_booth",
+"floor": 1,
+"box": [
+20.05,
+10.475,
+0,
+23.7,
+13.75,
+3.3
+],
+"probe": [
+21.7,
+12
+]
+},
+{
+"id": "measuring_room",
+"floor": 1,
+"box": [
+16.85,
+13.9,
+0,
+23.7,
+16.75,
+3.3
+],
+"probe": [
+20.3,
+15.35
+]
+},
+{
+"id": "suit_store",
+"floor": 1,
+"box": [
+15.2,
+16.9,
+0,
+23.7,
+19.7,
+3.3
+],
+"probe": [
+18,
+18.3
+]
+},
+{
+"id": "hall",
+"floor": 2,
+"box": [
+12.175,
+4.55,
+3.6,
+13.7,
+19.7,
+6.6
+],
+"probe": [
+12.9,
+18
+]
+},
+{
+"id": "hall",
+"floor": 2,
+"box": [
+13.7,
+4.55,
+3.6,
+15.05,
+5.7,
+6.6
+],
+"probe": [
+14.375,
+5.125
+]
+},
+{
+"id": "cyn_living",
+"floor": 2,
+"box": [
+0.3,
+5.35,
+3.6,
+12.025,
+13.25,
+6.6
+],
+"probe": [
+7,
+9.6
+]
+},
+{
+"id": "cyn_nook",
+"floor": 2,
+"box": [
+0.3,
+13.4,
+3.6,
+3.0,
+19.7,
+6.6
+],
+"probe": [
+2,
+15
+]
+},
+{
+"id": "workshop",
+"floor": 2,
+"box": [
+3.15,
+13.4,
+3.6,
+7.425,
+19.7,
+6.6
+],
+"probe": [
+5,
+14.6
+]
+},
+{
+"id": "workshop",
+"floor": 2,
+"box": [
+7.425,
+13.4,
+3.6,
+8.45,
+16.15,
+6.6
+],
+"probe": [
+7.9375,
+14.774999999999999
+]
+},
+{
+"id": "med_airlock",
+"floor": 2,
+"box": [
+7.575,
+16.3,
+3.6,
+9.1,
+18.05,
+6.6
+],
+"probe": [
+8.3,
+17.2
+]
+},
+{
+"id": "medical",
+"floor": 2,
+"box": [
+9.2,
+16.3,
+3.6,
+12.025,
+19.7,
+6.6
+],
+"probe": [
+10.2,
+18
+]
+},
+{
+"id": "medical",
+"floor": 2,
+"box": [
+7.575,
+18.15,
+3.6,
+9.2,
+19.7,
+6.6
+],
+"probe": [
+8.3875,
+18.924999999999997
+]
+},
+{
+"id": "hall_clean",
+"floor": 2,
+"box": [
+8.6,
+13.4,
+3.6,
+12.025,
+16.15,
+6.6
+],
+"probe": [
+11.5,
+14.8
+]
+},
+{
+"id": "cyn_bedroom",
+"floor": 2,
+"box": [
+0.3,
+0.3,
+3.6,
+7.0,
+5.2,
+6.6
+],
+"probe": [
+4,
+3
+]
+},
+{
+"id": "cyn_bath",
+"floor": 2,
+"box": [
+7.15,
+2.35,
+3.6,
+12.025,
+5.2,
+6.6
+],
+"probe": [
+9.5,
+4
+]
+},
+{
+"id": "cyn_wardrobe",
+"floor": 2,
+"box": [
+7.15,
+0.3,
+3.6,
+12.025,
+2.2,
+6.6
+],
+"probe": [
+9,
+1.0
+]
+},
+{
+"id": "cinni_airlock",
+"floor": 2,
+"box": [
+13.85,
+9.125,
+3.6,
+15.05,
+11.3,
+6.6
+],
+"probe": [
+14.45,
+10.2
+]
+},
+{
+"id": "hall_store",
+"floor": 2,
+"box": [
+13.85,
+11.45,
+3.6,
+15.05,
+14.05,
+6.6
+],
+"probe": [
+14.45,
+12.7
+]
+},
+{
+"id": "cinni_living",
+"floor": 2,
+"box": [
+15.2,
+4.55,
+3.6,
+23.7,
+15.325,
+6.6
+],
+"probe": [
+18,
+10
+]
+},
+{
+"id": "cinni_bath",
+"floor": 2,
+"box": [
+12.175,
+0.3,
+3.6,
+16.6,
+4.4,
+6.6
+],
+"probe": [
+14.8,
+2.5
+]
+},
+{
+"id": "cinni_room",
+"floor": 2,
+"box": [
+16.75,
+0.3,
+3.6,
+23.7,
+4.4,
+6.6
+],
+"probe": [
+19,
+2.5
+]
+},
+{
+"id": "your_room",
+"floor": 2,
+"box": [
+15.2,
+15.475,
+3.6,
+23.7,
+19.7,
+6.6
+],
+"probe": [
+19,
+18
+]
+},
+{
+"id": "stair_2",
+"floor": 2,
+"box": [
+13.85,
+14.2,
+3.6,
+15.05,
+19.7,
+6.6
+],
+"probe": [
+14.45,
+19.1
+]
+},
+{
+"id": "training",
+"floor": 3,
+"box": [
+0.3,
+0.3,
+6.9,
+13.7,
+19.7,
+10.1
+],
+"probe": [
+9,
+17
+]
+},
+{
+"id": "training",
+"floor": 3,
+"box": [
+15.2,
+0.3,
+6.9,
+23.7,
+19.7,
+10.1
+],
+"probe": [
+19.45,
+10.0
+]
+},
+{
+"id": "training",
+"floor": 3,
+"box": [
+13.7,
+0.3,
+6.9,
+15.2,
+12.875,
+10.1
+],
+"probe": [
+14.45,
+6.5875
+]
+},
+{
+"id": "training",
+"floor": 3,
+"box": [
+13.7,
+17.45,
+6.9,
+15.2,
+19.7,
+10.1
+],
+"probe": [
+14.45,
+18.575
+]
+},
+{
+"id": "stair_2",
+"floor": 3,
+"box": [
+13.85,
+13.025,
+6.9,
+15.05,
+17.3,
+10.1
+],
+"probe": [
+14.45,
+13.5
+]
+}
+]
+}

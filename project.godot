@@ -3,12 +3,12 @@ config_version=5
 [application]
 
 config/name="Winter yard"
-run/main_scene="res://demo.tscn"
+run/main_scene="res://map.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
-DebugMenu="*res://debug_menu/debug_menu.gd"
+DebugMenu="*res://map_menu.gd"
 Interact="*res://interact/interact.gd"
 
 [display]

@@ -1,0 +1,31 @@
+{
+  "about": "Default texts and look of the HUD on the one-way glass of the six cells (carrier ce_hud_<cell>). All sizes in pixels of the canvas; 2 px = 1 mm on the glass. Drawn by work/hud.py, copied by the game. See notes.md.",
+  "size_m": [0.45, 0.60],
+  "canvas_px": [900, 1200],
+  "colour": "#8FD8FF",
+  "brightness": 1.25,
+  "font": {"family": "Bahnschrift", "fallback": ["DIN Alternate", "Roboto Condensed", "sans-serif"]},
+  "margin": 62,
+  "veil": {"colour": "#06131D", "alpha": 0.76, "radius": 36},
+  "outline": {"colour": "#04101A", "alpha": 0.75, "px": 3},
+  "corners": {"inset": 22, "radius": 22, "length": 70, "width": 5},
+  "rule": {"width": 2, "alpha": 0.6},
+  "title": {"size": 72, "weight": 700, "baseline": 138, "rule_y": 176},
+  "rows": {"size": 38, "label_weight": 500, "label_alpha": 0.85, "value_weight": 700, "top": 196, "bottom": 1140, "bottom_with_big": 996},
+  "big": {"size": 76, "weight": 700, "baseline": 1106, "rule_y": 1016},
+  "rules_of_layout": [
+    "title: left at the margin, on its baseline; a rule under it",
+    "rows: the height from rows.top to rows.bottom (rows.bottom_with_big if there is a big line) is shared equally; label left, value right, both centred in their row on one baseline",
+    "a value of \"-\" is drawn as a flat line from 40 px after the label to the right margin (pulse without a reading)",
+    "big: optional last line, left at the margin, a rule above it",
+    "text that is too wide is made smaller until it fits between the margins; label and value of a row shrink together and keep 26 px between them"
+  ],
+  "cells": {
+    "cell_1_red":    {"title": "RED SLAVE STATUS",    "rows": [["Cell", "#1"], ["Current Status", "Out of Harness"], ["Assigned Quarters", "Stable Cell, Locked, Unoccupied"], ["Door", "Locked"], ["Light", "On"], ["Temperature", "20 °C"], ["Water", "On"], ["Pulse", "-"]]},
+    "cell_2_silver": {"title": "SILVER SLAVE STATUS", "rows": [["Cell", "#2"], ["Current Status", "Out of Harness"], ["Assigned Quarters", "Stable Cell, Locked, Unoccupied"], ["Door", "Locked"], ["Light", "On"], ["Temperature", "20 °C"], ["Water", "On"], ["Pulse", "-"]]},
+    "cell_3_violet": {"title": "VIOLET SLAVE STATUS", "rows": [["Cell", "#3"], ["Current Status", "Slave"], ["Assigned Quarters", "Stable Cell, Locked, Unoccupied"], ["Door", "Locked"], ["Light", "On"], ["Temperature", "20 °C"], ["Water", "On"], ["Pulse", "-"]], "big": "KEEP MARE RESTRAINED"},
+    "cell_4_blue":   {"title": "BLUE SLAVE STATUS",   "rows": [["Cell", "#4"], ["Current Status", "Out of Harness"], ["Assigned Quarters", "Stable Cell, Locked, Unoccupied"], ["Door", "Locked"], ["Light", "On"], ["Temperature", "20 °C"], ["Water", "On"], ["Pulse", "-"]]},
+    "cell_5_yellow": {"title": "YELLOW SLAVE STATUS", "rows": [["Cell", "#5"], ["Current Status", "Out of Harness"], ["Assigned Quarters", "Stable Cell, Locked, Unoccupied"], ["Door", "Locked"], ["Light", "On"], ["Temperature", "20 °C"], ["Water", "On"], ["Pulse", "-"]]},
+    "cell_6_onyx":   {"title": "ONYX SLAVE STATUS",   "rows": [["Cell", "#6"], ["Current Status", "Lifestyle Protocols"], ["Assigned Quarters", "Stable Cell, Locked, Unoccupied"], ["Door", "Locked"], ["Light", "On"], ["Temperature", "20 °C"], ["Water", "On"], ["Pulse", "-"]]}
+  }
+}

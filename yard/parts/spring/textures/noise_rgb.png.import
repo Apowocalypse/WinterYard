@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ds2x4vx4qyqjj"
-path.s3tc="res://.godot/imported/noise_rgb.png-75c60df1b8f1a3b58f01d54e46b21c83.s3tc.ctex"
+path="res://.godot/imported/noise_rgb.png-75c60df1b8f1a3b58f01d54e46b21c83.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://yard/parts/spring/textures/noise_rgb.png"
-dest_files=["res://.godot/imported/noise_rgb.png-75c60df1b8f1a3b58f01d54e46b21c83.s3tc.ctex"]
+dest_files=["res://.godot/imported/noise_rgb.png-75c60df1b8f1a3b58f01d54e46b21c83.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

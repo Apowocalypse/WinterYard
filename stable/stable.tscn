@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="stable.gd" id="1"]
+[ext_resource type="PackedScene" path="parts/stable_shell.glb" id="2"]
+[ext_resource type="PackedScene" path="parts/stable_training.glb" id="3"]
+[ext_resource type="PackedScene" path="parts/stable_cells.glb" id="4"]
+[ext_resource type="PackedScene" path="parts/stable_carts.glb" id="5"]
+
+[node name="stable" type="Node3D"]
+script = ExtResource("1")
+
+[node name="shell" parent="." instance=ExtResource("2")]
+
+[node name="training" parent="." instance=ExtResource("3")]
+
+[node name="cells" parent="." instance=ExtResource("4")]
+
+[node name="carts" parent="." instance=ExtResource("5")]

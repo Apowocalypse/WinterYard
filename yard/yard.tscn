@@ -10,8 +10,6 @@
 [ext_resource type="PackedScene" path="parts/pen/pen.glb" id="pen"]
 [ext_resource type="Script" path="parts/pen/pen_ring.gd" id="ring"]
 [ext_resource type="PackedScene" path="parts/spring/pool.tscn" id="spring"]
-[ext_resource type="PackedScene" path="placeholders/house_placeholder.tscn" id="house"]
-[ext_resource type="PackedScene" path="placeholders/stable_placeholder.tscn" id="stable"]
 [ext_resource type="PackedScene" path="placeholders/neighbours_placeholder.tscn" id="shops"]
 
 [sub_resource type="ShaderMaterial" id="skymat"]
@@ -78,9 +76,7 @@ script = ExtResource("ring")
 [node name="spring" parent="." instance=ExtResource("spring")]
 transform = Transform3D(1.00000, 0, 0.00000, 0, 1, 0, -0.00000, 0, 1.00000, 42, 0, -158)
 
-[node name="house_placeholder" parent="." instance=ExtResource("house")]
 
-[node name="stable_placeholder" parent="." instance=ExtResource("stable")]
 
 [node name="neighbours_placeholder" parent="." instance=ExtResource("shops")]
 

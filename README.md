@@ -1,20 +1,20 @@
 # Winter Yard
 
-A snowy stable yard you can walk through in first person: pen, crossroads, court, gazebo, hot spring and race track in a winter forest. Made with Godot. The house, the stable and the neighbouring shops are still plain placeholders.
+A snowy stable yard you can walk through in first person: pen, crossroads, court, gazebo, hot spring and race track in a winter forest, with the main house and the stable to walk into. The house has a shop on the ground floor, two flats and a workshop above it, and a training floor at the top. Made with Godot. The street and the neighbouring shops are still plain placeholders.
 
 ## Requirements
 
 - **Godot 4.7.1**, standard version: [godotengine.org/download](https://godotengine.org/download)
 - **Windows** for `start.bat`. On other systems, use the commands below (not tested).
-- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super, where it runs at about 60 to 120 fps in 2560 x 1440 and uses about 2 GB of video memory.
-- About 1.5 GB of free disk space
+- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super, where it averages more than 60 fps in 2560 x 1440 and the whole card uses about 5.3 GB of video memory. Cards with less than 6 GB have not been tested.
+- About 4 GB of free disk space
 
 ## Launch
 
 1. Clone the repository, or download it as a ZIP and unpack it.
 2. Double-click `start.bat`.
 
-The first start imports the models and textures, which takes about two minutes. After that the game starts right away.
+The first start imports the models and textures, which takes about six minutes. After that the game starts right away.
 
 `start.bat` expects Godot at `C:\Program Files\Godot\Godot_v4.7.1-stable_win64.exe`. If yours is somewhere else, set its path once in a command prompt, then double-click `start.bat` again:
 
@@ -36,20 +36,22 @@ godot --path .
 | WASD, mouse | Walk and look around |
 | Shift | Run |
 | Space | Jump |
-| E | Use the gate, door, switch, book or cup you look at |
-| 1 to 8 | Jump to pen, crossroads, court, gazebo, hot spring, start line, stable, view from above |
+| E | Use the gate, door, drawer, switch, book or cup you look at |
+| 1 to 6, 8 | Jump to pen, crossroads, court, gazebo, hot spring, start line, view from above |
+| 7 | Jump to the stable; again: the next place inside it |
+| 9 | Jump to the house; again: the next place inside it |
 | N | Day or dusk |
 | L | All lights on or off |
 | K | Snowfall on or off |
 | F | Fog on or off |
-| F1 | Debug menu: walking speed, flying speed, field of view |
+| F1 | Debug menu: all keys, walking speed, flying speed, field of view |
 | F2 | Fly |
 | F12, Shift+F12 | Screenshot, screenshot with a note (saved in `screenshots`) |
 | F11 | Full screen or window |
 | Esc | Free the mouse; click to look around again |
 | Alt+F4 | Quit |
 
-With "Position data" ticked in the note box, the note ends with a line like `@demo 44 1.68 15 17.35 -1.71 70`: scene, camera position x y z, yaw, pitch, vertical field of view, and roll if the camera is tilted.
+With "Position data" ticked in the note box, the note ends with a line like `@map 44 1.68 15 17.35 -1.71 70`: scene, camera position x y z, yaw, pitch, vertical field of view, and roll if the camera is tilted.
 
 ## Credits
 
