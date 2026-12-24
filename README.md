@@ -7,14 +7,14 @@ A snowy stable yard you can walk through in first person: pen, crossroads, court
 - **Godot 4.7.1**, standard version: [godotengine.org/download](https://godotengine.org/download)
 - **Windows** for `start.bat`. On other systems, use the commands below (not tested).
 - **A graphics card with Vulkan support.** Developed on an RTX 2080 Super, where it averages more than 60 fps in 2560 x 1440 and the whole card uses about 5.5 GB of video memory. Cards with less than 6 GB have not been tested.
-- About 4 GB of free disk space
+- About 6 GB of free disk space
 
 ## Launch
 
 1. Clone the repository, or download it as a ZIP and unpack it.
 2. Double-click `start.bat`.
 
-The first start, and the first one after an update, imports the models and textures, which takes about six minutes. After that the game starts right away.
+The first start, and the first one after an update, imports the models and textures, which takes about six minutes. After that the game starts right away. Godot fills in a few import files while doing so; should a later `git pull` complain about local changes, run `git restore .` first.
 
 `start.bat` expects Godot at `%ProgramFiles%\Godot\Godot_v4.7.1-stable_win64.exe`. If yours is somewhere else, set its path once in a command prompt, then double-click `start.bat` again:
 
