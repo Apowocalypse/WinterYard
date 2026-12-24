@@ -2,6 +2,11 @@
 
 A snowy stable yard you can walk through in first person: pen, crossroads, court, gazebo, hot spring and race track in a winter forest, with the main house and the stable to walk into. The house has a shop on the ground floor, two flats and a workshop above it, and a training floor at the top. In front of the shop runs a snowy city street with neighbouring shops, parked aircars and a skyline. Made with Godot.
 
+| | |
+|---|---|
+| ![The shop on the snowy street at dusk, a red speeder parked in front](preview/street_dusk.jpg) | ![The hot spring with its bath house at dusk](preview/hot_spring_dusk.jpg) |
+| ![The stable with its doors open, by day](preview/stable_day.jpg) | ![The yard and its forest from above, by day](preview/yard_from_above_day.jpg) |
+
 ## Requirements
 
 - **Godot 4.7.1**, standard version: [godotengine.org/download](https://godotengine.org/download)
