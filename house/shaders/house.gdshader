@@ -23,12 +23,14 @@ uniform sampler2D lm_lamp : filter_linear, repeat_disable, hint_default_black;
 uniform sampler2D lm_day : filter_linear, repeat_disable, hint_default_black;
 uniform sampler2D lm_lamp_dir : filter_linear, repeat_disable, hint_default_black;
 uniform sampler2D lm_day_dir : filter_linear, repeat_disable, hint_default_black;
+//AJAR_MAPS
 uniform float lamp = 1.0;               // strength of the lamps
 uniform vec3 day = vec3(1.0);           // colour and strength of the sky outside
 uniform vec3 dim = vec3(0.0);           // with the lamps out: the least light there is indoors
 uniform vec2 eye = vec2(1.0, 0.0);                // with the lamps out: the eye gets used to the dark, daylight indoors counts for more
 uniform int lamps_out = 0;              // 1: this surface is a lamp, and it is out. 2: floor 2's chart, whose top row holds the lamps' colours (but cyan, teal, green and red are status lights) above the screens
 
+//SOFT
 void fragment() {
 	vec2 uv = UV * uv_scale.xy + uv_offset.xy;
 	vec4 col = texture(albedo_tex, uv) * albedo;
@@ -48,13 +50,18 @@ void fragment() {
 	turn = vec3(turn.x, -turn.z, turn.y);                  // Blender's axes, as baked
 	vec3 a = textureLod(lm_lamp, at, 0.0).rgb * lamp * clamp(1.0 + dot((textureLod(lm_lamp_dir, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5);
 	vec3 b = textureLod(lm_day, at, 0.0).rgb * day * clamp(1.0 + dot((textureLod(lm_day_dir, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5);
+	//AJAR
+	//FABRIC
 	b *= mix(1.0 + (eye.x - 1.0) / (1.0 + eye.y * max(b.r, max(b.g, b.b))), 1.0, outside);
+	float open_room = 1.0;                                 // how much of the room's probe a face sees: little inside a cupboard
+	//INSIDE
 	NORMAL = n;
 	ALBEDO = col.rgb;
-	METALLIC = orm.b * metallic;
+	METALLIC = orm.b * metallic * open_room;
 	ROUGHNESS = orm.g * roughness;
 	// matt ceilings: what a probe shows at such a flat angle comes from its corners and would draw their outlines
-	SPECULAR = specular * mix(1.0, 0.35, step((INV_VIEW_MATRIX * vec4(n0, 0.0)).y, -0.9) * smoothstep(0.35, 0.6, ROUGHNESS));
+	SPECULAR = specular * mix(1.0, 0.35, step((INV_VIEW_MATRIX * vec4(n0, 0.0)).y, -0.9) * smoothstep(0.35, 0.6, ROUGHNESS)) * open_room;
+	//FINISH
 	//CLEARCOAT
 	float seen = (CAMERA_VISIBLE_LAYERS & (1u << 20u)) != 0u ? glow : min(glow, 1.6 + 0.1 * glow);     // white enough for the eye; the full strength would only drown the lamp's rim in bloom
 	if (lamps_out == 1 || (lamps_out == 2 && uv.y < 0.0625 && (uv.x < 0.5 || uv.x > 0.75))) {

@@ -40,8 +40,10 @@ godot --path .
 |---|---|
 | WASD, mouse | Walk and look around |
 | Shift | Run |
+| Caps Lock | Walk slowly, on or off |
+| C | Crouch or stand up; under something low you stand up as soon as there is room |
 | Space | Jump |
-| E | Use the gate, door, drawer, switch, book or cup you look at |
+| E | Use the gate, door, drawer, cupboard, fridge, switch, book or cup you look at |
 | 1 to 6, 8 | Jump to pen, crossroads, court, gazebo, hot spring, start line, view from above |
 | 7 | Jump to the stable; again: the next place inside it |
 | 9 | Jump to the street in front of the shop; again: the next place on the street, then inside the house |

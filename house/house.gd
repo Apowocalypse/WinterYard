@@ -53,6 +53,7 @@ func _ready() -> void:
 	for part in floors:
 		for mi: MeshInstance3D in part.find_children("*", "MeshInstance3D", true, false):
 			_dress(mi)
+	_cupboards()
 	_cage_shadows()
 	_find_mirrors()
 	_probes()
@@ -84,6 +85,8 @@ func _page(page: String) -> Dictionary:
 			var file := _dir.path_join("light/%s_%s.res" % [page, k])
 			if ResourceLoader.exists(file):
 				p["lm_" + k] = load(file)
+			if page.begins_with("o"):                 # the same front standing open
+				p["lm_" + k + "_open"] = load(_dir.path_join("light/w%s_%s.res" % [page.substr(1), k]))
 		_pages[page] = p
 	return _pages[page]
 
@@ -110,7 +113,17 @@ func _dress(mi: MeshInstance3D) -> void:
 		elif n == "sh_frost" or n == "f2_smoke":
 			continue
 		elif n != "lib_mirror":
-			mi.set_surface_override_material(i, _matt(m, page))
+			var finish := ""
+			if (title == "f2_your_room_plant_01" and n == "f2_tuft") or (title in ["f2_your_room_bed_01", "f2_cyn_wardrobe_things_01"] and n == "f2_fab_white"):
+				finish = "cloth"
+			elif title.begins_with("f2_cyn_living_"):
+				if n == "f2_pal_matte" and (title.ends_with("decor_02") or title.contains("cupboard_door")):
+					finish = "paint"
+				elif n == "f2_pal_satin" and title.contains("cupboard_door"):
+					finish = "swing"
+				elif n == "f2_pal_metal" and title.contains("inside_high_cupboard"):
+					finish = "wire"
+			mi.set_surface_override_material(i, _matt(m, page, finish))
 
 
 ## The files bring the same library textures (floor_01_lib_...) and the same suits (suits_f1_...): the first one serves all.
@@ -127,8 +140,8 @@ func _once(t: Texture2D) -> Texture2D:
 	return _same[key]
 
 
-func _matt(m: BaseMaterial3D, page: String) -> ShaderMaterial:
-	var key := "%s|%s|%d" % [m.resource_name, page, m.get_instance_id()]
+func _matt(m: BaseMaterial3D, page: String, finish: String) -> ShaderMaterial:
+	var key := "%s|%s|%d" % [m.resource_name, page, m.get_instance_id()] + finish
 	if _mats.has(key):
 		return _mats[key]
 	m.albedo_texture = _once(m.albedo_texture)
@@ -137,7 +150,7 @@ func _matt(m: BaseMaterial3D, page: String) -> ShaderMaterial:
 	m.normal_texture = _once(m.normal_texture)
 	var s := ShaderMaterial.new()
 	s.resource_name = m.resource_name
-	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, m.resource_name == "su_visor", m.albedo_texture != null and m.albedo_texture.get_format() == Image.FORMAT_L8)
+	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, m.resource_name in ["su_visor", "f2_visor"], page.begins_with("o"), page.begins_with("in"), m.albedo_texture != null and m.albedo_texture.get_format() == Image.FORMAT_L8, finish)
 	var p := {"albedo": m.albedo_color, "albedo_tex": m.albedo_texture, "roughness": m.roughness, "metallic": m.metallic, "specular": m.metallic_specular,
 			"orm_tex": m.roughness_texture, "uv_scale": m.uv1_scale, "uv_offset": m.uv1_offset}
 	if m.normal_enabled:
@@ -159,9 +172,23 @@ func _matt(m: BaseMaterial3D, page: String) -> ShaderMaterial:
 	return s
 
 
+const SOFT := """varying vec3 cloth_lamp;
+varying vec3 cloth_day;
+void vertex() {
+	cloth_lamp = textureLod(lm_lamp, UV2, 0.0).rgb;
+	cloth_day = textureLod(lm_day, UV2, 0.0).rgb;
+}"""
+const AJAR_MAPS := """instance uniform float ajar = 0.0;
+uniform sampler2D lm_lamp_open : filter_linear, repeat_disable, hint_default_black;
+uniform sampler2D lm_day_open : filter_linear, repeat_disable, hint_default_black;
+uniform sampler2D lm_lamp_dir_open : filter_linear, repeat_disable, hint_default_black;
+uniform sampler2D lm_day_dir_open : filter_linear, repeat_disable, hint_default_black;"""
+const AJAR := """a = mix(a, textureLod(lm_lamp_open, at, 0.0).rgb * lamp * clamp(1.0 + dot((textureLod(lm_lamp_dir_open, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5), ajar);
+	b = mix(b, textureLod(lm_day_open, at, 0.0).rgb * day * clamp(1.0 + dot((textureLod(lm_day_dir_open, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5), ajar);"""
+const LUM := "dot(textureLod(lm_lamp, at, 0.0).rgb, vec3(0.3, 0.59, 0.11))"
 var _shaders := {}
-func _shader(two_sided: bool, cut_out: bool, coat: bool, see_through: bool, grey: bool) -> Shader:
-	var key := [two_sided, cut_out, coat, see_through, grey]
+func _shader(two_sided: bool, cut_out: bool, coat: bool, see_through: bool, front: bool, inside: bool, grey: bool, finish: String) -> Shader:
+	var key := [two_sided, cut_out, coat, see_through, front, inside, grey, finish]
 	if not _shaders.has(key):
 		var sh := Shader.new()
 		var code: String = (load(_dir.path_join("shaders/house.gdshader")) as Shader).code
@@ -169,10 +196,26 @@ func _shader(two_sided: bool, cut_out: bool, coat: bool, see_through: bool, grey
 			code = code.replace("//RENDER_MODE", "render_mode cull_disabled;")
 		if cut_out:
 			code = code.replace("//SCISSOR", "ALPHA = col.a;" if see_through else "ALPHA = col.a;\n\tALPHA_SCISSOR_THRESHOLD = 0.5;")
+		if front:                           # what opens has two sets of light, shut and open
+			code = code.replace("//AJAR_MAPS", AJAR_MAPS).replace("//AJAR", AJAR)
+			code = code.replace("//INSIDE", "open_room = mix(0.2, 1.0, smoothstep(0.0, 0.015, %s));" % LUM)         # no light at all while shut: the face towards the cupboard
+		if inside:
+			code = code.replace("//INSIDE", "open_room = mix(0.15, 1.0, smoothstep(0.03, 0.15, %s));" % LUM)
 		if grey:                            # the engine reads a picture with a single channel as it is, without turning sRGB into light
 			code = code.replace("texture(albedo_tex, uv) *", "vec4(vec3(from_srgb(texture(albedo_tex, uv).r)), 1.0) *").replace("void fragment", "float from_srgb(float x) { return x * (x * (x * 0.305306 + 0.682171) + 0.012523); }\n\nvoid fragment")
 		if coat:
 			code = code.replace("//CLEARCOAT", "CLEARCOAT = clearcoat;\n\tCLEARCOAT_ROUGHNESS = clearcoat_roughness;")
+		if finish == "cloth":
+			# soft_light.py picks one sample per vertex on the thin overlapping surfaces.
+			code = code.replace("//SOFT", SOFT).replace("//FABRIC", "a = cloth_lamp * lamp; b = cloth_day * day;")
+		elif finish == "swing" and front:
+			# As the door turns edge-on, the room probe reflects the ceiling across the entire panel.
+			code = code.replace("//FINISH", "SPECULAR *= 1.0 - ajar; ROUGHNESS = mix(ROUGHNESS, 1.0, ajar);")
+		elif finish == "paint":
+			code = code.replace("//FINISH", "SPECULAR = 0.0; ROUGHNESS = 1.0;")
+		elif finish == "wire":
+			# A dark metal needs a diffuse share where the cupboard excludes the room probe.
+			code = code.replace("//FINISH", "ALBEDO *= 4.0; METALLIC = 0.35; SPECULAR = 0.12; ROUGHNESS = 0.8;")
 		sh.code = code
 		_shaders[key] = sh
 	return _shaders[key]
@@ -218,6 +261,37 @@ func _cage_shadows() -> void:
 		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		q.set_meta("extras", {"cycle_show": "f3_cage:" + choice})
 		$floor_03.add_child(q)
+
+
+# ---------------------------------------------------------------- cupboards, fridges, drawers
+
+var _fronts: Array[Node3D] = []    # doors and drawers of the kitchens and the closet
+var _contents := {}                  # contents -> the fronts before them; drawn only while one of these is not quite shut
+
+func _cupboards() -> void:
+	var boxes := {}
+	var things: Array[MeshInstance3D] = []
+	for mi: MeshInstance3D in $floor_02.find_children("*", "MeshInstance3D", true, false):
+		if String(data.pages.get(String(mi.name), "")).begins_with("o"):
+			_fronts.append(mi)
+			boxes[mi] = (mi.global_transform * mi.get_aabb()).grow(0.12)
+		elif String(mi.name).contains("_inside_"):
+			things.append(mi)
+	for c in things:
+		var b := c.global_transform * c.get_aabb()
+		_contents[c] = _fronts.filter(func(f: Node3D) -> bool: return (boxes[f] as AABB).intersects(b))
+		c.visible = (_contents[c] as Array).is_empty()
+
+
+func _ajar() -> void:
+	for f in _fronts:
+		var at: float = f.get_meta("use_at", 0.0)
+		if at != f.get_meta("lit_at", 0.0):
+			f.set_meta("lit_at", at)
+			(f as MeshInstance3D).set_instance_shader_parameter("ajar", smoothstep(0.0, 1.0, at))
+			for c: Node3D in _contents:
+				if f in _contents[c]:
+					c.visible = (_contents[c] as Array).any(func(x: Node3D) -> bool: return x.get_meta("use_at", 0.0) > 0.0)
 
 
 # ---------------------------------------------------------------- reflections
@@ -462,6 +536,7 @@ func _process(_delta: float) -> void:
 			f.visible = true
 		if warm == 0:
 			_overview.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_ajar()
 	_mirror_views(cam)
 
 

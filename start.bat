@@ -1,8 +1,8 @@
 @echo off
 rem Starts the game; the first start of a version imports the models and textures. Needs Godot 4.7.1.
-rem Keys: WASD, mouse, Shift, 1-9 places, N dusk, L lights, E use, F1 debug menu, F11 full screen
+rem Keys: WASD, mouse, Shift run, Caps Lock slow walk, C crouch, 1-9 places, N dusk, L lights, E use, F1 debug menu, F11 full screen
 setlocal
-set "VERSION=d36e74e7637c"
+set "VERSION=6fd486022ddb"
 if not defined GODOT set "GODOT=%ProgramFiles%\Godot\Godot_v4.7.1-stable_win64.exe"
 if not exist "%GODOT%" (
 	echo Godot 4.7.1 not found. Set GODOT to the path of its .exe and start again.

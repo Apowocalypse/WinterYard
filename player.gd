@@ -1,15 +1,24 @@
 extends CharacterBody3D
-## First person walker. WASD, mouse, Shift runs, Space jumps, Esc frees the mouse, a click catches it again.
+## First person walker. WASD, mouse, Shift runs, Caps Lock switches a slow walk on and off, C crouching, Space jumps, Esc frees the mouse, a click catches it again.
 ## The debug menu relies on: group "player", walk_speed, run_speed, a child Camera3D, movement in _physics_process.
 
 const STEP := 0.32
 const EYE := 1.7
+const LOW_EYE := 1.0
+const BODY := 1.74                 # height of the capsule, standing and crouched
+const LOW_BODY := 1.1
 
-@export var walk_speed := 1.9
+@export var walk_speed := 2.3
 @export var run_speed := 5.5
+@export var slow_speed := 1.4
+@export var crouch_speed := 1.0
+var slow := false                  # Caps Lock
+var crouch := false                # C: wants to be down
+var low := false                   # is down; stays so until there is room above
 var hover := false                 # aerial view: glides level, does not fall
 
 @onready var cam: Camera3D = $camera
+@onready var shape: CollisionShape3D = $shape
 
 
 func _ready() -> void:
@@ -25,6 +34,11 @@ func _unhandled_input(e: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif e is InputEventKey and e.pressed and e.physical_keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif e is InputEventKey and e.pressed and not e.echo and is_physics_processing() and not hover:      # not while flying
+		if e.physical_keycode == KEY_CAPSLOCK:
+			slow = not slow
+		elif e.physical_keycode == KEY_C:
+			crouch = not crouch
 
 
 func _key(k: Key) -> float:
@@ -33,15 +47,19 @@ func _key(k: Key) -> float:
 
 func _physics_process(delta: float) -> void:
 	var want := Vector3(_key(KEY_D) - _key(KEY_A), 0, _key(KEY_S) - _key(KEY_W))
-	want = (basis * want).normalized() * (run_speed if Input.is_physical_key_pressed(KEY_SHIFT) else walk_speed)
+	want = (basis * want).normalized() * (crouch_speed if low else run_speed if Input.is_physical_key_pressed(KEY_SHIFT) else slow_speed if slow else walk_speed)
 	if hover:
 		position += want * 6.0 * delta
 		return
+	if crouch and not low and is_on_floor():
+		_lower(true)
+	elif low and not crouch and not test_move(global_transform, Vector3.UP * (BODY - LOW_BODY)):
+		_lower(false)
 	var ease := 1.0 - exp(-delta * (12.0 if is_on_floor() else 2.0))
 	velocity.x = lerpf(velocity.x, want.x, ease)
 	velocity.z = lerpf(velocity.z, want.z, ease)
 	if is_on_floor():
-		if Input.is_physical_key_pressed(KEY_SPACE):
+		if Input.is_physical_key_pressed(KEY_SPACE) and not low:
 			velocity.y = 3.6
 	else:
 		velocity.y -= 9.8 * delta
@@ -53,7 +71,14 @@ func _physics_process(delta: float) -> void:
 	var jolt := position.y - before
 	if absf(jolt) > 0.05 and absf(jolt) < 0.5 and is_on_floor():
 		cam.position.y -= jolt
-	cam.position.y = lerpf(cam.position.y, EYE, 1.0 - exp(-delta * 12.0))
+	cam.position.y = lerpf(cam.position.y, LOW_EYE if low else EYE, 1.0 - exp(-delta * 12.0))
+
+
+## the body's height; the feet stay where they are
+func _lower(down: bool) -> void:
+	low = down
+	(shape.shape as CapsuleShape3D).height = LOW_BODY if down else BODY
+	shape.position.y = (LOW_BODY if down else BODY) / 2.0
 
 
 ## walk up anything lower than STEP that has a floor on top
@@ -78,6 +103,8 @@ func _step_up(delta: float) -> void:
 
 func put(where: Vector3, look: Vector3, high := false) -> void:
 	hover = high
+	crouch = false
+	_lower(false)
 	velocity = Vector3.ZERO
 	global_position = where
 	var d := look - (where + Vector3(0, EYE, 0))
