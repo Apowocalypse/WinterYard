@@ -69,6 +69,7 @@ class Kind:
 var kinds := {}
 var drawn := [0, 0, 0, 0]
 var lod_scale := 1.0                     # quality knob: >1 keeps fine levels further out
+var shadow_reach := SHADOWS                # quality knob: trees further away throw none; they fade out before it
 var force_lod := -1
 var _last_pos := Vector3.INF
 var _shapes := {}                         # plant -> Shape3D, from the file's -colonly meshes
@@ -250,8 +251,8 @@ func _pick(p: Vector3, planes: Array[Plane]) -> void:
 						break
 				if out:
 					continue
-			if dist < (SHADOWS if k.tree else UNDER_SWITCH[0]):
-				_put(k, i, k.shade, 0.0, 0.0)
+			if dist < minf(shadow_reach, SHADOWS if k.tree else UNDER_SWITCH[0]):
+				_put(k, i, k.shade, 0.0, shadow_reach if shadow_reach < SHADOWS else 0.0)
 			var no_card := k.tree and p.y - at.y > STEEP * dist
 			for lod in levels:
 				if lod == last and no_card:

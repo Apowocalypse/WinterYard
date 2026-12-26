@@ -17,7 +17,7 @@ const DAY_AT_DUSK := Vector3(0.085, 0.125, 0.235)
 const DIM := Vector3(0.026, 0.033, 0.046)
 const DIM_BY_DAY := Vector3(0.12, 0.12, 0.124)      # small windows between dark bricks: the baked daylight alone would leave Cyn's rooms as dark as at dusk
 ## and how much more it makes of the daylight that comes in; y: how soon that eases off where it is bright (sun on the floor)
-const EYE_BY_DAY := Vector2(1.0, 0.0)        # no more than there is: any gain makes rooms with big windows brighter than with the lamps on (tests/day_off.gd)
+const EYE_BY_DAY := Vector2(1.0, 0.0)        # no more than there is: any gain makes rooms with big windows brighter than with the lamps on
 const EYE_AT_DUSK := Vector2(3.0, 0.0)
 ## pane of the outer wall -> light of the room behind it, seen from the street
 ## materials that shine because a lamp is on. f2_glow has lamps and screens on one picture: the shader tells them apart
@@ -92,13 +92,23 @@ func _page(page: String) -> Dictionary:
 	return _pages[page]
 
 
+## curved latex and lasts whose light was worked out for each vertex (SMOOTH in work/soft_light.py): no seams of the light map on them
+const SMOOTH := ["f3_training_pony_boots_", "f3_training_silver_boot_", "f3_training_silver_helmet_01", "f2_workshop_boot_stages_01", "f2_workshop_shoeing_jack_01", "f2_workshop_lasts_01"]
+## the same, only these materials of an object: the shoes in the closets
+const SMOOTH_IN := {
+	"f2_your_room_inside_closet_things_01": ["f2_pal_gloss", "f2_lining", "f2_pal_satin", "f2_fab_grey"],
+	"f2_cyn_wardrobe_boot_rack_01": ["f2_pal_gloss", "f2_pal_satin", "f2_lining", "f2_fab_cream", "f2_leather"],
+	"f2_cyn_wardrobe_open_wardrobe_01": ["f2_pal_gloss", "f2_pal_satin", "f2_lining", "f2_fab_cream", "f2_fab_grey", "f2_leather"],
+	"f2_cinni_room_inside_wardrobe_rail_01": ["f2_pal_satin", "f2_fab_grey"],
+}
+
 func _dress(mi: MeshInstance3D) -> void:
 	var title := String(mi.name)
 	var extras: Dictionary = mi.get_meta("extras", {})
 	var page: String = data.pages.get(title, "")
 	var shell := title.begins_with("sh_")
 	mi.layers = SHELL if shell and int(extras.get("indoors", 0)) != 1 else INDOORS
-	if title.begins_with("f3_training_pony_boots") or title.begins_with("f3_training_armbinder"):
+	if ["f3_training_pony_boots", "f3_training_armbinder", "f3_training_silver_boot", "f3_training_silver_helmet_01"].any(title.begins_with):
 		mi.layers |= SHINY
 	# only the shell stands in the sun's way
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if mi.layers == INDOORS or not extras.get("cast_shadow", true) or "snow" in title or "letters" in title else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
@@ -116,7 +126,7 @@ func _dress(mi: MeshInstance3D) -> void:
 		elif n == "f2_smoke":
 			continue
 		elif n != "lib_mirror":
-			var finish := ""
+			var finish := "cloth" if SMOOTH.any(title.begins_with) or (title == "f3_training_suiting_machine_inside_01" and n == "f3_latex_silver") or n in SMOOTH_IN.get(title, []) else ""
 			if (title == "f2_your_room_plant_01" and n == "f2_tuft") or (title in ["f2_your_room_bed_01", "f2_cyn_wardrobe_things_01"] and n == "f2_fab_white"):
 				finish = "cloth"
 			elif title.begins_with("f2_cyn_living_"):
@@ -173,7 +183,7 @@ func _matt(m: BaseMaterial3D, page: String, finish: String) -> ShaderMaterial:
 	m.normal_texture = _once(m.normal_texture)
 	var s := ShaderMaterial.new()
 	s.resource_name = m.resource_name
-	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, m.resource_name in ["su_visor", "f2_visor", "f2_table_glass"], page.begins_with("o"), page.begins_with("in"), m.albedo_texture != null and m.albedo_texture.get_format() == Image.FORMAT_L8, finish)
+	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, m.resource_name in ["su_visor", "f2_visor", "f3_visor", "f2_table_glass"], page.begins_with("o"), page.begins_with("in"), m.albedo_texture != null and m.albedo_texture.get_format() == Image.FORMAT_L8, finish)
 	var p := {"albedo": m.albedo_color, "albedo_tex": m.albedo_texture, "roughness": m.roughness, "metallic": m.metallic, "specular": m.metallic_specular,
 			"orm_tex": m.roughness_texture, "uv_scale": m.uv1_scale, "uv_offset": m.uv1_offset}
 	if m.normal_enabled:
@@ -223,7 +233,7 @@ func _shader(two_sided: bool, cut_out: bool, coat: bool, see_through: bool, fron
 			code = code.replace("//AJAR_MAPS", AJAR_MAPS).replace("//AJAR", AJAR)
 			code = code.replace("//INSIDE", "open_room = mix(0.2, 1.0, smoothstep(0.0, 0.015, %s));" % LUM)         # no light at all while shut: the face towards the cupboard
 		if inside:
-			code = code.replace("//INSIDE", "open_room = mix(0.15, 1.0, smoothstep(0.03, 0.15, %s));" % LUM)
+			code = code.replace("//INSIDE", "open_room = mix(0.15, 1.0, smoothstep(0.03, 0.15, %s));" % ("dot(cloth_lamp, vec3(0.3, 0.59, 0.11))" if finish == "cloth" else LUM))
 		if grey:                            # the engine reads a picture with a single channel as it is, without turning sRGB into light
 			code = code.replace("texture(albedo_tex, uv) *", "vec4(vec3(from_srgb(texture(albedo_tex, uv).r)), 1.0) *").replace("void fragment", "float from_srgb(float x) { return x * (x * (x * 0.305306 + 0.682171) + 0.012523); }\n\nvoid fragment")
 		if coat:
@@ -457,13 +467,28 @@ func _find_mirrors() -> void:
 		_views.append({"port": v, "cam": c})
 
 
+var mirror_detail := 1.0           ## of the mirrors' pictures; 0: none, they show the room's probe
+var _given_back := false
+
+## Far from the house nobody needs the memory of the pictures (100 MB). On the way back it is there again long before the first mirror.
+func _hold_pictures(p: Vector3) -> void:
+	var far := p.distance_to(p.clamp(Vector3(0, 0, -20), Vector3(24, 10, 0)))
+	if warm == 0 and far > 40.0 and not _given_back:
+		_given_back = true
+		for v in _views:
+			v.port.size = Vector2i(16, 16)
+	elif far < 30.0 and _given_back:
+		_given_back = false
+		_views[0].port.size = Vector2i(832, 1120)
+
+
 func _mirror_views(cam: Camera3D) -> void:
 	var eye := to_local(cam.global_position)
 	var best := []
 	for m in _mirrors:
 		var d: Vector3 = eye - m.at
 		var deep: float = d.dot(m.n)
-		if deep < 0.02 or d.length() > MIRROR_REACH or not (m.node as Node3D).is_visible_in_tree() or not _in_view(cam, m):
+		if mirror_detail == 0.0 or deep < 0.02 or d.length() > MIRROR_REACH or not (m.node as Node3D).is_visible_in_tree() or not _in_view(cam, m):
 			continue
 		best.append([d.length(), m, deep])
 	best.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
@@ -478,7 +503,7 @@ func _mirror_views(cam: Camera3D) -> void:
 			continue
 		var m: Dictionary = best[i][1]
 		var deep: float = best[i][2]
-		var density := clampf(700.0 / maxf(best[i][0], 0.4), 120.0, 900.0) * get_viewport().get_visible_rect().size.y / 1080.0      # dots per metre that the screen can show
+		var density := clampf(700.0 / maxf(best[i][0], 0.4), 120.0, 900.0) * mirror_detail * get_viewport().get_visible_rect().size.y / 1080.0      # dots per metre that the screen can show
 		var dots := Vector2i(Vector2(m.w, m.h) * density / 32.0) * 32 + Vector2i(32, 32)
 		if port.size != dots:
 			port.size = dots.min(Vector2i(2048, 1440))
@@ -504,6 +529,9 @@ func _mirror_views(cam: Camera3D) -> void:
 
 ## in the picture, and not wholly behind a wall
 func _in_view(cam: Camera3D, m: Dictionary) -> bool:
+	var corners := [Vector2(-0.5, -0.5), Vector2(0.5, -0.5), Vector2(-0.5, 0.5), Vector2(0.5, 0.5)].map(func(q: Vector2) -> Vector3: return to_global(m.at + m.x * q.x * m.w + (-m.n).cross(m.x) * q.y * m.h))
+	if cam.get_frustum().any(func(side: Plane) -> bool: return corners.all(func(c: Vector3) -> bool: return side.distance_to(c) > 0.1)):
+		return false                                                         # the whole glass lies beside the picture
 	var space := get_world_3d().direct_space_state
 	var seen := false
 	for q: Vector2 in [Vector2.ZERO, Vector2(-0.45, 0.3), Vector2(0.45, 0.3), Vector2(-0.45, -0.3), Vector2(0.45, -0.3), Vector2(-0.2, 0), Vector2(0.2, 0)]:
@@ -560,6 +588,7 @@ func _process(_delta: float) -> void:
 		if warm == 0:
 			_overview.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_ajar()
+	_hold_pictures(p)
 	_mirror_views(cam)
 
 

@@ -1,5 +1,5 @@
 extends CharacterBody3D
-## First person walker. WASD, mouse, Shift runs, Caps Lock switches a slow walk on and off, C crouching, Space jumps, the right mouse button zooms while it is held, Esc frees the mouse, a click catches it again.
+## First person walker. WASD, mouse, Shift runs, Caps Lock switches a slow walk on and off, C crouching, Space jumps, the right mouse button zooms while it is held, a click catches the mouse.
 ## The debug menu relies on: group "player", walk_speed, run_speed, a child Camera3D, movement in _physics_process.
 
 const STEP := 0.32
@@ -19,7 +19,10 @@ var slow := false                  # Caps Lock
 var crouch := false                # C: wants to be down
 var low := false                   # is down; stays so until there is room above
 var hover := false                 # aerial view: glides level, does not fall
-var caught := false                # a test says the mouse is caught; without a window it cannot be
+var still := false                 # the menu is open: no walking, looking, zoom
+var smooth := false                 # the camera is drawn between two steps of the physics (graphics.gd)
+var _from := Vector3.INF           # the eyes before the last step
+var _shift := Vector3.ZERO         # how far the camera now is from the body's true eyes
 var _hangs := 0.0                  # seconds in the air without falling: wedged between two slopes
 var _zooming := false
 var _zoom := 0.0                   # 0 to 1
@@ -31,6 +34,8 @@ var _set := 0.0                    # the one the zoom has set
 
 
 func _ready() -> void:
+	process_priority = -10             # before all that asks where the camera is
+	get_tree().physics_frame.connect(_before_step)
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -46,8 +51,6 @@ func _unhandled_input(e: InputEvent) -> void:
 		_zooming = e.pressed and _caught()
 	elif e is InputEventMouseButton and e.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	elif e is InputEventKey and e.pressed and e.physical_keycode == KEY_ESCAPE:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif e is InputEventKey and e.pressed and not e.echo and is_physics_processing() and not hover:      # not while flying
 		if e.physical_keycode == KEY_CAPSLOCK:
 			slow = not slow
@@ -56,11 +59,27 @@ func _unhandled_input(e: InputEvent) -> void:
 
 
 func _caught() -> bool:
-	return caught or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	return not still and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+
+
+## The camera is back at the true eyes before anything moves or looks.
+func _before_step() -> void:
+	_to_the_eyes()
+	_from = cam.global_position
+
+
+func _to_the_eyes() -> void:
+	cam.position -= _shift
+	_shift = Vector3.ZERO
 
 
 ## The zoom, walking and flying. An open menu frees the mouse and so ends it; whoever sets the camera's field of view meanwhile sets the wide one.
 func _process(delta: float) -> void:
+	_to_the_eyes()
+	var way := cam.global_position - _from
+	if smooth and way.length() < 4.0:          # flying at full speed makes 3 m in a step
+		_shift = global_basis.inverse() * way * (Engine.get_physics_interpolation_fraction() - 1.0)
+		cam.position += _shift
 	if _zooming and not (_caught() and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)):
 		_zooming = false
 	if _zoom == 0.0 and not _zooming:
@@ -73,12 +92,12 @@ func _process(delta: float) -> void:
 
 
 func _key(k: Key) -> float:
-	return float(Input.is_physical_key_pressed(k))
+	return float(not still and Input.is_physical_key_pressed(k))
 
 
 func _physics_process(delta: float) -> void:
 	var want := Vector3(_key(KEY_D) - _key(KEY_A), 0, _key(KEY_S) - _key(KEY_W))
-	want = (basis * want).normalized() * (crouch_speed if low else run_speed if Input.is_physical_key_pressed(KEY_SHIFT) else slow_speed if slow else walk_speed)
+	want = (basis * want).normalized() * (crouch_speed if low else run_speed if _key(KEY_SHIFT) else slow_speed if slow else walk_speed)
 	if hover:
 		position += want * 6.0 * delta
 		return
@@ -89,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	var ease := 1.0 - exp(-delta * (12.0 if is_on_floor() else 2.0))
 	velocity.x = lerpf(velocity.x, want.x, ease)
 	velocity.z = lerpf(velocity.z, want.z, ease)
-	if (is_on_floor() or _hangs > 0.1) and Input.is_physical_key_pressed(KEY_SPACE) and not low:
+	if (is_on_floor() or _hangs > 0.1) and _key(KEY_SPACE) and not low:
 		velocity.y = 3.6
 	elif not is_on_floor():
 		velocity.y -= 9.8 * delta
@@ -133,6 +152,8 @@ func _step_up(delta: float) -> void:
 
 
 func put(where: Vector3, look: Vector3, high := false) -> void:
+	_to_the_eyes()
+	_from = Vector3.INF
 	hover = high
 	crouch = false
 	_lower(false)

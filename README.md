@@ -9,23 +9,24 @@ A snowy stable yard you can walk through in first person: pen, crossroads, court
 
 ## Requirements
 
-- **Godot 4.7.1**, standard version: [godotengine.org/download](https://godotengine.org/download)
+- **Godot 4.7.1**, standard version (not .NET), exactly this one: [Godot 4.7.1 in the archive](https://godotengine.org/download/archive/4.7.1-stable/)
 - **Windows** for `start.bat`. On other systems, use the commands below (not tested).
-- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super, where it holds 60 fps in 2560 x 1440 and the whole card uses about 5.5 GB of video memory. Cards with less than 6 GB have not been tested.
+- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super, where it holds 60 fps in 2560 x 1440 on High and the whole card uses about 5.5 GB of video memory. Cards with less than 6 GB have not been tested; try Low there.
 - About 6 GB of free disk space
 
 ## Launch
 
 1. Clone the repository, or download it as a ZIP and unpack it.
-2. Double-click `start.bat`.
+2. Windows: download the standard x86_64 build of [Godot 4.7.1](https://godotengine.org/download/archive/4.7.1-stable/) and unpack it so that the program is at `%ProgramFiles%\Godot\Godot_v4.7.1-stable_win64.exe`.
+3. Double-click `start.bat`.
 
-The first start, and the first one after an update, imports the models and textures, which takes about six to ten minutes. After that the game starts right away. Godot fills in a few import files while doing so; should a later `git pull` complain about local changes, run `git restore -- "*.import"` first.
-
-`start.bat` expects Godot at `%ProgramFiles%\Godot\Godot_v4.7.1-stable_win64.exe`. If yours is somewhere else, set its path once in a command prompt, then double-click `start.bat` again:
+If Godot is somewhere else, set its path once in a command prompt before the first start:
 
 ```
 setx GODOT "D:\path\to\Godot_v4.7.1-stable_win64.exe"
 ```
+
+The first start, and the first one after an update, imports the models and textures, which takes about six to ten minutes. After that the game starts right away. Godot fills in a few import files while doing so; should a later `git pull` complain about local changes, run `git restore -- "*.import"` first.
 
 Without `start.bat`, run these in the project folder:
 
@@ -52,14 +53,20 @@ godot --path .
 | L | All lights on or off |
 | K | Snowfall on or off |
 | F | Fog on or off |
-| F1 | Debug menu: controls, walking speed, flying speed, field of view, limit to 60 fps |
-| F2 | Fly |
+| Esc | Menu: all keys and places to jump to, settings, graphics, quit; again: one page back or close |
+| F1 | Settings: walking and flying speed, field of view, day or dusk, lights, snowfall, fog |
+| F2 | Fly, on or off: Space or E up, Ctrl or Q down, Shift faster |
 | F12, Shift+F12 | Screenshot, screenshot with a note (saved in `screenshots`) |
 | F11 | Full screen or window |
-| Esc | Free the mouse; click to look around again |
 | Alt+F4 | Quit |
 
 The game starts in front of the shop on the street. Seven small plush dolls are hidden around the map; pick them up with E.
+
+## Graphics
+
+Esc, then Graphics: Low, Medium and High, or every option by itself. High is the default. Medium looks nearly the same; on the RTX 2080 Super it needs about 60 % of the graphics load of High outdoors, Low about 40 %. Window mode, resolution and target fps (60 by default) are on the same page. In a window, Resolution changes the size of the window; in the two full screen modes it changes the size the world is drawn in, and the menu stays sharp. "Room reflections" change at the next start; the first switch to FSR 2 can stop the picture for some seconds.
+
+## Notes
 
 With "Position data" ticked in the note box, the note ends with a line like `@map 44 1.68 15 17.35 -1.71 70`: scene, camera position x y z, yaw, pitch, vertical field of view, and roll if the camera is tilted.
 

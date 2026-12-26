@@ -1,7 +1,7 @@
 extends Node3D
 ## The whole place: yard, main house, stable and the street before the shop. Plan coordinates (x east, y north, z up; origin = south-west corner of the house) are Godot's (x, z, -y).
 ## 1-8 places in the yard (7 the stable, again: its next place), 9 the street before the shop (again: across the street, bus stop, rooms of the house), N day or dusk, L all lights, K snowfall, F fog,
-## E uses what you look at, F1 menu, F2 fly, F12 picture (with Shift: and a note), F11 full screen.
+## E uses what you look at, Esc menu, F1 settings, F2 fly, F12 picture (with Shift: and a note), F11 full screen.
 
 ## the place: stand here (plan x, y), look at (x, y, height). The game begins before the shop: HOUSE_SPOTS["street door"]
 const PLACES := {
@@ -62,11 +62,15 @@ var _yard_door: Node3D
 var _stable_doors: Array[Node]
 var _ways: Array[Node]                    # out of the back foyer towards the shop
 var _mirror_drawn := false
+var _probes: Array[Node]                  # whose turn to be captured has not come yet
+var _hot_water: Array[MeshInstance3D]
+var _water_eye := Vector3.INF             # from where the hot water was last looked for
 
 
 func _ready() -> void:
-	for key in ["lights_key", "snow_key", "fog_key"]:       # the F1 menu then names L, K and F
-		add_to_group(key)
+	DebugMenu.map = self
+	_share_textures()
+	_find_hot_water()
 	_yard_door = house.find_child("sh_door_yard", true, false)
 	_ways = [house.find_child("f1_fitting_passage_curtain", true, false), house.find_child("sh_door_lobby_foyer", true, false)]
 	_stable_doors = stable.find_children("sh_slide_main_*", "Node3D", true, false)
@@ -80,6 +84,7 @@ func _ready() -> void:
 	process_priority = 10                                    # after the buildings
 	set_dusk(false)
 	go_in(HOUSE_SPOTS["street door"], house)
+	_queue_probes()
 
 
 ## no flakes in the stable's roof, under the canopy and in the street's houses (the yard knows only the plan's boxes)
@@ -203,7 +208,9 @@ func _draw_a_mirror() -> void:
 
 
 func _process(_delta: float) -> void:
-	Engine.max_fps = DebugMenu.TOP if DebugMenu.limit.button_pressed and house.warm <= 0 and stable.warm <= 0 else 0     # new light takes a number of frames: as fast as they come
+	Engine.max_fps = DebugMenu.graphics.top if house.warm <= 0 and stable.warm <= 0 else 0     # new light takes a number of frames: as fast as they come
+	if _probes:
+		_probes.pop_front().layers = house.PROBES
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return
@@ -222,6 +229,75 @@ func _process(_delta: float) -> void:
 		var n := yard.get_node(part) as Node3D
 		if n.visible == blind:
 			n.visible = not blind
+	if not blind and eye.distance_to(_water_eye) > 0.3:
+		_water_eye = eye
+		var seen := _water_seen(eye)
+		for mi in _hot_water:
+			mi.visible = seen
+
+
+## The engine captures one room after the other, in the order in which they first came into any camera's view. So they come one per frame, the nearest first.
+func _queue_probes() -> void:
+	var at := player.global_position
+	_probes = get_tree().get_nodes_in_group("room_probes")
+	_probes.sort_custom(func(a: Node3D, b: Node3D) -> bool: return a.global_position.distance_squared_to(at) < b.global_position.distance_squared_to(at))
+	for p: ReflectionProbe in _probes:
+		p.layers = 0
+
+
+const HILLS := 1 << 19                    # a second collision layer for the yard's snow, for this question alone
+
+## The hot water asks for a copy of the whole picture, even behind a hill. It is left out where the snow hides it; walls do not count, for their windows.
+func _find_hot_water() -> void:
+	var pool := yard.get_node("spring")
+	for body: StaticBody3D in yard.get_node("terrain").find_children("*", "StaticBody3D", true, false) + [pool.get_node("model/ground")]:
+		body.collision_layer |= HILLS
+	for mi: MeshInstance3D in pool.find_children("*", "MeshInstance3D", true, false):
+		if range(mi.mesh.get_surface_count()).any(func(i: int) -> bool: return mi.get_active_material(i) == pool._materials.get("water_hot_spring")):
+			_hot_water.append(mi)
+
+
+## Rays to a net of points half a metre above it: they see the eye before the water itself does.
+func _water_seen(eye: Vector3) -> bool:
+	var space := get_world_3d().direct_space_state
+	for mi in _hot_water:
+		var box := mi.global_transform * mi.get_aabb()
+		for x in 7:
+			for z in 9:
+				var to := box.position + box.size * Vector3(x / 6.0, 1.0, z / 8.0) + Vector3(0, 0.5, 0)
+				if space.intersect_ray(PhysicsRayQueryParameters3D.create(eye, to, HILLS)).is_empty():
+					return true
+	return false
+
+
+## Pictures that are the same byte for byte (the import notes a checksum) come from many files: the first one serves all, 70 MB less.
+func _share_textures() -> void:
+	var first := {}
+	var one := func(t: Variant) -> Variant:
+		if not t is CompressedTexture2D or t.load_path == "":
+			return t
+		var file: String = t.load_path
+		var sum := FileAccess.get_file_as_string(file.left(file.rfind("-") + 33) + ".md5").get_slice("dest_md5=", 1)
+		return first.get_or_add(sum if sum else file, t)
+	var mats := {}
+	for mi: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		if mi.mesh:
+			for i in mi.mesh.get_surface_count():
+				mats[mi.mesh.surface_get_material(i)] = true
+				mats[mi.get_active_material(i)] = true
+	for m: Material in house._mats.values() + stable._mats.values():
+		mats[m] = true
+	for m: Material in mats:
+		if m is BaseMaterial3D:
+			for i in BaseMaterial3D.TEXTURE_MAX:
+				m.set_texture(i, one.call(m.get_texture(i)))
+		elif m is ShaderMaterial and m.shader:
+			for u: Dictionary in m.shader.get_shader_uniform_list():
+				if u.type == TYPE_OBJECT:
+					m.set_shader_parameter(u.name, one.call(m.get_shader_parameter(u.name)))
+	for same: Dictionary in [house._same, stable._same]:
+		for k: String in same:
+			same[k] = one.call(same[k])
 
 
 # ---------------------------------------------------------------- places
@@ -231,6 +307,21 @@ func go(place: String) -> void:
 	var high := place == "aerial"
 	var y := AERIAL_HEIGHT if high else ground(p[0].x, p[0].y) + 0.05
 	player.put(Vector3(p[0].x, y, -p[0].y), Vector3(p[1].x, p[1].z, -p[1].y), high)
+
+
+## The n-th place of a key; pressed again, the key goes on from there.
+func visit(k: Key, n := 0) -> void:
+	for other: Key in tour:
+		tour[other] = 0                              # from anywhere else it begins at the door again
+	if k == KEY_9:
+		go_in(HOUSE_SPOTS.values()[n], house)
+		tour[k] = (n + 1) % HOUSE_SPOTS.size()
+	elif k == KEY_7 and n > 0:
+		go_in(STABLE_SPOTS.values()[n - 1], stable)
+		tour[k] = (n + 1) % (STABLE_SPOTS.size() + 1)
+	else:
+		go(PLACES.keys()[k - KEY_0])
+		tour[KEY_7] = int(k == KEY_7)
 
 
 ## a place in a building, whose corner is `at`
@@ -271,18 +362,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		return
 	var k: Key = (e as InputEventKey).physical_keycode
 	if k >= KEY_1 and k <= KEY_9:
-		var n: int = tour.get(k, 0)
-		for other: Key in tour:
-			tour[other] = 0                              # from anywhere else it begins at the door again
-		if k == KEY_9:
-			go_in(HOUSE_SPOTS.values()[n], house)
-			tour[k] = (n + 1) % HOUSE_SPOTS.size()
-		elif k == KEY_7 and n > 0:
-			go_in(STABLE_SPOTS.values()[n - 1], stable)
-			tour[k] = (n + 1) % (STABLE_SPOTS.size() + 1)
-		else:
-			go(PLACES.keys()[k - KEY_0])
-			tour[KEY_7] = int(k == KEY_7)
+		visit(k, tour.get(k, 0))
 	elif k == KEY_N:
 		set_dusk(not yard.dusk)
 	elif k == KEY_L:
@@ -292,5 +372,4 @@ func _unhandled_key_input(e: InputEvent) -> void:
 	elif k == KEY_F:
 		yard.set_fog(not yard.fog)
 	elif k == KEY_F11:
-		var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		DebugMenu.graphics.switch_full()

@@ -5,6 +5,14 @@
 // the hot spring, whose texture says where its gravel lies. ground_play.gdshader (PLAY): the terrain round the snowman and the
 // snow forts, with one more layer of prints over everything.
 
+// how finely the depth of prints and ruts is traced, and from where to where it fades out; settings can put coarser ones before the #include
+#ifndef STEPS
+#define STEPS 9
+#define HALVINGS 5
+#define DEPTH_ENDS 11.0
+#define DEPTH_FULL 7.0
+#endif
+
 uniform sampler2D path_a : filter_linear, repeat_disable;   // s, d of foot paths; s, d of cart roads
 uniform sampler2D path_b : filter_linear, repeat_disable;   // s, d of the track; its direction
 uniform sampler2D path_c : filter_linear, repeat_disable;   // directions of foot paths and cart roads
@@ -69,7 +77,7 @@ Layer pick(sampler2D a, sampler2D b, float s, float d, float len, float w, vec2 
 	if (near > 0.0) {                                        // prints and ruts have real depth close to the eye
 		vec2 go = vec2(dot(view, t) / len, dot(view, side) / w) * 0.085 * near;
 		float top = 0.70;              // 0.70 = 2 cm above the path, one unit = 20 cm
-		const int N = 9;
+		const int N = STEPS;
 		float dz = 0.42 / float(N);
 		float hit = 0.0;
 		for (int i = 0; i <= N; i++) {
@@ -79,7 +87,7 @@ Layer pick(sampler2D a, sampler2D b, float s, float d, float len, float w, vec2 
 			if (h >= ray) {
 				if (i == 0) { hit = 0.0; break; }
 				float lo = dz * (float(i) - 1.0), hi = dz * float(i);      // halve the last step: steep walls show no rings
-				for (int j = 0; j < 5; j++) {
+				for (int j = 0; j < HALVINGS; j++) {
 					float mid = (lo + hi) * 0.5;
 					if (textureGrad(a, uv + go * mid / 0.42, gx, gy).a >= top - mid) { hi = mid; } else { lo = mid; }
 				}
@@ -113,7 +121,11 @@ void fragment() {
 	float dist = length(VERTEX);
 	vec3 ray = normalize(wp - CAMERA_POSITION_WORLD);
 	vec2 eye = vec2(ray.x, -ray.z) / max(-ray.y, 0.22);
-	float near = smoothstep(11.0, 7.0, dist);
+#ifdef FLAT
+	const float near = 0.0;
+#else
+	float near = smoothstep(DEPTH_ENDS, DEPTH_FULL, dist);
+#endif
 	vec4 far_ = texture(path_d, uv);
 
 	// plain snow: two scales of soft lumps, fading to calm in the distance

@@ -13,6 +13,7 @@ var face := Face.new()
 var material := ShaderMaterial.new()
 var editor: Window
 var pending := false
+var canvas: Vector2i
 
 static func install(root: Node, prefix := "user://display_") -> Dictionary:
 	var spec: Dictionary = preload("hud.json").data
@@ -47,7 +48,8 @@ func setup(id: String, spec: Dictionary, prefix: String) -> void:
 		var saved: Variant = parser.data if parser.parse(FileAccess.get_file_as_string(path)) == OK else null
 		if saved is Dictionary and saved.get("text") is String and saved.get("on") is bool and saved.get("colour") is String and String(saved.colour).is_valid_html_color():
 			state = saved
-	view.size = Vector2i(spec.canvas_px[0], spec.canvas_px[1])
+	canvas = Vector2i(spec.canvas_px[0], spec.canvas_px[1])
+	view.size = canvas
 	view.disable_3d = true
 	view.transparent_bg = true
 	view.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -116,11 +118,13 @@ func refresh(value: Dictionary) -> void:
 		if index > 0:
 			lines[index] = "Door: Unlocked"
 	if face.lines == lines and face.ink == Color(value.colour):
+		_rest()
 		return
 	face.lines = lines
 	face.footer = lines.size() > 1 and not lines[-1].contains(":") and not lines[-1].is_empty()
 	face.ink = Color(value.colour)
 	face.queue_redraw()
+	view.size = canvas
 	view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	if pending or DisplayServer.get_name() == "headless":
 		return
@@ -133,3 +137,9 @@ func refresh(value: Dictionary) -> void:
 	get_parent().visible = editor.enabled.button_pressed if editor else state.on
 	if editor:
 		editor.preview.texture = material.get_shader_parameter("picture")
+	_rest()
+
+## The picture is a copy; the canvas it was drawn on is only needed while somebody writes.
+func _rest() -> void:
+	if not editor and not pending:
+		view.size = Vector2i(16, 16)

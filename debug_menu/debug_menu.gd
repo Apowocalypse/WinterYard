@@ -1,27 +1,24 @@
 extends CanvasLayer
-## Debug menu for a first person game. Autoload it as DebugMenu.
-## F1 menu, F2 fly, F12 screenshot, Shift+F12 screenshot with a note.
-## Player: CharacterBody3D in group "player" with walk_speed, run_speed (m/s) and a Camera3D below it.
+## Tools of a first person game below its menu (map_menu.gd, autoload DebugMenu): saved speeds and field of view,
+## F2 fly, F12 screenshot, Shift+F12 screenshot with a note.
+## Player: CharacterBody3D in group "player" with walk_speed, run_speed, slow_speed (m/s) and a Camera3D below it.
 
 const CFG := "user://debug_menu.cfg"
 const FLY_SPEED := 12.0
 const FLY_BOOST := 3.0
-const HELP := "F1 menu · F2 fly · F12 screenshot · Shift+F12 with a note\nFlying: WASD, E/Space up, Q/Ctrl down, Shift faster\nE use a gate, door, switch, book or cup you look at"
 
 var flying := false
+var is_open := false          # the menu
 var _cfg := ConfigFile.new()
 var _player: CharacterBody3D
 var _camera: Camera3D
 var _ids := [0, 0]            # player and camera in use; 0 = none
 var _restore := []            # the player's state from before flying
 var _shooting := false
-var _panel := PanelContainer.new()
-var _help: Label
-var _info := Label.new()
 var _note := Label.new()
 var _note_timer := Timer.new()
 var _fly_box := CheckButton.new()
-var _sliders := {}            # key -> [HSlider, value Label, unit format]
+var _sliders := {}            # of the menu: key -> [HSlider, value Label, unit format]
 var _box := Window.new()      # the note box: a window of its own, so that its keys never reach the game
 var _box_name := Label.new()
 var _box_view := TextureRect.new()
@@ -33,42 +30,19 @@ var _before := []             # pause and mouse mode from before the box
 var _ctrl_left_over := false  # Ctrl of Ctrl+Enter still held: not a "fly down"
 
 
+func _enter_tree() -> void:
+	if _cfg.load(CFG) != OK:   # missing on the first run, or damaged: every value falls back to the game's own
+		_cfg.clear()
+
+
 func _ready() -> void:
 	layer = 100
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_cfg.load(CFG)             # missing on the first run: every value falls back to the game's own
 	_build()
 	_build_box()
 
 
 func _build() -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.06, 0.07, 0.09, 0.88)
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(14)
-	_panel.add_theme_stylebox_override("panel", style)
-	_panel.position = Vector2(16, 16)
-	_panel.visible = false
-	add_child(_panel)
-	var box := VBoxContainer.new()
-	box.custom_minimum_size.x = 400
-	box.add_theme_constant_override("separation", 8)
-	_panel.add_child(box)
-	_help = _label(box, HELP)
-	_slider(box, "walk", "Walking speed", 0.5, 10.0, 0.1, "%.1f m/s")
-	_fly_box.text = "Fly / noclip (F2)"
-	_fly_box.focus_mode = Control.FOCUS_NONE    # no control takes keys: they all stay with the game
-	_fly_box.toggled.connect(set_fly)
-	box.add_child(_fly_box)
-	_slider(box, "fly", "Flying speed", 4.0, 60.0, 1.0, "%.0f m/s")
-	_slider(box, "fov", "Field of view", 40.0, 110.0, 1.0, "%.0f°")
-	var reset := Button.new()
-	reset.text = "Reset to defaults"
-	reset.focus_mode = Control.FOCUS_NONE
-	reset.pressed.connect(reset_defaults)
-	box.add_child(reset)
-	box.add_child(_info)
-	_note.position = Vector2(16, 858)
 	_note.visible = false
 	_note.add_theme_constant_override("outline_size", 6)
 	_note.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -87,8 +61,9 @@ func _build_box() -> void:
 	_box.window_input.connect(_on_box_input)
 	_box.close_requested.connect(close_note.bind(false))
 	add_child(_box)
-	var style := _panel.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
-	style.bg_color.a = 1.0
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.06, 0.07, 0.09)
+	style.set_content_margin_all(14)
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", style)
 	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -112,7 +87,7 @@ func _build_box() -> void:
 	_framing_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_framing_box.toggled.connect(func(on: bool) -> void:
 		_cfg.set_value("menu", "position_data", on)
-		_cfg.save(CFG))
+		_save())
 	row.add_child(_framing_box)
 	for entry: Array in [["Cancel (Esc)", false], ["Save (Ctrl+Enter)", true]]:
 		var b := Button.new()
@@ -129,7 +104,8 @@ func _open_note(png: String, image: Image) -> void:
 	_box_name.text = "Note for " + png.get_file()
 	_box_view.texture = ImageTexture.create_from_image(image)
 	_text.text = ""
-	_framing_box.set_pressed_no_signal(_cfg.get_value("menu", "position_data", true))
+	var data: Variant = _cfg.get_value("menu", "position_data", true)
+	_framing_box.set_pressed_no_signal(data if data is bool else true)
 	_box.content_scale_factor = scale.y
 	_box.popup_centered(Vector2i(Vector2(640, 520) * scale.y))
 	_box.grab_focus()
@@ -198,45 +174,38 @@ func _label(parent: Node, text: String) -> Label:
 	return l
 
 
-func _slider(parent: Node, key: String, title: String, low: float, high: float, step: float, unit: String) -> void:
-	var row := HBoxContainer.new()
-	parent.add_child(row)
-	_label(row, title).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var value := _label(row, "")
-	var s := HSlider.new()
-	s.min_value = low
-	s.max_value = high
-	s.step = step
-	s.focus_mode = Control.FOCUS_NONE
-	s.value_changed.connect(set_value.bind(key))
-	parent.add_child(s)
-	_sliders[key] = [s, value, unit]
-
-
 ## The saved value, or the game's own if the user never changed it.
 func get_value(key: String) -> float:
 	var own := FLY_SPEED
 	if key == "walk":
 		own = _player.get_meta("debug_defaults")[0]
+	elif key == "slow":
+		own = _player.get_meta("debug_slow")
 	elif key == "fov":
 		own = _camera.get_meta("debug_fov")
 	var s: HSlider = _sliders[key][0]
-	return clampf(float(_cfg.get_value("menu", key, own)), s.min_value, s.max_value)
+	var v: Variant = _cfg.get_value("menu", key, own)
+	return clampf(v if (v is float or v is int) and is_finite(v) else own, s.min_value, s.max_value)
 
 
 func set_value(value: float, key: String) -> void:
 	if not _find():
 		return
 	_cfg.set_value("menu", key, value)
-	_cfg.save(CFG)
+	_save()
 	_apply()
+
+
+func _save() -> void:
+	_cfg.save(CFG)
 
 
 func reset_defaults() -> void:
 	if not _find():
 		return
-	_cfg.clear()
-	_cfg.save(CFG)
+	if _cfg.has_section("menu"):
+		_cfg.erase_section("menu")
+	_save()
 	_apply()
 
 
@@ -245,6 +214,7 @@ func _apply() -> void:
 	var walk := get_value("walk")
 	_player.walk_speed = walk
 	_player.run_speed = walk * own[1] / maxf(own[0], 0.01)
+	_player.slow_speed = get_value("slow")
 	_camera.fov = get_value("fov")
 	for key: String in _sliders:
 		var v := get_value(key)
@@ -271,11 +241,10 @@ func _find() -> bool:
 		if p:
 			if not p.has_meta("debug_defaults"):
 				p.set_meta("debug_defaults", [p.walk_speed, p.run_speed])
+				p.set_meta("debug_slow", p.slow_speed)
 			if not c.has_meta("debug_fov"):
 				c.set_meta("debug_fov", c.fov)
 			_apply()
-		else:
-			_panel.visible = false
 	return p != null
 
 
@@ -301,23 +270,11 @@ func set_fly(on: bool) -> void:
 	_player.velocity = Vector3.ZERO
 
 
-func set_open(open: bool) -> void:
-	_panel.visible = open
-	_help.text = HELP
-	for key: Array in [["lights_key", "L all lights on and off"], ["snow_key", "K snowfall on and off"], ["fog_key", "F fog on and off"]]:
-		if get_tree().has_group(key[0]):
-			_help.text += "\n" + key[1]
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open else Input.MOUSE_MODE_CAPTURED
-
-
 func _input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo:
 		return
 	match k.physical_keycode if k.physical_keycode else k.keycode:
-		KEY_F1:
-			if _find():
-				set_open(not _panel.visible)
 		KEY_F2:
 			if _find():
 				set_fly(not flying)
@@ -332,18 +289,14 @@ func _input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	var s := get_viewport().get_visible_rect().size.y / 900.0    # laid out for 900 lines
 	scale = Vector2(s, s)
-	if not _find() or not _panel.visible:
-		return
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:    # the game took the mouse back
-		_panel.visible = false
-	var at := _player.global_position
-	_info.text = "Position  x %.1f  y %.1f  z %.1f\n%d fps" % [at.x, at.y, at.z, Engine.get_frames_per_second()]
+	_note.position = Vector2(16, 858)
+	_find()
 
 
 func _physics_process(delta: float) -> void:
 	if _ctrl_left_over and not Input.is_physical_key_pressed(KEY_CTRL):
 		_ctrl_left_over = false
-	if not flying or _box.visible or not is_instance_valid(_player) or not is_instance_valid(_camera):
+	if not flying or is_open or _box.visible or not is_instance_valid(_player) or not is_instance_valid(_camera):
 		return
 	var b := _camera.global_basis
 	var move := b.x * (_key(KEY_D) - _key(KEY_A)) + b.z * (_key(KEY_S) - _key(KEY_W))

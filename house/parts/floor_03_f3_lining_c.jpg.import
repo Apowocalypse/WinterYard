@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnq5m0hdj4pgo"
-path.s3tc="res://.godot/imported/floor_03_lib_glasswave_n.jpg-d48fa942802ebe2cf21006d683868e1c.s3tc.ctex"
+uid="uid://fqo1h2vy72rn"
+path.bptc="res://.godot/imported/floor_03_f3_lining_c.jpg-70fb4d5b6b8698eb49131b8df62b4daf.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,18 +14,18 @@ generator_parameters={
 
 [deps]
 
-source_file="res://house/parts/floor_03_lib_glasswave_n.jpg"
-dest_files=["res://.godot/imported/floor_03_lib_glasswave_n.jpg-d48fa942802ebe2cf21006d683868e1c.s3tc.ctex"]
+source_file="res://house/parts/floor_03_f3_lining_c.jpg"
+dest_files=["res://.godot/imported/floor_03_f3_lining_c.jpg-70fb4d5b6b8698eb49131b8df62b4daf.bptc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

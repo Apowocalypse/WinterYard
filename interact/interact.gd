@@ -28,6 +28,7 @@ const CUP := "pen_table_cup"       # ring script: lead_count 0..4, next_lead_cou
 ## the ring things: node name -> the function that E calls, found on the node itself or above it
 const CALLS := {SWITCH: "next_speed_step", BOOK: "toggle_lead_straps", CUP: "next_lead_count"}
 
+var smooth := false                # the doors move with the pictures, not with the steps of the physics (graphics.gd)
 var target: Node3D                 # the usable thing looked at, or null
 var _moving: Array[Node3D] = []
 var _hint := Label.new()
@@ -51,12 +52,20 @@ func _ready() -> void:
 	get_tree().node_added.connect(_added)
 
 
+func _process(delta: float) -> void:
+	if smooth and not get_tree().paused:
+		var steps := maxi(1, ceili(delta * 60.0))          # after a long picture no gate jumps past the player
+		for i in steps:
+			_move_doors(delta / steps)
+
+
 func _physics_process(delta: float) -> void:
 	if get_tree().paused:
 		target = null
 		_hint.visible = false
 		return
-	_move_doors(delta)
+	if not smooth:
+		_move_doors(delta)
 	if _stay != null and _flying() and _player() and Input.is_physical_key_pressed(KEY_E):
 		_player().global_position = _stay
 	else:

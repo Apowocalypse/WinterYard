@@ -14,8 +14,9 @@ const PLACES := {
 		"room": [[Vector3(0.36, 0.31, 0.25), Vector3(0.22, 0.19, 0.15)], [Vector3(0.10, 0.10, 0.105), Vector3(0.07, 0.07, 0.07)]]},
 	"yellow": {"in": "house/floor_01", "at": Vector3(10.934, 6.501, 1.091), "looks": 262.0, "lean": -86.0, "floor": 1.025, "reach": 0.15,           # asleep on the sales counter, beside the till: on the tips of her feet and of her hood
 		"room": [[Vector3(0.62, 0.55, 0.46), Vector3(0.24, 0.21, 0.18)], [Vector3(0.22, 0.23, 0.25), Vector3(0.10, 0.10, 0.11)]]},
-	"onyx": {"in": "stable/cells", "at": Vector3(2.547, 31.226, 0.103), "looks": 292.0, "room": [[Vector3(1.0, 1.0, 1.0), Vector3(0.75, 0.75, 0.75)], [Vector3.ZERO, Vector3.ZERO]]},      # on the pad in her own cell
-	"jade": {"in": "yard/gazebo", "at": Vector3(-1.067, 0.170, 1.551), "looks": 0.0, "lean": 3.0, "reach": 0.5},      # the green armchair at the table
+	"onyx": {"in": "yard/gazebo", "at": Vector3(-7.277, -12.097, 0.171), "looks": 45.0, "lean": 6.0, "reach": 0.5},      # in a corner of the padded cage beside the gazebo, between two chains
+	"jade": {"in": "stable/carts", "at": Vector3(6.300, 9.659, 1.335), "looks": 270.0, "lean": 4.25, "reach": 0.5,      # on the seat of the carriage in the stable; one can still climb up to her
+		"room": [[Vector3(0.75, 0.71, 0.65), Vector3(0.36, 0.34, 0.31)], [Vector3(0.10, 0.105, 0.12), Vector3(0.055, 0.055, 0.06)]]},
 	"silver": {"in": "street/street_vehicles/st_vehicles_speeder_box/st_vehicles_speeder_box_tray/st_vehicles_speeder_box_seat", "at": Vector3.ZERO, "looks": 0.0, "behind": "st_vehicles_speeder_box_lid", "reach": 0.35,      # luggage box in the speeder's tail; its seat looks to the pavement
 		"room": [[Vector3(0.55, 0.52, 0.48), Vector3(0.35, 0.33, 0.30)], [Vector3(0.45, 0.47, 0.50), Vector3(0.22, 0.22, 0.22)]]},
 }
@@ -224,7 +225,7 @@ func _process(delta: float) -> void:
 	_line_left = maxf(_line_left - delta, 0.0)
 	_line.modulate.a = minf(_line_left * 2.0, 1.0)
 	_line.visible = _line_left > 0.0
-	_hint.visible = _target != null
+	_hint.visible = _target != null and not (_menu and _menu.is_open)
 	if _hint.visible or _line.visible:
 		var view := get_viewport().get_visible_rect().size
 		var s := view.y / 900.0

@@ -74,6 +74,9 @@ func _ready() -> void:
 		use.chosen.connect(func(id: String, what: String) -> void:
 			if id == "st_cells":
 				set_black(what == "black"))
+		# the cells start in black: Interact knows the switch by now, and shows its choice (materials, ring, light) still before the first picture
+		if use._options.has("st_cells"):
+			use._choice.st_cells = use._options.st_cells.find("black")
 	set_dusk(dusk)
 
 
@@ -309,6 +312,12 @@ func _shines(l: Dictionary) -> int:
 	return 0 if ["light_hall_pendant", "light_front_spot", "light_sky", "light_wash"].any(func(k: String) -> bool: return n.begins_with(k)) else -1
 
 
+var highlights := 2                ## the lamps' shine on floors: 2 all, 1 without the small spots along the cells' front, 0 none
+func set_highlights(v: int) -> void:
+	highlights = v
+	_lamp_lists()
+
+
 func _lamp_lists() -> void:
 	var at := PackedVector4Array()
 	var along := PackedVector4Array()
@@ -317,7 +326,7 @@ func _lamp_lists() -> void:
 	var count := Vector4i.ZERO
 	for list in 4:
 		for l: Dictionary in _lamps:
-			if _shines(l) != list:
+			if _shines(l) != list or highlights == 0 or (highlights == 1 and l.name.begins_with("light_front_spot")):
 				continue
 			var x := plan(l.x[0], l.x[1], l.x[2])
 			var z := plan(l.n[0], l.n[1], l.n[2])
