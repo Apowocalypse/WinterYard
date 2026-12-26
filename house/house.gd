@@ -59,6 +59,7 @@ func _ready() -> void:
 	_probes()
 	_lamps_outside()
 	_rack_shine()
+	_roof()
 	for l: Node in get_tree().root.find_children("*", "Light3D", true, false):
 		_keep_out(l)
 	get_tree().node_added.connect(_keep_out)
@@ -110,7 +111,9 @@ func _dress(mi: MeshInstance3D) -> void:
 			mi.set_surface_override_material(i, _pane(n, title))
 			if title.begins_with("sh_ext") or title.begins_with("sh_door"):
 				mi.layers = PANES
-		elif n == "sh_frost" or n == "f2_smoke":
+		elif n == "sh_frost":
+			_frost(mi)
+		elif n == "f2_smoke":
 			continue
 		elif n != "lib_mirror":
 			var finish := ""
@@ -124,6 +127,26 @@ func _dress(mi: MeshInstance3D) -> void:
 				elif n == "f2_pal_metal" and title.contains("inside_high_cupboard"):
 					finish = "wire"
 			mi.set_surface_override_material(i, _matt(m, page, finish))
+
+
+## The frost's two pictures lie one above the other in one texture, dense at the foot and clear at the top: at the very edge, and further off already
+## before it, the dense foot of the other one shines through as a white line. So each pane ends a little below, where its picture is still clear.
+func _frost(mi: MeshInstance3D) -> void:
+	const CUT := 0.06
+	var a := mi.mesh.surface_get_arrays(0)
+	var at: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var uv: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]
+	var foot := mi.mesh.get_aabb().position.y
+	for i in at.size():
+		if at[i].y > foot + 0.1:
+			at[i].y = lerpf(at[i].y, foot, CUT)
+			uv[i].y += 0.5 * CUT
+	a[Mesh.ARRAY_VERTEX] = at
+	a[Mesh.ARRAY_TEX_UV] = uv
+	var cut := ArrayMesh.new()
+	cut.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	cut.surface_set_material(0, mi.mesh.surface_get_material(0))
+	mi.mesh = cut
 
 
 ## The files bring the same library textures (floor_01_lib_...) and the same suits (suits_f1_...): the first one serves all.
@@ -150,7 +173,7 @@ func _matt(m: BaseMaterial3D, page: String, finish: String) -> ShaderMaterial:
 	m.normal_texture = _once(m.normal_texture)
 	var s := ShaderMaterial.new()
 	s.resource_name = m.resource_name
-	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, m.resource_name in ["su_visor", "f2_visor"], page.begins_with("o"), page.begins_with("in"), m.albedo_texture != null and m.albedo_texture.get_format() == Image.FORMAT_L8, finish)
+	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, m.resource_name in ["su_visor", "f2_visor", "f2_table_glass"], page.begins_with("o"), page.begins_with("in"), m.albedo_texture != null and m.albedo_texture.get_format() == Image.FORMAT_L8, finish)
 	var p := {"albedo": m.albedo_color, "albedo_tex": m.albedo_texture, "roughness": m.roughness, "metallic": m.metallic, "specular": m.metallic_specular,
 			"orm_tex": m.roughness_texture, "uv_scale": m.uv1_scale, "uv_offset": m.uv1_offset}
 	if m.normal_enabled:
@@ -546,6 +569,42 @@ func _panel_open(at: Vector3) -> bool:
 @onready var _panel: Node3D = find_child("sh_slide_hidden_panel", true, false)
 
 
+# ---------------------------------------------------------------- the roof
+
+const VENTS := [Vector2(7.9, 15.9), Vector2(10.9, 3.9), Vector2(14.9, 2.6), Vector2(16.3, 14.9)]
+const FOOT := 0.03                 # so deep one sinks into the snow
+
+## Up there one walks on the snow as it lies. The way down is the outer hatch; the way up hangs on f3_stair_2_hatch_01 itself (floor_03/work/hatch.py).
+func _roof() -> void:
+	var snow := $shell.find_child("sh_snow_roof", true, false) as MeshInstance3D
+	var ground := CollisionShape3D.new()
+	ground.shape = snow.mesh.create_trimesh_shape()
+	_solid("roof_snow", [ground], to_local(snow.global_position) - Vector3(0, FOOT, 0))
+	_solid("roof_vents", VENTS.map(func(v: Vector2) -> CollisionShape3D: return _box(plan(v.x - 0.1, v.y - 0.1, 10.4), plan(v.x + 0.1, v.y + 0.1, 11.2))))
+	# the lid with its snow, and the three sides of the railing: one looks at the lid through it
+	_solid("roof_hatch", [_box(plan(13.91, 13.06, 10.4), plan(14.99, 14.14, 10.86)), _box(plan(13.69, 12.99, 10.4), plan(13.75, 14.35, 11.53)),
+			_box(plan(15.15, 12.99, 10.4), plan(15.21, 14.35, 11.53)), _box(plan(13.69, 14.29, 10.4), plan(15.21, 14.35, 11.53))]).set_meta("extras",
+			{"go_to": [14.45, 13.6, 6.93, 14.45, 17.2, 8.2], "use_hint": "down through the hatch"})
+
+
+func _box(a: Vector3, b: Vector3) -> CollisionShape3D:
+	var c := CollisionShape3D.new()
+	c.shape = BoxShape3D.new()
+	c.shape.size = (b - a).abs()
+	c.position = (a + b) / 2.0
+	return c
+
+
+func _solid(title: String, shapes: Array, at := Vector3.ZERO) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = title
+	body.position = at
+	for c: CollisionShape3D in shapes:
+		body.add_child(c)
+	add_child(body)
+	return body
+
+
 # ---------------------------------------------------------------- lamps out of doors
 
 func _lamps_outside() -> void:
@@ -640,11 +699,14 @@ func set_auburn(on: bool) -> void:
 	auburn = on
 	if data.is_empty() or not _pages.has("yr_0"):
 		return
-	var file := _dir.path_join("light/yr_0_mood.res")
-	var map: Texture2D = load(file) if on and ResourceLoader.exists(file) else _pages["yr_0"].get("lm_lamp")
-	for key: String in _mats:
-		if key.contains("|yr_0|"):
-			(_mats[key] as ShaderMaterial).set_shader_parameter("lm_lamp", map)
+	for page: String in _pages:
+		if not page.begins_with("yr_"):
+			continue
+		var file := _dir.path_join("light/%s_mood.res" % page)
+		var map: Texture2D = load(file) if on and ResourceLoader.exists(file) else _pages[page].get("lm_lamp")
+		for key: String in _mats:
+			if key.contains("|%s|" % page):
+				(_mats[key] as ShaderMaterial).set_shader_parameter("lm_lamp", map)
 	for m in _mood:
 		m.set_shader_parameter("emission", (Color(0.60, 0.16, 0.04) if on else Color(0.36, 0.09, 1.0)).linear_to_srgb())
 	_refresh_probes()

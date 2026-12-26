@@ -4,12 +4,14 @@ extends CanvasLayer
 ## Finds by glTF extras (metadata "extras"), all in Blender's axes:
 ## - doors: open_deg (degrees about Z, or about the thing's own x or y with open_axis), open_vec or open_path (metres from closed, one or more places),
 ##   open_scale (a curtain, squeezed towards its origin; stops nobody until it is shut). Leaves with the same `door` and the same parent move together.
-##   use_name = the word in the hint. An open door is also used by looking at its opening: a sliding door may be gone in its wall.
+##   use_name = the word in the hint; open_time = seconds, if not TIME; use_flying = 1: also in free flight. An open door is also used by looking at its opening: a sliding door may be gone in its wall.
 ## - toggles: the control has cycle = "rings,frames,empty" and cycle_id; things with cycle_show = "id:rings" are there only while that is chosen.
 ##   A control can also change materials: cycle_materials = "white>black,roll>roll_black" (one name per choice, all but the first are on the control itself),
 ##   on the meshes named in cycle_objects = "a,b,c", or on all that use them. Every change is told by the signal `chosen`.
+## - ways: go_to = [x, y, z, and the point to look at x, y, z] puts the player there at once, in the axes of the thing's parent; use_hint = the words after "E".
+##   With go_jump = 1 only for somebody in mid-air.
 ## - displays (group "cell_displays", stable/display/): what they answer to a line of sight goes before everything behind them.
-## Player: CharacterBody3D in group "player". Off while its _physics_process is off (flying).
+## Player: CharacterBody3D in group "player". While its _physics_process is off (flying) only things with use_flying can be used.
 
 signal chosen(id: String, what: String)   # a toggle was used
 
@@ -30,6 +32,7 @@ var target: Node3D                 # the usable thing looked at, or null
 var _moving: Array[Node3D] = []
 var _hint := Label.new()
 var _open: Array[Node3D] = []      # doors that are not quite shut
+var _stay: Variant                 # where a flying player stays while E is still down: there E also means up
 var _choice := {}                  # cycle_id -> number of the choice
 var _options := {}                 # cycle_id -> the choices
 
@@ -37,6 +40,7 @@ var _options := {}                 # cycle_id -> the choices
 func _ready() -> void:
 	layer = 90
 	process_mode = Node.PROCESS_MODE_ALWAYS     # so that the hint also goes away on pause
+	process_physics_priority = 10               # after the menu has moved a flying player
 	_hint.visible = false
 	_hint.add_theme_font_size_override("font_size", 22)
 	_hint.add_theme_constant_override("outline_size", 6)
@@ -53,6 +57,10 @@ func _physics_process(delta: float) -> void:
 		_hint.visible = false
 		return
 	_move_doors(delta)
+	if _stay != null and _flying() and _player() and Input.is_physical_key_pressed(KEY_E):
+		_player().global_position = _stay
+	else:
+		_stay = null
 	target = _look()
 	_hint.visible = target != null
 	if target:
@@ -68,7 +76,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo or k.physical_keycode != KEY_E or get_tree().paused:
 		return
-	if is_instance_valid(target) and _flying() == false:
+	if is_instance_valid(target):
+		if _flying():
+			_stay = _player().global_position
 		use(target)
 		get_viewport().set_input_as_handled()
 
@@ -80,6 +90,11 @@ func use(thing: Node3D) -> void:
 	var name_ := String(thing.name)
 	if _extras(thing).has("cycle"):
 		_next_choice(String(_extras(thing).cycle_id))
+	elif _extras(thing).has("go_to"):
+		var v: Array = _extras(thing).go_to
+		var from := thing.get_parent() as Node3D
+		var way := [from.to_global(Vector3(v[0], v[2], -v[1])), from.to_global(Vector3(v[3], v[5], -v[4]))]
+		_player().callv("put" if _player().has_method("put") else "place", way)
 	elif _is_door(thing):
 		var open: bool = not thing.get_meta("use_open", false)
 		for leaf in _leaves(thing):
@@ -99,6 +114,8 @@ func _text(thing: Node3D) -> String:
 	var e := _extras(thing)
 	if e.has("cycle"):
 		return "%s: %s" % [e.get("use_name", "change"), _options[String(e.cycle_id)][_choice[String(e.cycle_id)]]]
+	if e.has("go_to"):
+		return e.use_hint
 	if _is_door(thing):
 		return "%s %s" % ["close" if thing.get_meta("use_open", false) else "open", DOORS[name_][0] if DOORS.has(name_) else e.get("use_name", "door")]
 	var ring := _ring(thing, CALLS[name_])
@@ -205,7 +222,7 @@ func _flying() -> bool:
 
 func _look() -> Node3D:
 	var camera := get_viewport().get_camera_3d()
-	if camera == null or _flying() or not _player().is_ancestor_of(camera):
+	if camera == null or _player() == null or not _player().is_ancestor_of(camera):
 		return null
 	var from := camera.global_position
 	var query := PhysicsRayQueryParameters3D.create(from, from - camera.global_basis.z * REACH)
@@ -214,7 +231,7 @@ func _look() -> Node3D:
 	var thing: Node3D
 	var node: Node = hit.get("collider")
 	while node and thing == null:
-		if _is_door(node) or _extras(node).has("cycle") or (CALLS.has(String(node.name)) and _ring(node, CALLS[String(node.name)])):
+		if _is_door(node) or _extras(node).has("cycle") or (_extras(node).has("go_to") and not (_extras(node).get("go_jump", 0) and _player().is_on_floor())) or (CALLS.has(String(node.name)) and _ring(node, CALLS[String(node.name)])):
 			thing = node as Node3D
 		node = node.get_parent()
 	var near := from.distance_to(hit.position) if hit else REACH
@@ -229,8 +246,8 @@ func _look() -> Node3D:
 	for hud in get_tree().get_nodes_in_group("cell_displays"):
 		var display_hit: Node3D = hud.hit(from, from - camera.global_basis.z * near)
 		if display_hit:
-			return display_hit
-	return thing
+			return null if _flying() else display_hit
+	return null if thing and _flying() and not _extras(thing).get("use_flying", 0) else thing
 
 
 ## Does it leave its doorway for good when it opens? It slides, gathers, or runs round a far axis like the doors of a round cabin.
@@ -257,7 +274,7 @@ func _move_doors(delta: float) -> void:
 			_moving.remove_at(i)
 	var next := {}                       # leaf -> how far open after this step
 	for door in _moving:
-		next[door] = move_toward(float(door.get_meta("use_at")), 1.0 if door.get_meta("use_open") else 0.0, delta / TIME)
+		next[door] = move_toward(float(door.get_meta("use_at")), 1.0 if door.get_meta("use_open") else 0.0, delta / float(_extras(door).get("open_time", TIME)))
 	var blocked := {}                    # first leaf of a door -> is the player in its way?
 	for door: Node3D in next:
 		# wait until the way is free, all leaves together
@@ -292,7 +309,7 @@ func place(door: Node3D, at: float) -> void:
 ## Would the door, moved to `pose`, come closer into the player than it is now?
 func _in_the_way(door: Node3D, pose: Transform3D) -> bool:
 	var player := _player()
-	if player == null or not door.is_inside_tree():
+	if player == null or _flying() or not door.is_inside_tree():
 		return false
 	var parent := door.get_parent() as Node3D
 	var then := _gap(door, (parent.global_transform if parent else Transform3D()) * pose, player)

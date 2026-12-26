@@ -29,7 +29,8 @@ uniform float rest = 0.0;               // with the lamps out: what the eye stil
 uniform vec3 day = vec3(1.0);           // colour and strength of the sky outside
 uniform bool seams = false;             // the cladding: its standing seams need a dark foot (positions as in shell/work/build_shell.py)
 uniform float bright = 1.0;             // of everything indoors
-instance uniform float ajar = 0.0;       // a door and its frame: how far it stands open. The light was baked with the doors shut, the rebates are black in it
+instance uniform float ajar = 0.0;       // a door and its frame: how far it stands open. The light was baked with the doors shut, the rebates are black in it. Drawers, glass doors and the bin have a second set of light instead
+//OPEN_MAPS
 uniform bool within = false;            // the camera is in the building: no haze between it and the far wall
 uniform vec3 haze = vec3(0.0);          // the fog of the world, as stable.gd finds it: colour, density, where it begins and ends, curve
 uniform float haze_density = 0.0;
@@ -157,6 +158,7 @@ void fragment() {
 	vec3 left = dot(a, vec3(0.3, 0.59, 0.11)) * vec3(0.55, 0.75, 1.0) * rest * (1.0 - outside);
 	a = (a * lamp + left) * clamp(1.0 + dot((textureLod(lm_lamp_dir, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5);
 	vec3 b = textureLod(lm_day, at, 0.0).rgb * day * clamp(1.0 + dot((textureLod(lm_day_dir, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5);
+	//OPEN_LIGHT
 	a = max(a, vec3(0.55, 0.50, 0.44) * ajar * (lamp + rest) * (1.0 - outside) * (0.75 + 0.25 * (INV_VIEW_MATRIX * vec4(n0, 0.0)).y));
 	float k = mix(bright, 1.0, outside);
 	a *= k;

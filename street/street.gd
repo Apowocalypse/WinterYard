@@ -25,6 +25,8 @@ var _glows := {}                                     # material -> [strength at 
 var _lamps: Array[Array] = []                        # [light, strength at dusk, share by day]
 var _low: Array[Node3D] = []                         # hidden behind the shops for whoever stands in the yard
 var _city: MeshInstance3D
+var _city_mats: Array[BaseMaterial3D] = []           # fades by dots, never half transparent: its towers and roofs would show through each other
+var _city_seen := 1.0
 var _probe := ReflectionProbe.new()
 
 
@@ -47,6 +49,8 @@ func _ready() -> void:
 			_lamp(holder, l.name, _plan(l.at), _plan(l.aim), Color(c[0], c[1], c[2]), l.range, l.get("angle", 45.0) if l.type == "spot" else 0.0, l.strength, l.shadow, l.get("specular", 0.5), DAY_LAMPS.get(part, 0.0))
 			for x: float in FAR_LAMPS.get(l.name, []):
 				_lamp(holder, "%s_far_%d" % [l.name, x], Vector3(x, l.at[2], -l.at[1]), Vector3(x, l.aim[2], -l.aim[1]), Color(c[0], c[1], c[2]), l.range, l.get("angle", 45.0), l.strength, false, l.get("specular", 0.5), 0.0)
+	add_child(preload("speeder_box.gd").new(get_child(PARTS.find("vehicles") * 2)))
+	_roofs()
 	for s: Array in SHOP_LIGHTS + SIGN_LIGHTS:
 		var l := _lamp(_low[-1], "shop_light", _plan(s[0]), _plan(s[1]), SHOP_COLOUR, s[2], s[3], s[4], false, 0.2, 0.0)
 		l.light_cull_mask = HOUSE if s in SIGN_LIGHTS else l.light_cull_mask & ~HOUSE
@@ -66,6 +70,33 @@ func _ready() -> void:
 	set_dusk(dusk)
 
 
+## Whoever steps off the house's roof lands on the neighbours'. Their blocks end above the roofs that one sees: cut down to UNDER_ROOFS, and the roofs
+## themselves with their snow carry him.
+const UNDER_ROOFS := 3.35
+func _roofs() -> void:
+	var north := get_child(PARTS.find("north") * 2)          # each part is followed by its lamps
+	for c: CollisionShape3D in north.find_children("*", "CollisionShape3D", true, false):
+		var block := c.shape as ConcavePolygonShape3D
+		var faces := block.get_faces()
+		for i in faces.size():
+			faces[i].y = minf(faces[i].y, UNDER_ROOFS)
+		block.set_faces(faces)
+	var body := StaticBody3D.new()
+	body.name = "north_roofs"
+	add_child(body)
+	for mi: MeshInstance3D in north.find_children("*_roof_*", "MeshInstance3D", true, false) + north.find_children("*_snow_*", "MeshInstance3D", true, false):
+		var all := mi.mesh.get_faces()
+		var top := PackedVector3Array()
+		for i in range(0, all.size(), 3):
+			if minf(all[i].y, minf(all[i + 1].y, all[i + 2].y)) > UNDER_ROOFS - 0.05 - mi.position.y:
+				top.append_array(all.slice(i, i + 3))
+		var c := CollisionShape3D.new()
+		c.shape = ConcavePolygonShape3D.new()
+		c.shape.set_faces(top)
+		c.transform = mi.transform
+		body.add_child(c)
+
+
 func _plan(v: Variant) -> Vector3:
 	return Vector3(v[0], v[2], -v[1])
 
@@ -77,6 +108,13 @@ func _mesh(mi: MeshInstance3D, part: String) -> void:
 		mi.layers |= VEHICLES
 	if n == "st_south_city_far":
 		_city = mi
+		for i in mi.mesh.get_surface_count():
+			var m: BaseMaterial3D = mi.mesh.surface_get_material(i)
+			if not m.resource_name.begins_with("st_glow"):    # the snow also lies on nearer roofs
+				m = m.duplicate()
+				mi.set_surface_override_material(i, m)
+			m.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_OBJECT_DITHER
+			_city_mats.append(m)
 	if part == "north" and ["glass", "goods", "rooms", "downpipes"].any(func(t: String) -> bool: return t in n):
 		_low.append(mi)
 	if ["city", "beyond", "goods", "glass", "rooms"].any(func(t: String) -> bool: return t in n):
@@ -141,11 +179,14 @@ func _apply() -> void:
 
 
 func show_for(what: int, eye: Vector3) -> void:
-	# The distant skyline fades behind the trees. Preserve aerial and street views.
-	var fade := smoothstep(1.0, 38.0, -eye.z) * (1.0 - smoothstep(4.0, 15.0, eye.y))
-	if not is_equal_approx(_city.transparency, fade) or _city.visible != (fade < 1.0):
-		_city.transparency = fade
-		_city.visible = fade < 1.0
+	# The distant skyline fades behind the trees for whoever walks into the yard. From street, house and roofs, and in flight above them, all of it is there.
+	_city_seen = maxf(1.0 - smoothstep(20.0, 38.0, -eye.z), smoothstep(4.0, 10.0, eye.y))
+	_city.visible = _city_seen > 0.0
+	var far := eye.distance_to(_city.global_position)       # Godot fades by this distance; the ends are laid so that it gives _city_seen
+	var share := 0.5 - sin(asin(1.0 - 2.0 * _city_seen) / 3.0)     # smoothstep backwards
+	for m in _city_mats:
+		m.distance_fade_min_distance = far - 1000.0 * share if _city_seen < 1.0 else -2000.0
+		m.distance_fade_max_distance = far + 1000.0 * (1.0 - share) if _city_seen < 1.0 else -1000.0
 	if what == shown:
 		return
 	shown = what

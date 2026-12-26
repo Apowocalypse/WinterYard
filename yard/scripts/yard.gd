@@ -52,6 +52,7 @@ func _ready() -> void:
 	_dir = (get_script() as Script).resource_path.get_base_dir().get_base_dir()
 	_places = _json("terrain/places.json")
 	_ground()
+	add_child((load(_dir.path_join("parts/snow/snow_play.gd")) as GDScript).new())      # snowman and snow forts beside the Silver path
 	_plant()
 	_props()
 	_lamp_posts()

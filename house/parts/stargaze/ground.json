@@ -1,0 +1,17 @@
+{
+ "about": "cells of sh_snow_roof that rf_snow_patch replaces; plan metres x0, y0, x1, y1",
+ "cut": [
+  [
+   8.0533,
+   13.0384,
+   13.6079,
+   18.9706
+  ],
+  [
+   11.7077,
+   12.0256,
+   14.0465,
+   13.0384
+  ]
+ ]
+}

@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="parts/suits_f1.glb" id="6"]
 [ext_resource type="PackedScene" path="parts/suits_f2.glb" id="7"]
 [ext_resource type="PackedScene" path="parts/floor_02_fronts.glb" id="8"]
+[ext_resource type="PackedScene" path="parts/floor_02_workshop.glb" id="9"]
+[ext_resource type="PackedScene" path="parts/stargaze/stargaze.tscn" id="99"]
 
 [node name="house" type="Node3D"]
 script = ExtResource("1")
@@ -20,8 +22,12 @@ script = ExtResource("1")
 
 [node name="fronts" parent="floor_02" instance=ExtResource("8")]
 
+[node name="workshop" parent="floor_02" instance=ExtResource("9")]
+
 [node name="floor_03" parent="." instance=ExtResource("5")]
 
 [node name="suits" parent="floor_01" instance=ExtResource("6")]
 
 [node name="suits" parent="floor_02" instance=ExtResource("7")]
+
+[node name="stargaze" parent="." instance=ExtResource("99")]

@@ -2,7 +2,8 @@
 // the ground, how far along (s) and across (d) the nearest foot path, cart road and track it lies.
 // ground.gdshader: the terrain. ground_part.gdshader (PART): the snow a part brings along, which keeps its own
 // texture only where there is something to see: dirt, sand, prints. ground_spring.gdshader (PART, SPRING): the same at
-// the hot spring, whose texture says where its gravel lies.
+// the hot spring, whose texture says where its gravel lies. ground_play.gdshader (PLAY): the terrain round the snowman and the
+// snow forts, with one more layer of prints over everything.
 
 uniform sampler2D path_a : filter_linear, repeat_disable;   // s, d of foot paths; s, d of cart roads
 uniform sampler2D path_b : filter_linear, repeat_disable;   // s, d of the track; its direction
@@ -28,6 +29,12 @@ uniform float print_depth = 1.25;
 uniform vec4 start_line = vec4(97.0, 143.0, 0.067, -0.998); // plan position and direction of the track there
 uniform vec4 earth = vec4(-19.5, 131.35, 7.0, 1.0);         // the gazebo's bare earth runs out into the path here
 
+#ifdef PLAY
+uniform sampler2D play_a : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D play_b : filter_linear_mipmap_anisotropic, repeat_enable;     // its roughness channel says how much of the layer shows
+uniform vec4 play_at;                                       // plan position of its middle, direction of its x
+uniform float play_size;
+#endif
 #ifdef PART
 uniform sampler2D own_col : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D own_nrm : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -180,6 +187,19 @@ void fragment() {
 			g.rough = mix(g.rough, 0.85, k);
 		}
 	}
+#ifdef PLAY
+	vec2 pd = p - play_at.xy;
+	float ps = dot(pd, play_at.zw), pt = dot(pd, vec2(-play_at.w, play_at.z));
+	if (max(abs(ps), abs(pt)) < play_size * 0.495) {
+		Layer l = pick(play_a, play_b, ps + play_size * 0.5, pt, play_size, play_size, play_at.zw, dx, dy, eye, near);
+		float k = l.rough;
+		l.rough = 0.6;
+		l.slope += g.slope * 0.5;                            // the soft lumps of the snow go on under the prints
+		g = blend(g, l, k);
+	}
+	g.ao *= COLOR.r;
+	g.col *= mix(vec3(0.62, 0.66, 0.76), vec3(1.0), COLOR.r);
+#endif
 	// under dense crowns less snow and light arrive, and needles and twigs litter it
 	float litter = smoothstep(0.60, 0.74, n3.g * 0.75 + n2.r * 0.4 + m.a * 0.10 - 0.06) * smoothstep(0.25, 0.6, m.a) * smoothstep(60.0, 20.0, dist);
 	g.col = mix(g.col, vec3(0.10, 0.085, 0.06), litter * 0.45);

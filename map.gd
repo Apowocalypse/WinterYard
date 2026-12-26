@@ -3,9 +3,9 @@ extends Node3D
 ## 1-8 places in the yard (7 the stable, again: its next place), 9 the street before the shop (again: across the street, bus stop, rooms of the house), N day or dusk, L all lights, K snowfall, F fog,
 ## E uses what you look at, F1 menu, F2 fly, F12 picture (with Shift: and a note), F11 full screen.
 
-## the place: stand here (plan x, y), look at (x, y, height)
+## the place: stand here (plan x, y), look at (x, y, height). The game begins before the shop: HOUSE_SPOTS["street door"]
 const PLACES := {
-	"start": [Vector2(12.4, 21.4), Vector3(9.0, 48.0, 1.5)],
+	"yard door": [Vector2(12.4, 21.4), Vector3(9.0, 48.0, 1.5)],
 	"pen": [Vector2(1.6, 45.2), Vector3(0.6, 57.0, 1.3)],
 	"crossroads": [Vector2(12.6, 133.0), Vector3(11.0, 146.0, 1.6)],
 	"court": [Vector2(-54.0, 166.0), Vector3(-90.0, 154.0, -1.0)],
@@ -79,7 +79,7 @@ func _ready() -> void:
 	_take_over(stable.parts, [Callable(), _stable_seen, _stable_seen, _stable_seen])
 	process_priority = 10                                    # after the buildings
 	set_dusk(false)
-	go("start")
+	go_in(HOUSE_SPOTS["street door"], house)
 
 
 ## no flakes in the stable's roof, under the canopy and in the street's houses (the yard knows only the plan's boxes)
@@ -203,6 +203,7 @@ func _draw_a_mirror() -> void:
 
 
 func _process(_delta: float) -> void:
+	Engine.max_fps = DebugMenu.TOP if DebugMenu.limit.button_pressed and house.warm <= 0 and stable.warm <= 0 else 0     # new light takes a number of frames: as fast as they come
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return
@@ -215,8 +216,8 @@ func _process(_delta: float) -> void:
 		if a[1].visible != on:
 			a[1].visible = on
 	street.show_for(_street_seen(eye), eye)
-	# nobody sees the yard's things from the street, from the ground floor and from the shut stable
-	var blind: bool = (eye.z > -20.0 and eye.y < 3.4 and not _open(_yard_door) and not _pane_near(eye)) or (_in_stable(eye) and not _stable_doors.any(_open))
+	# nobody sees the yard's things from the street, from the ground floor and from the shut stable; at the start all is drawn once, or the yard door opens with a jerk
+	var blind: bool = house.warm <= 0 and ((eye.z > -20.0 and eye.y < 3.4 and not _open(_yard_door) and not _pane_near(eye)) or (_in_stable(eye) and not _stable_doors.any(_open)))
 	for part in ["pen", "court", "gazebo", "spring"]:
 		var n := yard.get_node(part) as Node3D
 		if n.visible == blind:

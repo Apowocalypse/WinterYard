@@ -77,7 +77,7 @@ func _ready() -> void:
 	set_dusk(dusk)
 
 
-## The doors with what their light falls on when they open.
+## The doors with what their light falls on when they open. Drawers, glass doors and the bin (pages o*) carry a second set of light, baked standing open.
 var _ajar := {}                    # leaf -> [how far open it was, its meshes and those of its frame]
 func _find_doors() -> void:
 	for leaf: MeshInstance3D in $shell.find_children("sh_door_*", "MeshInstance3D", true, false) + $shell.find_children("sh_slide_main_*", "MeshInstance3D", true, false):
@@ -86,6 +86,14 @@ func _find_doors() -> void:
 		if not leaf.name.begins_with("sh_slide"):
 			on += $shell.find_children(frame, "MeshInstance3D", true, false)
 		_ajar[leaf] = [0.0, on]
+	for part in parts:
+		for mi: MeshInstance3D in part.find_children("*", "MeshInstance3D", true, false):
+			if _opens(_page_of.get(String(mi.name), "")):
+				_ajar[mi] = [0.0, [mi]]
+
+
+func _opens(page: String) -> bool:
+	return page.begins_with("o")
 
 
 ## a light of the yard does not shine into the rooms
@@ -107,6 +115,10 @@ func _page(page: String) -> Dictionary:
 			var file := _dir.path_join("light/%s_%s.res" % [page, k])
 			if ResourceLoader.exists(file):
 				p["lm_" + k] = load(file)
+			if _opens(page):
+				file = _dir.path_join("light/w%s_%s.res" % [page.substr(1), k])
+				if ResourceLoader.exists(file):
+					p["lm_%s_open" % k] = load(file)
 		_pages[page] = p
 	return _pages[page]
 
@@ -156,13 +168,15 @@ func _matt(m: BaseMaterial3D, page: String, status: bool) -> ShaderMaterial:
 	m.normal_texture = _once(m.normal_texture)
 	var s := ShaderMaterial.new()
 	s.resource_name = m.resource_name
-	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled)
+	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, _opens(page))
 	var p := {"albedo": m.albedo_color, "albedo_tex": m.albedo_texture, "roughness": m.roughness, "metallic": m.metallic, "specular": m.metallic_specular,
 			"orm_tex": m.roughness_texture, "uv_scale": m.uv1_scale, "uv_offset": m.uv1_offset}
 	if m.normal_enabled:
 		p.merge({"normal_tex": m.normal_texture, "normal_scale": m.normal_scale})
 		if m.resource_name == "lib_panel_black":      # its relief is finer than the steps of the 8 bit picture: at full strength the steps show as blocks
 			p["normal_scale"] *= 0.3
+		if m.resource_name == "lib_steel_satin":      # the same on smooth steel: the lamp's shine broke into blocks in the vet room's basin
+			p["normal_scale"] = 0.0
 		if GLAZE.has(m.resource_name):
 			p["normal_tex"] = load(_dir.path_join("light/fine_%s.res" % m.resource_name))
 			p["glaze"] = GLAZE[m.resource_name]
@@ -183,9 +197,19 @@ func _matt(m: BaseMaterial3D, page: String, status: bool) -> ShaderMaterial:
 	return s
 
 
+## what opens has two sets of light, shut and open, on the same places of the map
+const OPEN_MAPS := """uniform sampler2D lm_lamp_open : filter_linear, repeat_disable, hint_default_black;
+uniform sampler2D lm_day_open : filter_linear, repeat_disable, hint_default_black;
+uniform sampler2D lm_lamp_dir_open : filter_linear, repeat_disable, hint_default_black;
+uniform sampler2D lm_day_dir_open : filter_linear, repeat_disable, hint_default_black;"""
+const OPEN_LIGHT := """vec3 lamp_open = textureLod(lm_lamp_open, at, 0.0).rgb;
+	vec3 left_open = dot(lamp_open, vec3(0.3, 0.59, 0.11)) * vec3(0.55, 0.75, 1.0) * rest;
+	a = mix(a, (lamp_open * lamp + left_open) * clamp(1.0 + dot((textureLod(lm_lamp_dir_open, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5), ajar);
+	b = mix(b, textureLod(lm_day_open, at, 0.0).rgb * day * clamp(1.0 + dot((textureLod(lm_day_dir_open, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5), ajar);
+	left = mix(left, left_open, ajar);"""
 var _shaders := {}
-func _shader(two_sided: bool, cut_out: bool, coat: bool) -> Shader:
-	var key := [two_sided, cut_out, coat]
+func _shader(two_sided: bool, cut_out: bool, coat: bool, opens: bool) -> Shader:
+	var key := [two_sided, cut_out, coat, opens]
 	if not _shaders.has(key):
 		var sh := Shader.new()
 		var code: String = (load(_dir.path_join("shaders/stable.gdshader")) as Shader).code
@@ -193,6 +217,9 @@ func _shader(two_sided: bool, cut_out: bool, coat: bool) -> Shader:
 			code = code.replace("/*MODE*/", ", cull_disabled")
 		if cut_out:
 			code = code.replace("//SCISSOR", "ALPHA = col.a;\n\tALPHA_SCISSOR_THRESHOLD = 0.5;")
+		if opens:                           # instead of the flat light that doors and frames get
+			code = code.replace("//OPEN_MAPS", OPEN_MAPS).replace("//OPEN_LIGHT", OPEN_LIGHT)
+			code = code.replace("vec3(0.55, 0.50, 0.44) * ajar", "vec3(0.0)")
 		if coat:
 			code = code.replace("//CLEARCOAT", "CLEARCOAT = clearcoat;\n\tCLEARCOAT_ROUGHNESS = clearcoat_roughness;")
 		sh.code = code
@@ -394,7 +421,7 @@ func _process(_delta: float) -> void:
 		if at != _ajar[leaf][0]:
 			_ajar[leaf][0] = at
 			for mi: MeshInstance3D in _ajar[leaf][1]:
-				mi.set_instance_shader_parameter("ajar", minf(1.0, at * 4.0))
+				mi.set_instance_shader_parameter("ajar", smoothstep(0.0, 1.0, at) if _opens(_page_of.get(String(mi.name), "")) else minf(1.0, at * 4.0))
 	_door_light.light_energy = _door_glow * float(_main_door.get_meta("use_at", 0.0))
 	_door_light.visible = _door_light.light_energy > 0.0
 	if warm > 0:
