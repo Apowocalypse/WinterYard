@@ -229,6 +229,7 @@ func _process(_delta: float) -> void:
 		var n := yard.get_node(part) as Node3D
 		if n.visible == blind:
 			n.visible = not blind
+	house.get_node("back").visible = not blind             # bench, ivy and trellis at the yard door
 	if not blind and eye.distance_to(_water_eye) > 0.3:
 		_water_eye = eye
 		var seen := _water_seen(eye)

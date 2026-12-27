@@ -6,12 +6,13 @@ extends Node3D
 ## Where the dolls are hidden, one entry each; a doll without one stays a silhouette at the fire. places.py works the places out.
 ## in: node of the map it belongs to: it is hidden and shown with it;  at: place in that building's own plan (x east, y north, z up);  looks: degrees, 0 east, 90 north;  lean: degrees tipped back, as a whole: the doll has one shape everywhere
 ## floor: height of what she rests on, if not her own;  room: light from above and from below, of the lamps, then of the day; left out: it stands under the sky, in the real light
-## solid: the player can't walk into her while she sits there;  behind: the door that has to stand open;  reach: how far the simple collision of its seat (or the open doorway) lies before it, metres
+## behind: the door that has to stand open;  reach: how far the simple collision of its seat (or the open doorway) lies before it, metres
 const PLACES := {
-	"violet": {"in": "house", "at": Vector3(9.915, 16.609, 10.756), "looks": 90.0, "lean": 39.0, "reach": 0.5},      # her folding chair in the stargazing spot
-	"blue": {"in": "yard", "at": Vector3(-47.010, 84.717, 0.303), "looks": 196.0, "lean": 12.0, "reach": 0.45, "solid": true},      # against the snowman's back; places.py -- blue
-	"red": {"in": "house/floor_02", "at": Vector3(0.469, 11.385, 5.793), "looks": 0.0, "behind": "f2_cyn_living_cupboard_door_02", "reach": 0.4,      # top shelf over Cyn's sink
-		"room": [[Vector3(0.36, 0.31, 0.25), Vector3(0.22, 0.19, 0.15)], [Vector3(0.10, 0.10, 0.105), Vector3(0.07, 0.07, 0.07)]]},
+	"violet": {"in": "house/floor_03", "at": Vector3(22.685, 19.234, 7.054), "looks": 247.0, "lean": 10.25, "behind": "f3_training_suiting_machine_door_01", "reach": 0.6,      # on the floor of the round machine on the training floor
+		"room": [[Vector3(0.42, 0.42, 0.43), Vector3(0.24, 0.24, 0.25)], [Vector3(0.22, 0.225, 0.24), Vector3(0.12, 0.12, 0.13)]]},
+	"blue": {"in": "house/floor_02", "at": Vector3(15.759, 15.744, 4.208), "looks": 80.0, "behind": "f2_your_room_closet_door_03", "reach": 0.5,      # in Violet's closet, between the bag and the bottle
+		"room": [[Vector3(0.36, 0.33, 0.42), Vector3(0.17, 0.16, 0.20)], [Vector3(0.11, 0.105, 0.125), Vector3(0.06, 0.06, 0.07)]]},
+	"red": {"in": "yard/spring", "at": Vector3(0.378, 4.736, -0.092), "looks": 250.0, "lean": 6.0, "reach": 0.35},      # in the hot spring, on a stone, half under water
 	"yellow": {"in": "house/floor_01", "at": Vector3(10.934, 6.501, 1.091), "looks": 262.0, "lean": -86.0, "floor": 1.025, "reach": 0.15,           # asleep on the sales counter, beside the till: on the tips of her feet and of her hood
 		"room": [[Vector3(0.62, 0.55, 0.46), Vector3(0.24, 0.21, 0.18)], [Vector3(0.22, 0.23, 0.25), Vector3(0.10, 0.10, 0.11)]]},
 	"onyx": {"in": "yard/gazebo", "at": Vector3(-7.277, -12.097, 0.171), "looks": 45.0, "lean": 6.0, "reach": 0.5},      # in a corner of the padded cage beside the gazebo, between two chains
@@ -137,15 +138,6 @@ func reset() -> void:
 			body.append(shadow)
 		for mi: MeshInstance3D in body:
 			mi.visibility_range_end = 30.0
-		if p.has("solid"):
-			var wall := StaticBody3D.new()
-			var shape := CollisionShape3D.new()
-			shape.shape = BoxShape3D.new()
-			shape.shape.size = Vector3(size.size.x + 0.05, 0.6, size.size.z + 0.10)      # higher than the player can step
-			shape.position = Vector3(size.get_center().x, 0.3, size.get_center().z)
-			wall.name = "solid"
-			wall.add_child(shape)
-			doll.add_child(wall)
 		room.add_child(doll)
 		hidden[who] = doll
 	for who: String in _seats:
@@ -192,8 +184,6 @@ func bring(who: String) -> void:
 	var doll := hidden.get(who) as Node3D
 	if doll:
 		_puff(doll.get_parent(), doll.transform * (doll.get_meta("middle") as Vector3), who)
-		if doll.has_node("solid"):
-			doll.get_node("solid").queue_free()
 		var away := doll.create_tween()
 		away.tween_property(doll, "scale", Vector3(1.12, 0.86, 1.12), 0.12).set_trans(Tween.TRANS_SINE)
 		away.tween_property(doll, "scale", Vector3(0.02, 0.02, 0.02), 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
