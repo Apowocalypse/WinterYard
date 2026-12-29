@@ -13,7 +13,7 @@ const SHOWPIECE := 1 << 16         # the carriage: it has a probe of its own tha
 ## dusk like the debug map's sky: how much of the baked daylight is left
 const DAY_AT_DUSK := Vector3(0.085, 0.125, 0.235)
 const BRIGHT := 1.25               ## the designers took their indoor pictures at +0.6; the game has one exposure for everything
-const BLACK_PAGES := ["ce_0", "fl_0"]        # light maps with a second version for the black cells
+const BLACK_PAGES := ["ce_0", "ce_1", "fl_0"]        # light maps with a second version for the black cells
 ## reflections: name -> [box x0, y0, z0, x1, y1, z1, where the picture is taken x, y, z]. Where boxes overlap the smaller one counts.
 const ROOMS := {
 	"hall": [0.3, 0.3, 0.0, 12.3, 31.7, 4.9, 6.1, 12.6, 1.6],
@@ -126,6 +126,12 @@ func _page(page: String) -> Dictionary:
 	return _pages[page]
 
 
+## small curved things whose light was worked out for each vertex (the same names in work/lm_export.py): no seams of the light map on them
+const SMOOTH := ["ca_cart_store_bridle_01", "ca_cart_store_whips_01", "ca_cart_store_collar_01", "ca_cart_store_driving_saddle_01", "ca_cart_store_harness_01", "ca_cart_store_reins_01", "ca_cart_store_sleigh_bells_01",
+	"tr_vet_room_milk_tray_", "tr_vet_room_milk_dryer_", "tr_vet_room_milk_pail_", "tr_vet_room_milk_vacuum_", "tr_vet_room_milk_rail_", "tr_vet_room_milk_unit_", "tr_vet_room_milk_hoses_", "tr_vet_room_milk_socket_",
+	"tr_march_mat_console_0", "tr_march_mat_timer_01", "tr_aisle_schedule_01", "tr_vet_room_monitor_01", "tr_vet_room_monitor_channel_01", "sh_cart_store_switch_cabinet"]
+const SEE_THROUGH := ["tr_hose_clear"]
+
 func _dress(mi: MeshInstance3D) -> void:
 	var title := String(mi.name)
 	if title.begins_with("ce_hud_"):               # the displays bring their own material
@@ -146,7 +152,7 @@ func _dress(mi: MeshInstance3D) -> void:
 			if title == "sh_ext_window_glass":
 				mi.layers = PANES
 		else:
-			mi.set_surface_override_material(i, _matt(m, page, "camera" in title or "colour_lit" in title))
+			mi.set_surface_override_material(i, _matt(m, page, "camera" in title or "colour_lit" in title, SMOOTH.any(title.begins_with)))
 
 
 ## The files bring the same library textures (lib_): the first one serves all.
@@ -161,8 +167,8 @@ func _once(t: Texture2D) -> Texture2D:
 
 
 ## status: a small light that shows something and stays on when the lamps go out
-func _matt(m: BaseMaterial3D, page: String, status: bool) -> ShaderMaterial:
-	var key := "%s|%s|%d%s" % [m.resource_name, page, m.get_instance_id(), "|status" if status else ""]
+func _matt(m: BaseMaterial3D, page: String, status: bool, soft: bool) -> ShaderMaterial:
+	var key := "%s|%s|%d%s" % [m.resource_name, page, m.get_instance_id(), "|status" if status else ""] + ("|soft" if soft else "")
 	if _mats.has(key):
 		return _mats[key]
 	m.albedo_texture = _once(m.albedo_texture)
@@ -171,7 +177,7 @@ func _matt(m: BaseMaterial3D, page: String, status: bool) -> ShaderMaterial:
 	m.normal_texture = _once(m.normal_texture)
 	var s := ShaderMaterial.new()
 	s.resource_name = m.resource_name
-	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, _opens(page))
+	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, _opens(page), soft, m.resource_name in SEE_THROUGH)
 	var p := {"albedo": m.albedo_color, "albedo_tex": m.albedo_texture, "roughness": m.roughness, "metallic": m.metallic, "specular": m.metallic_specular,
 			"orm_tex": m.roughness_texture, "uv_scale": m.uv1_scale, "uv_offset": m.uv1_offset}
 	if m.normal_enabled:
@@ -210,16 +216,27 @@ const OPEN_LIGHT := """vec3 lamp_open = textureLod(lm_lamp_open, at, 0.0).rgb;
 	a = mix(a, (lamp_open * lamp + left_open) * clamp(1.0 + dot((textureLod(lm_lamp_dir_open, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5), ajar);
 	b = mix(b, textureLod(lm_day_open, at, 0.0).rgb * day * clamp(1.0 + dot((textureLod(lm_day_dir_open, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5), ajar);
 	left = mix(left, left_open, ajar);"""
+const SOFT := """varying vec3 cloth_lamp;
+varying vec3 cloth_day;
+void vertex() {
+	cloth_lamp = textureLod(lm_lamp, UV2, 0.0).rgb;
+	cloth_day = textureLod(lm_day, UV2, 0.0).rgb;
+}"""
+const FABRIC := """left = dot(max(cloth_lamp, vec3(0.0)), vec3(0.3, 0.59, 0.11)) * vec3(0.55, 0.75, 1.0) * rest;
+	a = max(cloth_lamp, vec3(0.0)) * lamp + left;
+	b = max(cloth_day, vec3(0.0)) * day;"""
 var _shaders := {}
-func _shader(two_sided: bool, cut_out: bool, coat: bool, opens: bool) -> Shader:
-	var key := [two_sided, cut_out, coat, opens]
+func _shader(two_sided: bool, cut_out: bool, coat: bool, opens: bool, soft: bool, see_through: bool) -> Shader:
+	var key := [two_sided, cut_out, coat, opens, soft, see_through]
 	if not _shaders.has(key):
 		var sh := Shader.new()
 		var code: String = (load(_dir.path_join("shaders/stable.gdshader")) as Shader).code
 		if two_sided:
 			code = code.replace("/*MODE*/", ", cull_disabled")
 		if cut_out:
-			code = code.replace("//SCISSOR", "ALPHA = col.a;\n\tALPHA_SCISSOR_THRESHOLD = 0.5;")
+			code = code.replace("//SCISSOR", "ALPHA = col.a;" if see_through else "ALPHA = col.a;\n\tALPHA_SCISSOR_THRESHOLD = 0.5;")
+		if soft:
+			code = code.replace("//SOFT", SOFT).replace("//FABRIC", FABRIC)
 		if opens:                           # instead of the flat light that doors and frames get
 			code = code.replace("//OPEN_MAPS", OPEN_MAPS).replace("//OPEN_LIGHT", OPEN_LIGHT)
 			code = code.replace("vec3(0.55, 0.50, 0.44) * ajar", "vec3(0.0)")
@@ -307,6 +324,8 @@ func _shines(l: Dictionary) -> int:
 		return 0 if "cell_1_" in n else 4
 	if n.begins_with("light_hall_uplight"):
 		return 3
+	if n == "light_vet_room_milk_fridge_01":      # inside its cabinet, the shader would let it shine through
+		return -1
 	if n.begins_with("light_vet_room") or n == "light_sky_n_2":
 		return 1
 	return 0 if ["light_hall_pendant", "light_front_spot", "light_sky", "light_wash"].any(func(k: String) -> bool: return n.begins_with(k)) else -1

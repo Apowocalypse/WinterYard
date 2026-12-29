@@ -21,7 +21,7 @@ const EYE_BY_DAY := Vector2(1.0, 0.0)        # no more than there is: any gain m
 const EYE_AT_DUSK := Vector2(3.0, 0.0)
 ## pane of the outer wall -> light of the room behind it, seen from the street
 ## materials that shine because a lamp is on. f2_glow has lamps and screens on one picture: the shader tells them apart
-const LAMPS := ["lib_emit_warm", "lib_emit_cool", "f1_spot", "f1_baked", "f2_mood", "f2_glow", "f3_opal", "f3_emit_red", "f3_strip"]
+const LAMPS := ["lib_emit_warm", "lib_emit_cool", "f1_spot", "f1_baked", "f2_mood", "f2_glow", "f2_cy_shade", "f2_rt_glow", "f3_opal", "f3_emit_red", "f3_strip"]
 const ROOM_GLOW := {"f1_s": Vector3(0.30, 0.22, 0.15), "f1_n": Vector3(0.42, 0.37, 0.30), "f2_w": Vector3(0.34, 0.20, 0.10), "f2_s": Vector3(0.40, 0.33, 0.25), "door": Vector3(0.3, 0.24, 0.17)}
 
 @export var dusk := false: set = set_dusk
@@ -93,9 +93,17 @@ func _page(page: String) -> Dictionary:
 
 
 ## curved latex and lasts whose light was worked out for each vertex (SMOOTH in work/soft_light.py): no seams of the light map on them
-const SMOOTH := ["f3_training_pony_boots_", "f3_training_silver_boot_", "f3_training_silver_helmet_01", "f2_workshop_boot_stages_01", "f2_workshop_shoeing_jack_01", "f2_workshop_lasts_01"]
+const SMOOTH := ["f3_training_pony_boots_", "f3_training_silver_boot_", "f3_training_silver_helmet_01", "f2_workshop_boot_stages_01", "f2_workshop_shoeing_jack_01", "f2_workshop_lasts_01",
+	"f1_sales_floor_goods_scooter_", "f1_sales_floor_goods_liftbag_", "f1_sales_floor_goods_buoy_", "f1_sales_floor_goods_reel_", "f1_sales_floor_goods_spool_", "f1_sales_floor_goods_lamp_", "f1_sales_floor_goods_computer_", "f1_sales_floor_goods_knife_", "f1_sales_floor_goods_cutter_", "f1_sales_floor_goods_console_", "f1_sales_floor_goods_snaps_", "f1_sales_floor_goods_hooks_", "f1_sales_floor_goods_slate_", "f1_sales_floor_goods_carton_03", "f1_sales_floor_goods_card_15", "f1_sales_floor_goods_card_16", "f1_sales_floor_goods_card_17",
+	"f2_cyn_living_sideboard_set_01", "f2_cyn_living_mirror_set_01", "f2_cyn_living_books_set_01", "f2_cyn_living_curios_set_01", "f2_cyn_living_boots_set_01", "f2_cyn_living_coats_set_01", "f2_cyn_living_clock_set_01", "f2_cyn_bedroom_vanity_set_01", "f2_cyn_bedroom_nightstand_set_01", "f2_cyn_bedroom_dresser_set_01", "f2_cyn_bedroom_curtains_set_01", "f2_cyn_bedroom_ceiling_lamp_set_01", "f2_cyn_bedroom_plant_01", "f2_cyn_bedroom_vanity_stool_01",
+	"f1_sales_floor_goods_dg_", "f2_your_room_desk_set_01", "f2_your_room_shelf_set_01", "f2_your_room_fridge_set_01", "f2_your_room_alcove_set_01", "f2_cinni_living_coffee_set_01", "f2_cinni_living_media_set_01", "f2_cinni_living_console_set_01", "f2_cinni_living_shelving_set_01", "f2_cinni_living_lamp_set_01", "f2_cinni_living_wire_set_01", "f2_cinni_living_dining_set_01", "f2_cinni_living_counter_set_01", "f2_cyn_nook_table_set_01", "f2_cyn_nook_shelf_set_01", "f2_cyn_nook_pampas_set_01", "f2_cyn_nook_sill_set_01", "f2_cyn_nook_fairy_set_01",
+	"f2_your_room_chair_01", "f2_cinni_living_plant_01", "f2_cyn_nook_floor_lamp_01", "f2_cyn_nook_lantern_01", "f2_cyn_nook_lantern_small_01", "f2_cyn_nook_plant_01", "f2_cyn_nook_sheepskin_01",
+	"f3_training_console_silver_01", "f3_training_console_red_01", "f3_training_console_blue_01", "f3_training_console_yellow_01", "f3_training_console_violet_01", "f3_training_suiting_machine_panel_01", "f3_training_hoist_control_01", "f3_training_cage_control_01", "f3_training_tablet_01", "f3_training_desk_lamp_01", "f3_training_cup_01", "f3_training_ledger_01", "f3_training_desk_chair_01", "f3_training_trophy_01", "f3_training_books_01", "f3_training_bridle_stand_01",
+	"f1_sales_floor_fd_till_01", "f1_sales_floor_fd_card_reader_01", "f1_sales_floor_fd_lamp_01", "f1_sales_floor_fd_writing_set_01", "f1_sales_floor_fd_shine_01", "f1_sales_floor_fd_bell_01", "f1_sales_floor_fd_monitor_01", "f1_sales_floor_fd_keyboard_01", "f1_sales_floor_fd_order_sheet_01", "f1_sales_floor_fd_order_folder_01", "f1_sales_floor_fd_mug_01", "f1_sales_floor_fd_island_display_01", "f1_measuring_room_fd_trolley_set_01", "f1_sealed_booth_br_air_panel_01", "f1_sealed_booth_br_keypad_01", "f1_sealed_booth_br_soap_01", "f1_servers_br_cable_ladder_01", "f1_servers_br_desk_set_01", "f1_servers_br_screen_01", "f1_servers_br_screen_02", "f1_servers_br_stool_01", "f1_stockroom_br_label_printer_01", "f1_stockroom_br_open_carton_01", "f1_stockroom_br_order_screen_01", "f1_stockroom_br_paper_roll_01", "f1_stockroom_br_scale_01", "f1_suit_store_br_filling_hose_01", "f1_suit_store_br_guide_line_01", "f1_suit_store_br_hook_rail_01", "f1_suit_store_br_spare_hoses_01", "f1_suit_store_br_weight_belts_01", "f1_tank_fill_br_hp_line_01", "f1_back_foyer_door_panel_01", "f1_servers_door_panel_01", "f1_suit_store_door_panel_01", "f1_sales_floor_order_stool", "f1_measuring_room_trolley",
+	"f2_cinni_airlock_door_panel_01", "f2_cinni_airlock_door_panel_02", "f2_cinni_bath_shower_panel_01", "f2_cinni_living_kitchen_controls_01", "f2_cyn_bath_shower_panel_01", "f2_cyn_living_door_panel_01", "f2_cyn_living_kitchen_controls_01", "f2_hall_clean_changing_machine_panel_01", "f2_hall_clean_door_panel_01", "f2_med_airlock_air_jets_01", "f2_med_airlock_air_jets_02", "f2_med_airlock_door_panel_01", "f2_med_airlock_door_panel_02", "f2_med_airlock_panel_01", "f2_medical_autoclave_panel_01", "f2_medical_chair_control_01", "f2_medical_monitor_screen_01", "f2_stair_2_door_panel_01", "f2_workshop_door_panel_01", "f2_workshop_suiting_machine_panel_01", "f2_your_room_bed_panels_01", "f2_your_room_door_panel_01", "f2_workshop_command_console_01", "f2_workshop_omni_console_01", "f2_cinni_airlock_air_jets_01", "f2_hall_clean_air_jets_03", "f2_hall_clean_panel_02", "f2_your_room_light_control_02"]
 ## the same, only these materials of an object: the shoes in the closets
 const SMOOTH_IN := {
+	"f2_your_room_plant_01": ["f2_rt_thing", "f2_rt_glow", "f2_cy_thing", "f2_pal_matte"],
 	"f2_your_room_inside_closet_things_01": ["f2_pal_gloss", "f2_lining", "f2_pal_satin", "f2_fab_grey"],
 	"f2_cyn_wardrobe_boot_rack_01": ["f2_pal_gloss", "f2_pal_satin", "f2_lining", "f2_fab_cream", "f2_leather"],
 	"f2_cyn_wardrobe_open_wardrobe_01": ["f2_pal_gloss", "f2_pal_satin", "f2_lining", "f2_fab_cream", "f2_fab_grey", "f2_leather"],
@@ -107,6 +115,10 @@ func _dress(mi: MeshInstance3D) -> void:
 	var extras: Dictionary = mi.get_meta("extras", {})
 	var page: String = data.pages.get(title, "")
 	var shell := title.begins_with("sh_")
+	if title.begins_with("f1_yard_"):                 # the exhaust on the yard wall: real light, and seen for as long as the wall is
+		shell = true
+		mi.owner = null
+		mi.reparent($shell)
 	mi.layers = SHELL if shell and int(extras.get("indoors", 0)) != 1 else INDOORS
 	if ["f3_training_pony_boots", "f3_training_armbinder", "f3_training_silver_boot", "f3_training_silver_helmet_01"].any(title.begins_with):
 		mi.layers |= SHINY
@@ -183,9 +195,11 @@ func _matt(m: BaseMaterial3D, page: String, finish: String) -> ShaderMaterial:
 	m.normal_texture = _once(m.normal_texture)
 	var s := ShaderMaterial.new()
 	s.resource_name = m.resource_name
-	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, m.resource_name in ["su_visor", "f2_visor", "f3_visor", "f2_table_glass"], page.begins_with("o"), page.begins_with("in"), m.albedo_texture != null and m.albedo_texture.get_format() == Image.FORMAT_L8, finish)
+	s.shader = _shader(m.cull_mode == BaseMaterial3D.CULL_DISABLED, m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED, m.clearcoat_enabled, m.resource_name in ["su_visor", "f2_visor", "f3_visor", "f2_table_glass", "f2_cy_glass"], page.begins_with("o"), page.begins_with("in"), m.albedo_texture != null and m.albedo_texture.get_format() == Image.FORMAT_L8, finish)
 	var p := {"albedo": m.albedo_color, "albedo_tex": m.albedo_texture, "roughness": m.roughness, "metallic": m.metallic, "specular": m.metallic_specular,
 			"orm_tex": m.roughness_texture, "uv_scale": m.uv1_scale, "uv_offset": m.uv1_offset}
+	if m.resource_name == "f2_cy_glass" and m.resource_path.contains("floor_02_rooms"):      # half a mirror in Cycles; the room's probe would stand on the jars as a pale cone
+		p.metallic = 0.0
 	if m.normal_enabled:
 		p.merge({"normal_tex": m.normal_texture, "normal_scale": m.normal_scale})
 	if m.emission_enabled:
@@ -239,8 +253,8 @@ func _shader(two_sided: bool, cut_out: bool, coat: bool, see_through: bool, fron
 		if coat:
 			code = code.replace("//CLEARCOAT", "CLEARCOAT = clearcoat;\n\tCLEARCOAT_ROUGHNESS = clearcoat_roughness;")
 		if finish == "cloth":
-			# soft_light.py picks one sample per vertex on the thin overlapping surfaces.
-			code = code.replace("//SOFT", SOFT).replace("//FABRIC", "a = cloth_lamp * lamp; b = cloth_day * day;")
+			# soft_light.py picks one sample per vertex on the thin overlapping surfaces. At a pixel only grazed by a triangle the light is drawn out beyond its corners and may fall below nothing: a black dot.
+			code = code.replace("//SOFT", SOFT).replace("//FABRIC", "a = max(cloth_lamp, vec3(0.0)) * lamp; b = max(cloth_day, vec3(0.0)) * day;")
 		elif finish == "swing" and front:
 			# As the door turns edge-on, the room probe reflects the ceiling across the entire panel.
 			code = code.replace("//FINISH", "SPECULAR *= 1.0 - ajar; ROUGHNESS = mix(ROUGHNESS, 1.0, ajar);")
@@ -706,7 +720,7 @@ func _apply() -> void:
 		m.set_shader_parameter("dim", Vector3.ZERO if lights else DIM if dusk else DIM_BY_DAY)
 		m.set_shader_parameter("eye", Vector2(1, 0) if lights else EYE_AT_DUSK if dusk else EYE_BY_DAY)
 		if m.resource_name in LAMPS:
-			m.set_shader_parameter("lamps_out", 0 if lights else 2 if m.resource_name == "f2_glow" else 1)
+			m.set_shader_parameter("lamps_out", 0 if lights else {"f2_glow": 2, "f2_rt_glow": 3}.get(m.resource_name, 1))
 	for s in _panes:
 		s.set_shader_parameter("beyond", Vector3(0.70, 0.72, 0.78) * sky)
 		s.set_shader_parameter("room", s.get_meta("room") if lights else sky * 0.05)

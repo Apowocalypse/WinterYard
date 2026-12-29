@@ -133,6 +133,7 @@ float seam_foot(vec3 p, vec3 n) {
 	return d < 0.0065 ? 1.0 : 1.0 - 0.55 * exp(-(d - 0.006) / soft) * 0.03 / soft;
 }
 
+//SOFT
 void fragment() {
 	vec2 uv = UV * uv_scale.xy + uv_offset.xy;
 	vec4 col = texture(albedo_tex, uv) * albedo;
@@ -159,6 +160,7 @@ void fragment() {
 	a = (a * lamp + left) * clamp(1.0 + dot((textureLod(lm_lamp_dir, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5);
 	vec3 b = textureLod(lm_day, at, 0.0).rgb * day * clamp(1.0 + dot((textureLod(lm_day_dir, at, 0.0).rgb - 0.50196) * 4.0, turn), 0.1, 2.5);
 	//OPEN_LIGHT
+	//FABRIC
 	a = max(a, vec3(0.55, 0.50, 0.44) * ajar * (lamp + rest) * (1.0 - outside) * (0.75 + 0.25 * (INV_VIEW_MATRIX * vec4(n0, 0.0)).y));
 	float k = mix(bright, 1.0, outside);
 	a *= k;

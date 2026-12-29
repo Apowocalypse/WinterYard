@@ -11,8 +11,8 @@ A snowy stable yard you can walk through in first person: pen, crossroads, court
 
 - **Godot 4.7.1**, standard version (not .NET), exactly this one: [Godot 4.7.1 in the archive](https://godotengine.org/download/archive/4.7.1-stable/)
 - **Windows** for `start.bat`. On other systems, use the commands below (not tested).
-- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super, where it holds 60 fps in 2560 x 1440 on High and the whole card uses about 5.5 GB of video memory. Cards with less than 6 GB have not been tested; try Low there.
-- About 6 GB of free disk space
+- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super. Version 0.2.0 held 60 fps there in 2560 x 1440 on High, with about 5.5 GB of video memory in use on the whole card; version 0.3.0 shows more detail and has not been measured again. Cards with less than 6 GB have not been tested; try Low there.
+- About 6 GB of free disk space for the unpacked project and its first import, plus the ZIP if you keep it; about 9 GB for a full Git clone
 
 ## Launch
 
@@ -64,7 +64,7 @@ The game starts in front of the shop on the street. Seven small plush dolls are 
 
 ## Graphics
 
-Esc, then Graphics: Low, Medium and High, or every option by itself. High is the default. Medium looks nearly the same; on the RTX 2080 Super it needs about 60 % of the graphics load of High outdoors, Low about 40 %. Window mode, resolution and target fps (60 by default) are on the same page. In a window, Resolution changes the size of the window; in the two full screen modes it changes the size the world is drawn in, and the menu stays sharp. "Room reflections" change at the next start; the first switch to FSR 2 can stop the picture for some seconds.
+Esc, then Graphics: Low, Medium and High, or every option by itself. High is the default. Medium looks nearly the same; on the RTX 2080 Super it needed about 60 % of the graphics load of High outdoors in version 0.2.0, Low about 40 %. Window mode, resolution and target fps (60 by default) are on the same page. In a window, Resolution changes the size of the window; in the two full screen modes it changes the size the world is drawn in, and the menu stays sharp. "Room reflections" change at the next start; the first switch to FSR 2 can stop the picture for some seconds.
 
 ## Notes
 

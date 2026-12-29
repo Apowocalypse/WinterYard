@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" path="parts/suits_f2.glb" id="7"]
 [ext_resource type="PackedScene" path="parts/floor_02_fronts.glb" id="8"]
 [ext_resource type="PackedScene" path="parts/floor_02_workshop.glb" id="9"]
+[ext_resource type="PackedScene" path="parts/floor_02_cyn.glb" id="10"]
+[ext_resource type="PackedScene" path="parts/floor_02_rooms.glb" id="11"]
+[ext_resource type="PackedScene" path="parts/floor_01_rooms.glb" id="12"]
 [ext_resource type="PackedScene" path="parts/back/back.tscn" id="98"]
 [ext_resource type="PackedScene" path="parts/stargaze/stargaze.tscn" id="99"]
 
@@ -19,11 +22,17 @@ script = ExtResource("1")
 
 [node name="floor_01" parent="." instance=ExtResource("3")]
 
+[node name="rooms" parent="floor_01" instance=ExtResource("12")]
+
 [node name="floor_02" parent="." instance=ExtResource("4")]
 
 [node name="fronts" parent="floor_02" instance=ExtResource("8")]
 
 [node name="workshop" parent="floor_02" instance=ExtResource("9")]
+
+[node name="cyn" parent="floor_02" instance=ExtResource("10")]
+
+[node name="rooms" parent="floor_02" instance=ExtResource("11")]
 
 [node name="floor_03" parent="." instance=ExtResource("5")]
 

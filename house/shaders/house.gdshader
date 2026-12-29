@@ -28,7 +28,7 @@ uniform float lamp = 1.0;               // strength of the lamps
 uniform vec3 day = vec3(1.0);           // colour and strength of the sky outside
 uniform vec3 dim = vec3(0.0);           // with the lamps out: the least light there is indoors
 uniform vec2 eye = vec2(1.0, 0.0);                // with the lamps out: the eye gets used to the dark, daylight indoors counts for more
-uniform int lamps_out = 0;              // 1: this surface is a lamp, and it is out. 2: floor 2's chart, whose top row holds the lamps' colours (but cyan, teal, green and red are status lights) above the screens
+uniform int lamps_out = 0;              // 1: this surface is a lamp, and it is out. 2: floor 2's chart, whose top row holds the lamps' colours (but cyan, teal, green and red are status lights) above the screens. 3: chart rt_glow, where only the moon lamp, the opal globes and the warm strip are lamps; screens and candles stay
 
 //SOFT
 void fragment() {
@@ -64,7 +64,8 @@ void fragment() {
 	//FINISH
 	//CLEARCOAT
 	float seen = (CAMERA_VISIBLE_LAYERS & (1u << 20u)) != 0u ? glow : min(glow, 1.6 + 0.1 * glow);     // white enough for the eye; the full strength would only drown the lamp's rim in bloom
-	if (lamps_out == 1 || (lamps_out == 2 && uv.y < 0.0625 && (uv.x < 0.5 || uv.x > 0.75))) {
+	if (lamps_out == 1 || (lamps_out == 2 && uv.y < 0.0625 && (uv.x < 0.5 || uv.x > 0.75)) || (lamps_out == 3 && (
+			(uv.x > 0.2055 && uv.x < 0.4546 && uv.y > 0.7295 && uv.y < 0.8535) || (uv.x > 0.9575 && uv.x < 0.9878 && uv.y > 0.2115 && uv.y < 0.2730) || (uv.x > 0.9897 && uv.y > 0.0600 && uv.y < 0.0689)))) {
 		seen = 0.0;
 	}
 	EMISSION = emission * texture(emission_tex, uv).rgb * seen + a * col.rgb * (1.0 - METALLIC) * outside;
