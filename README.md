@@ -11,7 +11,7 @@ A snowy stable yard you can walk through in first person: pen, crossroads, court
 
 - **Godot 4.7.1**, standard version (not .NET), exactly this one: [Godot 4.7.1 in the archive](https://godotengine.org/download/archive/4.7.1-stable/)
 - **Windows** for `start.bat`. On other systems, use the commands below (not tested).
-- **A graphics card with Vulkan support.** Developed on an RTX 2080 Super. Version 0.2.0 held 60 fps there in 2560 x 1440 on High, with about 5.5 GB of video memory in use on the whole card; version 0.3.0 shows more detail and has not been measured again. Cards with less than 6 GB have not been tested; try Low there.
+- **A graphics card with Vulkan support.** The game uses about 5 GB of video memory on High and a little over 4 GB on Low.
 - About 6 GB of free disk space for the unpacked project and its first import, plus the ZIP if you keep it; about 9 GB for a full Git clone
 
 ## Launch
@@ -38,33 +38,40 @@ godot --path .
 ## Controls
 
 | Key | Action |
-|---|---|
-| WASD, mouse | Walk and look around |
-| Shift | Run |
-| Caps Lock | Walk slowly, on or off |
-| C | Crouch or stand up; under something low you stand up as soon as there is room |
-| Space | Jump |
+|:--|:--|
+| **Moving** | |
+| <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> | Walk |
+| <kbd>Shift</kbd> | Run |
+| <kbd>Caps Lock</kbd> | Slow walk on or off |
+| <kbd>C</kbd> | Crouch or stand up |
+| <kbd>Space</kbd> | Jump |
+| <kbd>F2</kbd> | Fly on or off: <kbd>Space</kbd> up, <kbd>Ctrl</kbd> down, <kbd>Shift</kbd> faster |
+| **Looking and using** | |
+| Mouse | Look around |
 | Right mouse button | Zoom while held |
-| E | Use the gate, door, drawer, cupboard, fridge, switch, book or cup you look at |
-| 1 to 6, 8 | Jump to pen, crossroads, court, gazebo, hot spring, start line, view from above |
-| 7 | Jump to the stable; again: the next place inside it |
-| 9 | Jump to the street in front of the shop; again: the next place on the street, then inside the house |
-| N | Day or dusk |
-| L | All lights on or off |
-| K | Snowfall on or off |
-| F | Fog on or off |
-| Esc | Menu: all keys and places to jump to, settings, graphics, quit; again: one page back or close |
-| F1 | Settings: walking and flying speed, field of view, day or dusk, lights, snowfall, fog |
-| F2 | Fly, on or off: Space or E up, Ctrl or Q down, Shift faster |
-| F12, Shift+F12 | Screenshot, screenshot with a note (saved in `screenshots`) |
-| F11 | Full screen or window |
-| Alt+F4 | Quit |
+| <kbd>E</kbd> | Use what you look at: doors, drawers, switches, books and more |
+| **Jumping to a place** | |
+| <kbd>1</kbd> to <kbd>6</kbd> | Pen, crossroads, court, gazebo, hot spring, start line |
+| <kbd>7</kbd> | Stable; press again for the next place inside |
+| <kbd>8</kbd> | View from above |
+| <kbd>9</kbd> | Street in front of the shop; press again for the next place there, then inside the house |
+| **Scene** | |
+| <kbd>N</kbd> | Day or dusk |
+| <kbd>L</kbd> | All lights on or off |
+| <kbd>K</kbd> | Snowfall on or off |
+| <kbd>F</kbd> | Fog on or off |
+| **Menu and pictures** | |
+| <kbd>Esc</kbd> | Menu with all keys, places, settings and graphics |
+| <kbd>F1</kbd> | Settings |
+| <kbd>F11</kbd> | Full screen or window |
+| <kbd>F12</kbd> | Screenshot, saved in `screenshots`; with <kbd>Shift</kbd> you can add a note |
+| <kbd>Alt</kbd> + <kbd>F4</kbd> | Quit |
 
-The game starts in front of the shop on the street. Seven small plush dolls are hidden around the map; pick them up with E.
+The game starts in front of the shop on the street. Seven small plush dolls are hidden around the map; pick them up with <kbd>E</kbd>.
 
 ## Graphics
 
-Esc, then Graphics: Low, Medium and High, or every option by itself. High is the default. Medium looks nearly the same; on the RTX 2080 Super it needed about 60 % of the graphics load of High outdoors in version 0.2.0, Low about 40 %. Window mode, resolution and target fps (60 by default) are on the same page. In a window, Resolution changes the size of the window; in the two full screen modes it changes the size the world is drawn in, and the menu stays sharp. "Room reflections" change at the next start; the first switch to FSR 2 can stop the picture for some seconds.
+<kbd>Esc</kbd>, then Graphics. High is the default; Medium looks nearly the same and is clearly easier on the graphics card.
 
 ## Notes
 
